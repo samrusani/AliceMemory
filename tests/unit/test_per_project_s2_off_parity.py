@@ -1,13 +1,13 @@
-"""Per-project memory S2: with scoping off, every output is what v0.20.0 printed.
+"""Per-project memory S2 with project scoping off.
 
 The goldens in ``fixtures_v0200_per_project_goldens`` were produced by v0.20.0 code
 from the vault ``per_project_s2_support.build_parity_vault`` builds. Each test
 here runs today's code over a fresh copy of that vault, from a folder that WOULD
-resolve to a project if scoping were on, and compares byte for byte.
+resolve to a project if scoping were on, and compares to that existing text.
 
 Scoping is off by the release default until the flip (spec 17, S5), so the
-default state is "no ``ALICE_PROJECT_SCOPING``, no vault row". Switched off on
-purpose, the brief and the hook add the one plain status line and nothing else.
+default state is "no ``ALICE_PROJECT_SCOPING``, no vault row". The brief includes the two
+visible waiting items on this vault. Explicit off adds the project status line.
 
 Each test names the edit that makes it fail.
 """
@@ -31,6 +31,7 @@ from alicebot_api.vnext_agent_control import DEFAULT_AGENT_SENSITIVITY
 from tests.unit.fixtures_v0200_per_project_goldens import GOLDENS
 from tests.unit.per_project_s2_support import (
     USER_ID,
+    brief_with_owner_review,
     build_parity_vault,
     db_path_for,
     normalize_result,
@@ -81,12 +82,14 @@ def _brief(data_dir: Path, query: str | None = None) -> str:
 def test_the_library_brief_equals_the_v0200_golden(vault) -> None:
     """Mutation: add a line, a mark or a reorder to ``_render_brief`` when the view is unscoped.
 
-    The library has no line (spec 14), so its text equals v0.20.0 exactly, with and without a query.
+    Guard edit: increase the count printed in the review line by one.
+
+    With and without a query, the library adds the review line to the v0.20.0 text.
     """
 
     data_dir, _repo, _context = vault
-    assert _brief(data_dir) == GOLDENS["brief_no_query"]
-    assert _brief(data_dir, "release gate") == GOLDENS["brief_query"]
+    assert _brief(data_dir) == brief_with_owner_review(str(GOLDENS["brief_no_query"]))
+    assert _brief(data_dir, "release gate") == brief_with_owner_review(str(GOLDENS["brief_query"]))
 
 
 def test_the_hook_prints_the_v0200_brief_from_a_folder_that_would_resolve(
@@ -96,29 +99,41 @@ def test_the_hook_prints_the_v0200_brief_from_a_folder_that_would_resolve(
 
     The folder the host sends is a repository with a remote, and the working folder is
     the same repository. Scoping is off by default, so nothing is detected and the output
-    is the v0.20.0 brief, in both formats.
+    adds the review line to the v0.20.0 brief in both formats.
+
+    Guard edit: increase the count printed in the review line by one.
     """
 
     data_dir, repo, _context = vault
-    assert _hook(monkeypatch, capsys, data_dir, repo, "markdown") == GOLDENS["hook_markdown"]
-    assert _hook(monkeypatch, capsys, data_dir, repo, "json") == GOLDENS["hook_json"]
+    assert _hook(monkeypatch, capsys, data_dir, repo, "markdown") == brief_with_owner_review(str(GOLDENS["hook_markdown"]))
+    original = str(GOLDENS["brief_no_query"])
+    expected_json = str(GOLDENS["hook_json"]).replace(
+        json.dumps(original), json.dumps(brief_with_owner_review(original)),
+    )
+    assert _hook(monkeypatch, capsys, data_dir, repo, "json") == expected_json
 
 
 def test_alice_memory_brief_prints_the_v0200_brief(vault, capsys) -> None:
-    """Mutation: let ``alice-memory brief`` follow the working folder while scoping is at its default."""
+    """Guard edit: increase the count printed in the review line by one.
+
+    Following the working folder while scoping is at its default also changes the expected text.
+    """
 
     data_dir, _repo, _context = vault
     assert onramp_main(["brief", "--data-dir", str(data_dir)]) == 0
-    assert capsys.readouterr().out == GOLDENS["cli_brief"]
+    assert capsys.readouterr().out == brief_with_owner_review(str(GOLDENS["cli_brief"]))
 
 
 def test_scope_and_project_dir_are_accepted_and_ignored_while_scoping_is_off(vault, capsys) -> None:
-    """Mutation: apply ``--scope global`` or ``--project-dir`` while scoping is off."""
+    """Guard edit: increase the count printed in the review line by one.
+
+    Applying either project flag changes the expected text while scoping is off.
+    """
 
     data_dir, repo, _context = vault
     for flags in (["--scope", "global"], ["--scope", "project_only"], ["--project-dir", str(repo)]):
         assert onramp_main(["brief", "--data-dir", str(data_dir), *flags]) == 0
-        assert capsys.readouterr().out == GOLDENS["cli_brief"]
+        assert capsys.readouterr().out == brief_with_owner_review(str(GOLDENS["cli_brief"]))
 
 
 def test_alice_resume_equals_the_v0200_golden(vault) -> None:
@@ -185,34 +200,36 @@ def test_switched_off_on_purpose_adds_one_line_and_nothing_else(
     """Mutation: print the off line for the release default, or add anything else to an explicit off.
 
     ``ALICE_PROJECT_SCOPING=off`` is an owner's choice. The hook, the CLI and
-    ``alice_resume`` still print the v0.20.0 text, with the one status line of spec 6.4 after the
-    frame in the brief.
+    ``alice_resume`` keep the v0.20.0 memory text. The brief places the status line before the review line.
+
+    Guard edit: increase the count printed in the review line by one.
     """
 
     data_dir, repo, context = vault
     monkeypatch.setenv("ALICE_PROJECT_SCOPING", "off")
-    expected = GOLDENS["brief_no_query"]
-    assert isinstance(expected, str)
+    expected = brief_with_owner_review(str(GOLDENS["brief_no_query"]))
     frame, rest = expected.split("\n", 1)
     with_line = f"{frame}\n{STATUS_LINE_OFF}\n{rest}"
     assert _hook(monkeypatch, capsys, data_dir, repo, "markdown") == with_line + "\n"
     assert onramp_main(["brief", "--data-dir", str(data_dir)]) == 0
     assert capsys.readouterr().out == with_line + "\n"
     assert normalize_result(call_mcp_tool(context, name="alice_resume", arguments={})) == GOLDENS["resume"]
-    # The library has no line, so a call with no view on purpose still equals v0.20.0.
+    # The unscoped library call has the review line and no project line.
     assert _brief(data_dir) == expected
 
 
 def test_the_vault_row_off_is_off_and_the_environment_beats_it(
     vault, monkeypatch: pytest.MonkeyPatch, capsys
 ) -> None:
-    """Mutation: read the vault row after the environment, or ignore the row."""
+    """Guard edit: increase the count printed in the review line by one.
+
+    Reading the vault row after the environment, or ignoring it, changes the project line.
+    """
 
     data_dir, repo, _context = vault
     assert onramp_main(["project", "scoping", "off", "--data-dir", str(data_dir)]) == 0
     capsys.readouterr()
-    expected = GOLDENS["brief_no_query"]
-    assert isinstance(expected, str)
+    expected = brief_with_owner_review(str(GOLDENS["brief_no_query"]))
     frame, rest = expected.split("\n", 1)
     out = _hook(monkeypatch, capsys, data_dir, repo, "markdown")
     assert out == f"{frame}\n{STATUS_LINE_OFF}\n{rest}\n"

@@ -91,6 +91,7 @@ from alicebot_api.vnext_stores.sqlite.columns import (
     EVENT_LOG_COLUMNS as EVENT_LOG_COLUMNS,
     GRAPH_EDGE_COLUMNS as GRAPH_EDGE_COLUMNS,
     MEMORY_COLUMNS as MEMORY_COLUMNS,
+    MEMORY_LABEL_COLUMNS,
     OPEN_LOOP_COLUMNS as OPEN_LOOP_COLUMNS,
     PROVENANCE_COLUMNS as PROVENANCE_COLUMNS,
     REVISION_COLUMNS as REVISION_COLUMNS,
@@ -536,16 +537,16 @@ class SQLiteVNextStore:
         table = {"source": "sources", "memory": "memories", "open_loop": "open_loops"}.get(kind)
         if table is None:
             return []
-        extra = ""
+        columns = "id, user_id, domain, sensitivity, metadata_json"
         condition = ""
         if table == "memories":
-            extra = ", value, project_id, source_event_ids, deleted_at, status, created_by_agent_id"
+            columns = ", ".join(MEMORY_LABEL_COLUMNS)
             if lesson_blocks_only:
                 from alicebot_api.vnext_lesson_visibility import lesson_block_sql
 
                 condition = f" AND {lesson_block_sql(sqlite=True)}"
         elif table == "open_loops":
-            extra = ", project_id, source_id, memory_id"
+            columns += ", project_id, source_id, memory_id"
         from alicebot_api.vnext_label_guard import SQLITE_LABEL_ID_MAP, request_row_cache
         from alicebot_api.vnext_derived_labels import identifier
 
@@ -562,7 +563,7 @@ class SQLiteVNextStore:
                 resolved.update(cache[kind].get(identifier(item), ()))
             marks = ",".join("?" for _ in resolved)
             return self._fetch_all(
-                f"SELECT id, user_id, domain, sensitivity, metadata_json{extra} FROM {table} WHERE user_id = ? AND id IN ({marks}){condition}",
+                f"SELECT {columns} FROM {table} WHERE user_id = ? AND id IN ({marks}){condition}",
                 (self.user_id, *sorted(resolved)),
             )
         from uuid import UUID
@@ -579,7 +580,7 @@ class SQLiteVNextStore:
             alias_sql = f" OR replace(replace(replace(replace(lower(id),'urn:uuid:',''),'-',''),'{{',''),'}}','') IN ({alias_marks})"
         return self._fetch_all(
             f"""
-                SELECT id, user_id, domain, sensitivity, metadata_json{extra}
+                SELECT {columns}
                 FROM {table}
                 WHERE user_id = ? AND (id IN ({marks}){alias_sql}){condition}
                 """,

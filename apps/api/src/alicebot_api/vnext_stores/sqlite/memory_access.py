@@ -24,7 +24,7 @@ from alicebot_api.vnext_project_scope import (
     project_scope_identity,
 )
 from alicebot_api.vnext_stores.retrieval_common import _search_patterns
-from alicebot_api.vnext_stores.sqlite.columns import MEMORY_COLUMNS
+from alicebot_api.vnext_stores.sqlite.columns import MEMORY_COLUMNS, MEMORY_LABEL_COLUMNS
 from alicebot_api.vnext_stores.sqlite.lessons import LESSON_MEMORY_COLUMNS, LESSON_VECTOR_COLUMNS
 from alicebot_api.vnext_stores.sqlite.primitives import _iso_or_none
 from alicebot_api.vnext_stores.sqlite.query_predicates import (
@@ -500,6 +500,7 @@ def list_memories(
     lessons_only: bool = False,
     lesson_projection: bool = False,
     lesson_lazy_metadata: bool = False,
+    label_projection: bool = False,
 ) -> list[VNextRow]:
     """List memories. ``include_expired=False`` leaves out a memory whose ``valid_to`` has passed.
 
@@ -546,7 +547,9 @@ def list_memories(
         params.append(limit)
     lesson_sql = " AND json_type(value, '$.lesson') = 'object'" if lessons_only else ""
     columns = LESSON_MEMORY_COLUMNS if lesson_projection else ", ".join(MEMORY_COLUMNS)
-    if lesson_projection and lesson_lazy_metadata:
+    if label_projection:
+        columns = ", ".join(MEMORY_LABEL_COLUMNS)
+    elif lesson_projection and lesson_lazy_metadata:
         columns = columns.replace("metadata_json", "metadata_json AS lesson_metadata_raw")
     return self._fetch_all(
         f"""

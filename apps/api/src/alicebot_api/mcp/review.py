@@ -185,6 +185,7 @@ def _owner_queue_fields(row: Mapping[str, object]) -> JsonObject:
 def _review_queue_rows(
     store, *, identity: AgentIdentity | None, decision: PolicyDecision, status: str | None,
     include_confirmations: bool = False,
+    label_projection: bool = False,
 ) -> list[JsonObject]:
     from alicebot_api.vnext_label_guard import admit_loaded
 
@@ -194,6 +195,8 @@ def _review_queue_rows(
             row for row in candidates
             if row.get("status") == "candidate" or _pending_confirmation(row) is not None
         ]
+    elif label_projection:
+        candidates = store.list_memories(status=status, label_projection=True)
     else:
         candidates = store.list_memories(status=status)
     rows = [
@@ -216,6 +219,8 @@ def _review_queue_rows(
 def count_pending_review(store, identity: AgentIdentity | None) -> int:
     """Count the default queue page without recording an access or producing excerpts."""
 
+    from alicebot_api.vnext_label_guard import label_read_scope
+
     decision = evaluate_agent_policy(
         identity=identity,
         action="review_items.lookup",
@@ -224,7 +229,10 @@ def count_pending_review(store, identity: AgentIdentity | None) -> int:
     )
     if decision.decision == "blocked":
         return 0
-    rows = _review_queue_rows(store, identity=identity, decision=decision, status="candidate")
+    with label_read_scope(store):
+        rows = _review_queue_rows(
+            store, identity=identity, decision=decision, status="candidate", label_projection=True,
+        )
     return min(len(rows), DEFAULT_CONTINUITY_REVIEW_LIMIT)
 
 
@@ -793,11 +801,12 @@ def _vnext_memory_correct(
                 _raise_mcp_policy_blocked(activation)
         decision_channel = _CLI_REVIEW_CHANNEL if owner_cli else None
         event_payload: VNextJsonObject = {
-            **(decision_channel or {}),
             "requested_action": requested_action,
             "resolved_action": resolved_action,
             "reason": reason,
         }
+        if owner_cli:
+            event_payload["decision_channel"] = "cli"
 
         rationale_withheld = False
         if resolved_action == "confirm":

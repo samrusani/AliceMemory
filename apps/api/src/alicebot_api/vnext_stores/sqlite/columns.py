@@ -57,6 +57,21 @@ MEMORY_COLUMNS = (
     "deleted_at",
 )
 
+# The fields used to admit a memory to a read before loading text for display.
+MEMORY_LABEL_COLUMNS = (
+    "id",
+    "user_id",
+    "domain",
+    "sensitivity",
+    "metadata_json",
+    "value",
+    "project_id",
+    "source_event_ids",
+    "deleted_at",
+    "status",
+    "created_by_agent_id",
+)
+
 REVISION_COLUMNS = (
     "id",
     "user_id",
