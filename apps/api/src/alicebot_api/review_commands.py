@@ -24,12 +24,10 @@ def _refuse(message: str = _NOT_WAITING) -> int:
 
 
 def _list_line(item: Mapping[str, object]) -> str:
-    writer = item["writer"]
-    assert isinstance(writer, Mapping)
+    writer = cast(Mapping[str, str], item["writer"])
     text = str(item.get("canonical_text") or "")
     excerpt = text[:96] + ("..." if len(text) > 96 else "")
-    reasons = item["reasons"]
-    assert isinstance(reasons, list)
+    reasons = cast(list[str], item["reasons"])
     deadline = item.get("confirmation_deadline")
     timing = f"  deadline={json.dumps(deadline)}" if deadline else ""
     return (

@@ -296,7 +296,7 @@ _CORE_TOOL_DEFINITIONS: list[dict[str, object]] = [
     {
         "name": "alice_memory_commit",
         "description": (
-            "Record one fact as durable, immediately recallable memory. Use this whenever you learn something worth keeping, including when the user has not asked you to remember it. This is the write verb for ordinary memory. The write "
+            "Record one ordinary fact as durable, immediately recallable memory. Use this whenever you learn something worth keeping, even without a user request. The write "
             "is policy-checked, never blind: the outcome is 'committed', 'confirmation_required', "
             "'review_required' (the owner decides with alice-memory review on SQLite or in the review "
             "console on the server), or 'rejected'. A write above this agent's "

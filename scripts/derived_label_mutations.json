@@ -15564,7 +15564,7 @@
           "line": 2220,
           "before": "    if name != \"alice_open_loops\":\n        return False\n",
           "after": "    if True:\n        return False\n",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -15580,7 +15580,7 @@
           "line": 2227,
           "before": "    return action is None or (isinstance(action, str) and action.strip().lower() in (\"\", \"list\"))\n",
           "after": "    return True\n",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -24539,7 +24539,7 @@
           "line": 2198,
           "before": "        \"alice_lessons\",\n        \"alice_resume\",",
           "after": "        \"alice_resume\",",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -24811,7 +24811,7 @@
           "line": 2198,
           "before": "        \"alice_lessons\",\n        \"alice_resume\",",
           "after": "        \"alice_resume\",",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -24923,7 +24923,7 @@
           "line": 28,
           "before": "    \"lessons.py\",\n",
           "after": "",
-          "sha256": "29d227a832c65dd1c2b56ce7cb0baa16eedc2d155f83975ee462a1dd37a0ae7c"
+          "sha256": "484ab9231abaf6bb033ac71a60e60de3c4bcb96855069a1984fac9737e5bcc0f"
         }
       ],
       "pytest": [
@@ -24939,7 +24939,7 @@
           "line": 257,
           "before": "        \"name\": \"alice_capture\",",
           "after": "        \"name\": \"alice_capture_mutant\",",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -24971,7 +24971,7 @@
           "line": 1134,
           "before": "    {\n        \"name\": \"alice_lessons\",\n        \"description\": (\n            \"Find published lessons relevant to a task or the files about to be touched. \"\n            \"With an agent key, also see what became of the lessons you wrote.\"\n        ),\n        \"inputSchema\": {\n            \"type\": \"object\",\n            \"additionalProperties\": False,\n            \"required\": [\"task\"],\n            \"properties\": {\n                **_AGENT_IDENTITY_SCHEMA_PROPERTIES,\n                \"task\": {\"type\": \"string\", \"description\": \"What the agent is about to do.\"},\n                \"paths\": {\"type\": \"array\", \"maxItems\": 16, \"items\": {\"type\": \"string\"}, \"description\": \"Files the agent is about to touch.\"},\n                \"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 10, \"description\": \"Maximum lessons to return, default five.\"},\n            },\n        },\n    },\n",
           "after": "",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -27933,7 +27933,7 @@
           "line": 107,
           "before": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.",
           "after": "Stable identifier of the calling agent.",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -27949,7 +27949,7 @@
           "line": 107,
           "before": "\"Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.\"",
           "after": "(\"x\" * 300 + \"Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.\")",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -28125,7 +28125,7 @@
           "line": 107,
           "before": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.",
           "after": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one. Extra.",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -28141,7 +28141,7 @@
           "line": 107,
           "before": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.",
           "after": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one. Extra.",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -29021,7 +29021,7 @@
           "line": 1008,
           "before": "\"the standing to decide it; retiring or unexpiring a lesson needs publishing standing. \"",
           "after": "\"\"",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -29037,7 +29037,7 @@
           "line": 1008,
           "before": "\"the standing to decide it; retiring or unexpiring a lesson needs publishing standing. \"",
           "after": "\"\"",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -36351,7 +36351,7 @@
           "line": 1138,
           "before": "            \"With an agent key, also see what became of the lessons you wrote.\"\n",
           "after": "",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -36367,7 +36367,7 @@
           "line": 952,
           "before": "                        \"The writer of a lesson can see its reason. Write for that writer and leave out other writers' lessons.\"\n",
           "after": "",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -36967,7 +36967,7 @@
           "before": "                        \"Returns closest readable published lessons by words, paths or vectors, with reasons and no verdict on \"\n                        \"agreement, conflict or duplication.\"\n",
           "after": "",
           "line": 359,
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -36984,7 +36984,7 @@
           "before": "            \"was flagged. Use alice_memory_correct to act on an item. Waiting lessons show their fields and closest readable published \"\n            \"lessons by words, paths or vectors, with reasons and no verdict on agreement, conflict or duplication.\"",
           "after": "            \"was flagged. Use alice_memory_correct to act on an item.\"",
           "line": 882,
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -40314,7 +40314,7 @@
           "line": 428,
           "before": "worked out in your own work. With active",
           "after": "worked out yourself. With active",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [
@@ -40328,10 +40328,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/review_commands.py",
-          "line": 82,
+          "line": 80,
           "before": "        arguments.update(action=command, reason=args.reason)",
           "after": "        arguments.update(action=command, reason=\"A fixed reason.\")",
-          "sha256": "55e56fb0ec0823fcadc2c5a04e8d28905875c56b3710b11b9949d0330cf37a66"
+          "sha256": "d6dd795390a4772bce7659e2f937cf635a5647283a29832d9e6e5e92ceafa0cc"
         }
       ],
       "pytest": [
@@ -40347,7 +40347,7 @@
           "line": 17,
           "before": "_NOT_WAITING = \"No waiting memory with that ID.\"",
           "after": "_NOT_WAITING = \"This review item is unavailable.\"",
-          "sha256": "55e56fb0ec0823fcadc2c5a04e8d28905875c56b3710b11b9949d0330cf37a66"
+          "sha256": "d6dd795390a4772bce7659e2f937cf635a5647283a29832d9e6e5e92ceafa0cc"
         }
       ],
       "pytest": [
@@ -40392,10 +40392,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/review_commands.py",
-          "line": 37,
+          "line": 35,
           "before": "{timing}  {json.dumps(excerpt)}'",
           "after": "{timing}'",
-          "sha256": "55e56fb0ec0823fcadc2c5a04e8d28905875c56b3710b11b9949d0330cf37a66"
+          "sha256": "d6dd795390a4772bce7659e2f937cf635a5647283a29832d9e6e5e92ceafa0cc"
         }
       ],
       "pytest": [
@@ -40443,7 +40443,7 @@
           "line": 301,
           "before": "the owner decides with alice-memory review on SQLite",
           "after": "the owner decides with alice-memory doctor on SQLite",
-          "sha256": "30041f75648514dc590dfaa507a4842dcbeab28177acdeea9d362886b91780aa"
+          "sha256": "caeda7696fd3347004c05747e7cd288fbc43b7178c83e63e897010e913c519e3"
         }
       ],
       "pytest": [

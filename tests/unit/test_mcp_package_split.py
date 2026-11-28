@@ -197,7 +197,7 @@ def test_mcp_registry_order_definitions_and_alias_identity_are_frozen() -> None:
     # The core commit schema adds rule, and core identity fields describe the default profile.
     # The commit source type describes observations and active agent keys.
     # The commit outcome names the owner review location for each backend.
-    assert _digest(core_definitions) == "0296b55970e884b9fc07b03758376dae108a62d7d513c83fb2feff9bf6029d55"
+    assert _digest(core_definitions) == "6fff4ff83b9e9e5ae4e28cbc319c97068f581dc1d154fd5feccd7cd3a0d6a4db"
     assert _digest(legacy_definitions) == "6b302f61e48d4f6196af8a7d2c8882130d565d84134f51bba38648f84c09089e"
     ordered_handler_map = [(name, handler.__name__) for name, handler in handlers.items() if name != "alice_lessons"]
     assert _digest(ordered_handler_map) == "fb200cfbecef6249b7cf80b17b0737d3b44cfdd04cda8c701d491ed4ac401798"
