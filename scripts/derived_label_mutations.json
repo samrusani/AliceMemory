@@ -40521,6 +40521,22 @@
         "tests/unit/test_store_memory_access_split.py::test_memory_access_methods_are_direct_grafts_in_native_backend_order"
       ],
       "expected_failure": "test_memory_access_methods_are_direct_grafts_in_native_backend_order"
+    },
+    {
+      "name": "owner-review-label-columns-receipt",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/vnext_stores/sqlite/columns.py",
+          "line": 60,
+          "before": "# The fields used to admit a memory to a read before loading text for display.",
+          "after": "# The columns used to admit a memory to a read before loading text for display.",
+          "sha256": "aaf06dae0b151fecff317f0fe5041b18122cd7fdeb56e3fb634f7f3cf375e2f8"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_store_graph_open_loops_split.py::test_graph_open_loop_sources_pin_all_code_sql_parameters_and_comments"
+      ],
+      "expected_failure": "test_graph_open_loop_sources_pin_all_code_sql_parameters_and_comments"
     }
   ]
 }
