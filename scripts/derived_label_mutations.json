@@ -40489,6 +40489,38 @@
         "tests/unit/test_per_project_s2_off_parity.py::test_the_vault_row_off_is_off_and_the_environment_beats_it"
       ],
       "expected_failure": "test_the_library_brief_equals_the_v0200_golden"
+    },
+    {
+      "name": "owner-review-label-projection-pin",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/vnext_stores/sqlite/memory_access.py",
+          "line": 551,
+          "before": "columns = \", \".join(MEMORY_LABEL_COLUMNS)",
+          "after": "columns = \", \".join(MEMORY_COLUMNS)",
+          "sha256": "6402aec7d6600bbcb044e61ab86448e72e96879fe6f8c2a15bdcd0d37cf9581a"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_store_memory_access_split.py::test_memory_access_source_receipts_pin_sql_parameters_and_comments"
+      ],
+      "expected_failure": "test_memory_access_source_receipts_pin_sql_parameters_and_comments"
+    },
+    {
+      "name": "owner-review-label-projection-signature",
+      "edits": [
+        {
+          "file": "tests/unit/test_store_memory_access_split.py",
+          "line": 263,
+          "before": "SQLITE_ONLY_PARAMETERS = frozenset({\"exclude_global_domains\", \"row_local_rank\", \"label_projection\"})",
+          "after": "SQLITE_ONLY_PARAMETERS = frozenset({\"exclude_global_domains\", \"row_local_rank\"})",
+          "sha256": "79c4a25cd521707ec77a8f362a9c8f2e5cdf3238711671d27591addb95db0dde"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_store_memory_access_split.py::test_memory_access_methods_are_direct_grafts_in_native_backend_order"
+      ],
+      "expected_failure": "test_memory_access_methods_are_direct_grafts_in_native_backend_order"
     }
   ]
 }
