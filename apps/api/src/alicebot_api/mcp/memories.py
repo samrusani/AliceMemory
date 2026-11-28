@@ -57,6 +57,7 @@ from .shared import (
 from .arguments import _canonical_optional_row_id_argument, _canonical_row_id_argument, _parse_source_refs
 from .lessons import _similar_for_lesson
 from .policy import _agent_call_from_arguments
+from .runtime import _is_sqlite_backend
 from .types import MCPArgumentError, MCPInvalidRequestError
 
 
@@ -307,7 +308,10 @@ def _finish_pending_commit(context: MCPRuntimeContext, arguments: Mapping[str, o
         action=action,
         canonical_text=None,
     )
-    return {**payload, "receipt": memory_commit_receipt(str(payload.get("status") or ""))}
+    return {
+        **payload,
+        "receipt": memory_commit_receipt(str(payload.get("status") or ""), sqlite=_is_sqlite_backend(context)),
+    }
 
 
 def _confirm_pending_memory(

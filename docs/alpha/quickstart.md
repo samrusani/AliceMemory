@@ -61,7 +61,17 @@ pip install -e .
 alice-memory mcp --data-dir ~/.alice
 ```
 
-This is the same SQLite path, for one user: four MCP tools by default (`alice_memory_commit`, `alice_recall`, `alice_resume`, `alice_lessons`). Capture, the pack, and review are on the full surface (`ALICE_MCP_FULL_TOOLS=1`). No review console, scheduler, or legacy surfaces. See [known limitations](known-limitations.md). The Postgres setup below adds the `/vnext` review console, capture connectors and the scheduler.
+This is the same SQLite path, for one user: four MCP tools by default (`alice_memory_commit`, `alice_recall`, `alice_resume`, `alice_lessons`). Capture, the pack, and the MCP review tools are on the full surface (`ALICE_MCP_FULL_TOOLS=1`). No review console, scheduler, or legacy surfaces. See [known limitations](known-limitations.md). The Postgres setup below adds the `/vnext` review console, capture connectors and the scheduler.
+
+## Review waiting memories (SQLite)
+
+Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review` or `alice-memory review list` to see waiting memories, and `alice-memory review show <id>` to read one in full.
+
+Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review approve <id> [--reason TEXT]` to accept a memory or `alice-memory review reject <id> --reason TEXT` to close it.
+
+Unreleased (on main, not in v0.25.0): Use `review list --all` to include pending confirmations and their deadlines, `--json` for records, and `--data-dir`, `--db` or `--user-id` to select the vault.
+
+Unreleased (on main, not in v0.25.0): This command acts as the local owner even when the vault has active agent keys, and an agent runs it only on the owner's explicit instruction.
 
 ## Sleep proposals (SQLite)
 

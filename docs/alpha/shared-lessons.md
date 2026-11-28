@@ -64,17 +64,18 @@ Call `alice_memory_commit` with these arguments:
 
 ## Review and retire
 
-A waiting write returns `review_required` and its memory id. A reviewer with
-permission can publish it with `alice_memory_correct`. The correction tool is
-on the full surface, enabled with `ALICE_MCP_FULL_TOOLS=1`. Replace the example
-id with the returned memory id:
+A waiting write returns `review_required` and its memory id.
+
+Unreleased (on main, not in v0.25.0): On SQLite, the owner can run `alice-memory review` to list waiting lessons and `alice-memory review show <id>` to read one in full.
+Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review approve <id>` to publish the lesson or `alice-memory review reject <id> --reason TEXT` to close it.
+Unreleased (on main, not in v0.25.0): An agent runs these owner commands only on the owner's explicit instruction.
+Unreleased (on main, not in v0.25.0): Lessons already awaiting review stay queued after upgrade, and a replay returns a waiting receipt with the review location.
+
+A reviewer using `alice_memory_correct` can approve a lesson with this request:
 
 ```json
 {"action":"approve","review_item_id":"00000000-0000-4000-8000-000000000001"}
 ```
-
-Unreleased (on main, not in v0.25.0): Lessons already awaiting review stay queued after upgrade and a replay returns the original waiting receipt.
-Unreleased (on main, not in v0.25.0): The default SQLite tool list has no approval or rejection action for those lessons, so the owner can temporarily enable the full tool list and use `alice_memory_correct` with `approve` to publish or `reject` to close one.
 
 From v0.25.0, a lesson commit and its waiting review
 show up to three closest published lessons the caller can read. Each result

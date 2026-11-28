@@ -93,16 +93,17 @@ def call_http(harness, action, payload, key=None):
     return "ok" if status in {200, 201} else str(status), result
 
 
-def assert_policy(receipt, expected, *, lesson_waits=False):
+def assert_policy(receipt, expected, *, lesson_waits=False, sqlite=False):
     status, reason = expected
     reasons = [] if expected == COMMITTED else [reason]
     if lesson_waits:
         status, reason = "review_required", APPROVAL
         reasons.append(reason)
     assert receipt["status"] == status, receipt
+    review_place = "`alice-memory review`" if sqlite else "the review console"
     assert receipt["receipt"] == {
         "committed": "saved as a fact.",
-        "review_required": "waiting in review.",
+        "review_required": f"Waiting for owner review. The owner can approve or reject it using {review_place}.",
         "confirmation_required": "needs confirmation.",
     }[status]
     policy = receipt["policy_decision"]
@@ -112,7 +113,7 @@ def assert_policy(receipt, expected, *, lesson_waits=False):
     }[status]
 
 
-def check_matrix_cell(call, caller, kind, payload, expected):
+def check_matrix_cell(call, caller, kind, payload, expected, *, sqlite=False):
     code, receipt = call("commit", payload)
     if expected[0] == "422":
         assert code == "422", receipt
@@ -121,7 +122,7 @@ def check_matrix_cell(call, caller, kind, payload, expected):
         ]
         return
     assert code == "ok", receipt
-    assert_policy(receipt, expected, lesson_waits=caller == "proposal" and kind == "lesson")
+    assert_policy(receipt, expected, lesson_waits=caller == "proposal" and kind == "lesson", sqlite=sqlite)
     if expected[0] == "confirmation_required":
         code, confirmed = call("confirm", {
             "confirmation_id": receipt["confirmation_id"], **CALLERS[caller],
@@ -133,14 +134,15 @@ def check_matrix_cell(call, caller, kind, payload, expected):
         )
 
 
-def check_keyed_cell(call, profile, kind, label):
+def check_keyed_cell(call, profile, kind, label, *, sqlite=False):
     code, receipt = call("commit", {**BODIES[kind], "domain": "project", "project_scope": ["alpha"],
                                     "sensitivity": "internal", "source_type": label})
     expected = EXTERNAL if label == "web_page" else NON_DIRECT
     if profile == "memory_proposal_agent" and expected != EXTERNAL:
         expected = PROPOSAL_ONLY
     assert code == "ok", receipt
-    assert_policy(receipt, expected, lesson_waits=kind == "lesson" and profile not in {"admin_agent", "bound-admin"})
+    lesson_waits = kind == "lesson" and profile not in {"admin_agent", "bound-admin"}
+    assert_policy(receipt, expected, lesson_waits=lesson_waits, sqlite=sqlite)
 
 
 def differing_fields(first, second, prefix=""):
@@ -177,10 +179,10 @@ def check_stored_pair(call, store_context, kind):
     }, differences
 
 
-def check_promotion_fact(call, *, keyed):
+def check_promotion_fact(call, *, keyed, sqlite=False):
     code, receipt = call("commit", {**FACT, **OBSERVATION})
     assert code == "ok", receipt
-    assert_policy(receipt, NON_DIRECT if keyed else COMMITTED)
+    assert_policy(receipt, NON_DIRECT if keyed else COMMITTED, sqlite=sqlite)
     promotion = receipt["policy_decision"]["promotion"]
     assert promotion["persona"] == "personal" and promotion["auto_promote"] is False
     assert promotion["hard_floor_rules_fired"] == []

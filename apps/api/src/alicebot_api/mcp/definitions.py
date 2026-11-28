@@ -298,7 +298,8 @@ _CORE_TOOL_DEFINITIONS: list[dict[str, object]] = [
         "description": (
             "Record one fact as durable, immediately recallable memory. Use this whenever you learn something worth keeping, including when the user has not asked you to remember it. This is the write verb for ordinary memory. The write "
             "is policy-checked, never blind: the outcome is 'committed', 'confirmation_required', "
-            "'review_required' (waits for human review), or 'rejected'. A write above this agent's "
+            "'review_required' (the owner decides with alice-memory review on SQLite or in the review "
+            "console on the server), or 'rejected'. A write above this agent's "
             "sensitivity ceiling is rejected: This was not saved. Do not retry with a lower "
             "sensitivity label. Tell the user. The owner can raise this agent's clearance or "
             "store the memory themselves. A new write needs title "

@@ -292,6 +292,7 @@ def compile_session_brief(
     caller_limited: bool = False,
     reserve: int = 0,
     lesson_sensitivity_allowed: tuple[str, ...] | None = None,
+    pending_review_count: int = 0,
 ) -> str:
     """Render a labelled markdown brief under the caller's effective fence.
 
@@ -475,6 +476,7 @@ def compile_session_brief(
         mark_global=in_project_view,
         lesson_count=lesson_count,
         lesson_scan_incomplete=lesson_scan_incomplete,
+        pending_review_count=pending_review_count,
     )
 
 
@@ -540,6 +542,7 @@ def compile_local_session_brief(
         sensitivity_allowed=DEFAULT_AGENT_SENSITIVITY,
         project_scope=(),
     )
+    from alicebot_api.mcp.review import count_pending_review
     from alicebot_api.vnext_agent_control import ALL_SENSITIVITY
     from alicebot_api.vnext_label_guard import sensitivity_ceiling
 
@@ -570,6 +573,7 @@ def compile_local_session_brief(
             reserve=reserve,
             caller_limited=SourceReadFence.for_identity(identity).keyed_read_fenced,
             lesson_sensitivity_allowed=lessons_decision.effective_sensitivity_allowed,
+            pending_review_count=count_pending_review(store, identity),
         )
 
 
@@ -1146,6 +1150,7 @@ def _render_brief(
     mark_global: bool = False,
     lesson_count: int = 0,
     lesson_scan_incomplete: bool = False,
+    pending_review_count: int = 0,
 ) -> str:
     """Lay out the brief.
 
@@ -1161,6 +1166,12 @@ def _render_brief(
     budget = _brief_body_limit(reserve)
     if head_line:
         lines.append(head_line)
+    review_line = None
+    if pending_review_count:
+        waiting = f"Waiting for owner review: {pending_review_count}. The owner can run `alice-memory review`."
+        if brief_char_len(_brief_rendered((*lines, waiting))) <= budget:
+            lines.append(waiting)
+            review_line = waiting
     lesson_line = None
     if lesson_count or lesson_scan_incomplete:
         if lesson_count > 20:
@@ -1226,7 +1237,7 @@ def _render_brief(
     for label, text, mark in ordered_items:
         admit(label, text, mark)
 
-    if len(lines) == head_lines and lesson_line is None:
+    if len(lines) == head_lines and lesson_line is None and review_line is None:
         # Nothing but the head line, if that. The empty line is true of the
         # brief and says nothing about the vault, and it never carries a count.
         if head_line:
@@ -1237,7 +1248,8 @@ def _render_brief(
             return EMPTY_SESSION_BRIEF
         return ""
     if lesson_line is not None and not head_line:
-        return "\n".join((lesson_line, SESSION_BRIEF_FRAME, *lines[1:]))
+        lines.remove(lesson_line)
+        return "\n".join((lesson_line, SESSION_BRIEF_FRAME, *lines))
     return "\n".join((SESSION_BRIEF_FRAME, *lines))
 
 

@@ -1125,7 +1125,7 @@ RULE_PUBLISHER_MESSAGE = "Only the owner or an admin key can write a rule."
 _KEPT_REJECTION_REASONS = ("unsafe_secret_storage", "agent_policy_blocked")
 
 
-def memory_commit_receipt(status: str, *, reason: str | None = None) -> str:
+def memory_commit_receipt(status: str, *, reason: str | None = None, sqlite: bool = False) -> str:
     """One line a host can print. Only a committed row is a fact."""
 
     if status == "committed":
@@ -1133,7 +1133,8 @@ def memory_commit_receipt(status: str, *, reason: str | None = None) -> str:
     if status == "confirmation_required":
         return "needs confirmation."
     if status == "review_required":
-        return "waiting in review."
+        place = "`alice-memory review`" if sqlite else "the review console"
+        return f"Waiting for owner review. The owner can approve or reject it using {place}."
     if status == "rejected" and reason == "sensitivity_above_agent_ceiling":
         return SENSITIVITY_ABOVE_CEILING_RECEIPT
     if status == "rejected" and reason == RULE_REQUIRES_PUBLISHER:
@@ -1141,17 +1142,6 @@ def memory_commit_receipt(status: str, *, reason: str | None = None) -> str:
     if status == "rejected":
         return "rejected."
     return "not recorded as a fact."
-
-
-def _with_commit_receipt(payload: JsonObject) -> JsonObject:
-    reason = payload.get("reason")
-    return {
-        **payload,
-        "receipt": memory_commit_receipt(
-            str(payload.get("status") or ""),
-            reason=str(reason) if isinstance(reason, str) else None,
-        ),
-    }
 
 
 def _reject_agent_commit_above_sensitivity_ceiling(
@@ -1540,7 +1530,7 @@ class VNextMemoryCommitService:
             self.lock_supersession_graph()
         existing = self._idempotent_memory(request.idempotency_key)
         if existing is not None and request.rule is None:
-            return _with_commit_receipt(self._idempotent_replay(memory=existing, request=request, identity=identity))
+            return self._with_commit_receipt(self._idempotent_replay(memory=existing, request=request, identity=identity))
 
         decision = self.evaluate_policy(identity=identity, request=request, record=request.rule is None)
         attachable: AttachableSources | None = None
@@ -1556,14 +1546,14 @@ class VNextMemoryCommitService:
                 elif decision.write_mode != "commit":
                     decision = self._rule_commit_refusal(decision, RULE_CANNOT_WAIT)
                 elif existing is not None:
-                    return _with_commit_receipt(self._idempotent_replay(memory=existing, request=request, identity=identity))
+                    return self._with_commit_receipt(self._idempotent_replay(memory=existing, request=request, identity=identity))
                 elif request.rule.replaces is not None:
                     replaces = self._rule_replacement_target(request.rule.replaces, identity)
             self._upsert_identity(identity)
             _append_policy_decision(self.store, identity=identity, decision=decision.policy_decision)
         if decision.write_mode == "reject":
             self._append_decision_event(identity=identity, request=request, decision=decision, target_id=None)
-            return _with_commit_receipt(
+            return self._with_commit_receipt(
                 {
                     "status": "rejected",
                     "write_mode": "reject",
@@ -1586,14 +1576,14 @@ class VNextMemoryCommitService:
             )
         try:
             if decision.write_mode == "confirm_inline":
-                return _with_commit_receipt(
+                return self._with_commit_receipt(
                     self._create_confirmation(identity=identity, request=request, decision=decision)
                 )
             if decision.write_mode == "propose_review":
-                return _with_commit_receipt(
+                return self._with_commit_receipt(
                     self._create_review_candidate(identity=identity, request=request, decision=decision)
                 )
-            return _with_commit_receipt(
+            return self._with_commit_receipt(
                 self._create_committed_memory(
                     identity=identity,
                     request=request,
@@ -1614,7 +1604,20 @@ class VNextMemoryCommitService:
                 # A plain validation error leaves this transaction, so the
                 # writes that lost the insert race roll back.
                 raise VNextMemoryCommitValidationError(str(exc)) from None
-            return _with_commit_receipt(replayed)
+            return self._with_commit_receipt(replayed)
+
+    def _with_commit_receipt(self, payload: JsonObject) -> JsonObject:
+        from alicebot_api.sqlite_store import SQLiteVNextStore
+
+        reason = payload.get("reason")
+        return {
+            **payload,
+            "receipt": memory_commit_receipt(
+                str(payload.get("status") or ""),
+                reason=str(reason) if isinstance(reason, str) else None,
+                sqlite=isinstance(self.store, SQLiteVNextStore),
+            ),
+        }
 
     @staticmethod
     def _rule_commit_refusal(decision: MemoryCommitPolicyDecision, reason: str) -> MemoryCommitPolicyDecision:
@@ -2277,6 +2280,7 @@ class VNextMemoryCommitService:
         *,
         reason: str,
         identity: AgentIdentity | None = None,
+        decision_channel: str | None = None,
     ) -> JsonObject:
         """Accept a consolidation candidate and execute the proposed merge.
 
@@ -2506,6 +2510,7 @@ class VNextMemoryCommitService:
             stage="consolidation_accepted",
             replace_entity_links=True,
         )
+        channel = {"decision_channel": decision_channel} if decision_channel else {}
         self.store.append_revision(
             {
                 "memory_id": accepted_id,
@@ -2521,6 +2526,7 @@ class VNextMemoryCommitService:
                 "actor_type": actor_type,
                 "actor_id": actor_id,
                 "metadata_json": {
+                    **channel,
                     "proposal_kind": proposal_kind,
                     "consolidation_digest": metadata.get("consolidation_digest"),
                     "superseded_member_ids": superseded_member_ids,
@@ -2540,6 +2546,7 @@ class VNextMemoryCommitService:
             target_id=accepted_id,
             trace_id=decision.trace_id,
             payload={
+                **channel,
                 "proposal_kind": proposal_kind,
                 "superseded_member_ids": superseded_member_ids,
                 "skipped_members": skipped_members,

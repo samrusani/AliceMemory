@@ -77,7 +77,7 @@ def test_review_reads_while_lifecycle_locks_are_held(closest_vault, capsys):
 
 
 def test_http_lesson_commit_has_the_existing_response(closest_vault):
-    """Guard: the HTTP commit continues to return the established receipt."""
+    """Guard edit: change the server review location in the waiting receipt."""
     from tests.support.closest_lessons_contract import commit, draft
 
     v = closest_vault
@@ -88,4 +88,28 @@ def test_http_lesson_commit_has_the_existing_response(closest_vault):
                                payload={"lesson": query, "sensitivity": "private"})
     assert status == 201
     assert set(answer) == {"lesson", "memory", "policy_decision", "proposal_id", "receipt", "status", "write_mode"}
-    assert answer["status"] == "review_required" and answer["receipt"] == "waiting in review."
+    assert answer["status"] == "review_required"
+    assert answer["receipt"] == "Waiting for owner review. The owner can approve or reject it using the review console."
+
+
+@pytest.mark.parametrize("name", ["alice_memory_commit", "alice_vnext_commit_memory"])
+@pytest.mark.parametrize("mode", ["full", "compact"])
+def test_server_mcp_commit_receipt_names_the_console(label_harness, monkeypatch, name, mode):
+    """Guard edit: change the server review location in the waiting receipt."""
+
+    from tests.unit.test_identity_claim_codes import wire
+
+    monkeypatch.delenv("ALICE_AGENT_API_KEY", raising=False)
+    monkeypatch.setenv("ALICE_MCP_LEGACY_TOOLS", "1")
+    monkeypatch.setenv("ALICE_MCP_COMMIT_RESULT", mode)
+    context = MCPRuntimeContext(database_url=label_harness.urls["app"], user_id=label_harness.user_id)
+    for _ in range(2):
+        failed, answer = wire(context, name, {
+            "title": "Calibration note",
+            "canonical_text": "An outside report describes a calibration procedure.",
+            "source_type": "web_page",
+            "idempotency_key": "calibration-from-outside",
+        })
+        assert not failed, answer
+        assert answer["status"] == "review_required"
+        assert answer["receipt"] == "Waiting for owner review. The owner can approve or reject it using the review console."

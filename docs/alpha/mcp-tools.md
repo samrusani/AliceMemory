@@ -857,8 +857,9 @@ Alice decides the outcome, never the caller:
   `precondition_failed`, each with the same message. A credential refusal
   stays `tool_request_failed`. A pending write stays out of recall until it
   is answered, and nothing expires it in the background.
-- `review_required`: external, generated, or low-confidence memory waits
-  for human review in the console.
+- Unreleased (on main, not in v0.25.0): A `review_required` receipt tells the user the owner can approve or reject the memory with `alice-memory review` on SQLite or in the review console on the Postgres stack.
+  Unreleased (on main, not in v0.25.0): A local session brief with waiting memories gives the reader's review queue count and names the same command.
+  Unreleased (on main, not in v0.25.0): An agent runs the command only on the owner's explicit instruction.
 - `rejected`: out-of-scope, unsafe, or policy-bypass attempts are blocked.
 
 ### The commit result

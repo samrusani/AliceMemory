@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Unreleased (on main, not in v0.25.0): The SQLite owner can list, inspect, approve and reject waiting memories with `alice-memory review`, and the waiting receipt and local session brief give the review location (`python -m pytest tests/unit/test_cli_owner_review.py tests/integration/test_closest_lessons_postgres.py`). v0.25.0 has no owner review command and its waiting receipt names no location (the same reproduction on the v0.25.0 tag).
+
 - Unreleased (on main, not in v0.25.0): When MCP or HTTP confirms there are no active agent keys, a fact or lesson labelled `agent_observation` can commit if the other checks allow it. In v0.25.0 this label went to review when it reached the non-direct source check (`python -m pytest tests/unit/test_keyless_observation_commit.py tests/integration/test_agent_observation_postgres.py` and the v0.25.0 comparison).
 
 - Unreleased (on main, not in v0.25.0): Explicit commits accept owner-authored rules with a reason, optional applicability and paths, and atomic replacement, and the direct SQLite MCP commands initialize a fresh vault before the first named write. v0.25.0 had no rule block and refused fresh named writes without a profile (`python -m pytest tests/unit/test_rule_block_commit.py tests/unit/test_sqlite_onramp.py tests/integration/test_rule_block_postgres.py` and the v0.25.0 launch comparison).

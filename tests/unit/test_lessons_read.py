@@ -352,8 +352,7 @@ def test_event_and_no_query_retention(vault, monkeypatch, tmp_path):
 
 
 def test_surface(monkeypatch):
-    """Guard edit: change the wording of the commit source type."""
-    """Guard: remove retirement standing from the manage tool description."""
+    """Guard edit: change the SQLite review location in the commit description."""
     import hashlib
 
     monkeypatch.delenv("ALICE_AGENT_API_KEY", raising=False)
@@ -366,8 +365,8 @@ def test_surface(monkeypatch):
     assert tools["alice_lessons"]["annotations"] == tools["alice_recall"]["annotations"]
     old = [item for item in list_mcp_tools() if item["name"] != "alice_lessons"]
     digest = hashlib.sha256(json.dumps(old, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    # The full surface includes the commit source type description.
-    assert digest == "103abf7d76c5cffa342a02b21eba32c0ee6e8491524a4da710af84f3ee9416a2"
+    # The full surface includes the owner review location in the commit description.
+    assert digest == "e06bf15a4aa05a636fdc07e37603b7ef754037eb39e281007511ac1cf2767c28"
     assert tools["alice_lessons"]["description"].endswith("With an agent key, also see what became of the lessons you wrote.")
 
 

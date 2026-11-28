@@ -215,6 +215,7 @@ _KNOWN_COMMANDS = (
     "import-chatgpt",
     "reindex-embeddings",
     "brief",
+    "review",
     "doctor",
     "demo",
     "sleep",
@@ -1119,29 +1120,32 @@ def _add_database_arguments(
     *,
     data_dir_default: str | None = DEFAULT_DATA_DIR,
     data_dir_help: str | None = None,
+    inherit_defaults: bool = False,
+    include_user_email: bool = True,
 ) -> None:
     parser.add_argument(
         "--data-dir",
-        default=data_dir_default,
+        default=argparse.SUPPRESS if inherit_defaults else data_dir_default,
         help=data_dir_help
         or f"Directory holding {DEFAULT_DB_FILENAME}. Defaults to {DEFAULT_DATA_DIR}.",
     )
     parser.add_argument(
         "--db",
-        default=None,
+        default=argparse.SUPPRESS if inherit_defaults else None,
         help="Explicit SQLite database file path. Overrides --data-dir.",
     )
     parser.add_argument(
         "--user-id",
         type=_parse_uuid,
-        default=UUID(_DEFAULT_MCP_USER_ID),
+        default=argparse.SUPPRESS if inherit_defaults else UUID(_DEFAULT_MCP_USER_ID),
         help=f"Acting local user UUID. Defaults to {_DEFAULT_MCP_USER_ID}.",
     )
-    parser.add_argument(
-        "--user-email",
-        default=DEFAULT_USER_EMAIL,
-        help=f"Email recorded for the local user row. Defaults to {DEFAULT_USER_EMAIL}.",
-    )
+    if include_user_email:
+        parser.add_argument(
+            "--user-email",
+            default=DEFAULT_USER_EMAIL,
+            help=f"Email recorded for the local user row. Defaults to {DEFAULT_USER_EMAIL}.",
+        )
 
 
 def _add_project_view_arguments(parser: argparse.ArgumentParser) -> None:
@@ -1338,6 +1342,23 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     _add_project_view_arguments(brief_parser)
+
+    review_parser = subparsers.add_parser("review", help="List or decide waiting memories as the local owner.")
+    _add_database_arguments(review_parser, include_user_email=False)
+    review_parser.add_argument("--json", action="store_true", help="Print JSON records.")
+    review_parser.add_argument("--all", action="store_true", help="Include pending confirmations and their deadlines.")
+    review_commands = review_parser.add_subparsers(dest="review_command")
+    review_list = review_commands.add_parser("list", help="List waiting memories.")
+    review_list.add_argument("--all", action="store_true", default=argparse.SUPPRESS,
+                             help="Include pending confirmations and their deadlines.")
+    for command in ("show", "approve", "reject"):
+        form = review_commands.add_parser(command, help=f"{command.capitalize()} one waiting memory.")
+        form.add_argument("memory_id", help="Memory ID from the review list.")
+        if command != "show":
+            form.add_argument("--reason", required=command == "reject", help="Reason to record in the decision.")
+    for form in review_commands.choices.values():
+        _add_database_arguments(form, inherit_defaults=True, include_user_email=False)
+        form.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="Print the JSON record.")
 
     doctor_parser = subparsers.add_parser(
         "doctor",
@@ -4993,6 +5014,9 @@ def main(argv: list[str] | None = None) -> int:
                 return _run_keys_list(args)
             if args.keys_command == "revoke":
                 return _run_keys_revoke(args)
+        if args.command == "review":
+            from alicebot_api.review_commands import run_review
+            return run_review(args)
         if args.command == "brief":
             return _run_brief(args)
         if args.command == "doctor":

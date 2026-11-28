@@ -1210,7 +1210,7 @@ GOLDENS: dict[str, dict[str, object]] = json.loads(
       "write_mode": "propose_review"
      },
      "proposal_id": "agentic-<id>",
-     "receipt": "waiting in review.",
+     "receipt": "Waiting for owner review. The owner can approve or reject it using `alice-memory review`.",
      "status": "review_required",
      "write_mode": "propose_review"
     }
