@@ -76,40 +76,81 @@ def test_review_reads_while_lifecycle_locks_are_held(closest_vault, capsys):
         print("CLOSEST_LOCK " + ", ".join(results), flush=True)
 
 
-def test_http_lesson_commit_has_the_existing_response(closest_vault):
-    """Guard edit: change the server review location in the waiting receipt."""
+@pytest.mark.parametrize("kind", ["fact", "lesson"])
+def test_http_lesson_commit_has_the_existing_response(closest_vault, kind):
+    """Guard edit: change the server lesson review location in the waiting receipt."""
     from tests.support.closest_lessons_contract import commit, draft
 
     v = closest_vault
     admin, writer = v.key("publisher", None, "admin_agent"), v.key("writer")
     query = draft()
     commit(v, admin, query, project_scope=["alpha"])
-    status, answer, _ = v.http("POST", "/v0/vnext/memories/commit", key=writer,
-                               payload={"lesson": query, "sensitivity": "private"})
-    assert status == 201
-    assert set(answer) == {"lesson", "memory", "policy_decision", "proposal_id", "receipt", "status", "write_mode"}
-    assert answer["status"] == "review_required"
-    assert answer["receipt"] == "Waiting for owner review. The owner can approve or reject it using the review console."
+    if kind == "lesson":
+        body = {"lesson": query}
+        place = "`alice_memory_correct`"
+    else:
+        body = {"title": "Calibration note", "canonical_text": "An outside report describes a calibration procedure."}
+        place = "the review console"
+    payload = {**body, "source_type": "web_page", "sensitivity": "private", "idempotency_key": "calibration-report"}
+    memory_id = None
+    for replay in (False, True):
+        status, answer, _ = v.http("POST", "/v0/vnext/memories/commit", key=writer, payload=payload)
+        assert status == 201
+        fields = {"memory", "policy_decision", "receipt", "status", "write_mode"}
+        assert set(answer) == fields | ({"lesson"} if kind == "lesson" else set()) | (
+            {"idempotent_replay"} if replay else {"proposal_id"}
+        )
+        assert answer["status"] == "review_required"
+        assert answer["receipt"] == f"Waiting for owner review. The owner can approve or reject it using {place}."
+        assert answer.get("idempotent_replay", False) is replay
+        if replay:
+            assert answer["memory"]["id"] == memory_id
+        memory_id = answer["memory"]["id"]
+    if kind == "lesson":
+        decided = v.call(admin, "alice_memory_correct", {"action": "approve", "review_item_id": memory_id})
+        assert decided["memory"]["status"] == "active"
 
 
-@pytest.mark.parametrize("name", ["alice_memory_commit", "alice_vnext_commit_memory"])
 @pytest.mark.parametrize("mode", ["full", "compact"])
-def test_server_mcp_commit_receipt_names_the_console(label_harness, monkeypatch, name, mode):
-    """Guard edit: change the server review location in the waiting receipt."""
+@pytest.mark.parametrize(("name", "kind"), [
+    ("alice_memory_commit", "fact"), ("alice_memory_commit", "lesson"), ("alice_vnext_commit_memory", "fact"),
+])
+def test_server_mcp_commit_receipt_names_the_console(label_harness, monkeypatch, name, mode, kind):
+    """Guard edit: change the server fact review location in the waiting receipt."""
 
+    from tests.support.closest_lessons_contract import draft
     from tests.unit.test_identity_claim_codes import wire
 
     monkeypatch.delenv("ALICE_AGENT_API_KEY", raising=False)
+    if name == "alice_memory_commit":
+        monkeypatch.setenv("ALICE_AGENT_API_KEY", label_harness.key("trusted_local_agent"))
+    monkeypatch.setenv("ALICE_MCP_FULL_TOOLS", "1")
     monkeypatch.setenv("ALICE_MCP_LEGACY_TOOLS", "1")
     monkeypatch.setenv("ALICE_MCP_COMMIT_RESULT", mode)
     context = MCPRuntimeContext(database_url=label_harness.urls["app"], user_id=label_harness.user_id)
-    for _ in range(2):
+    if kind == "lesson":
+        body = {"lesson": draft()}
+        place = "`alice_memory_correct`"
+    else:
+        body = {"title": "Calibration note", "canonical_text": "An outside report describes a calibration procedure."}
+        place = "the review console"
+    memory_id = None
+    for replay in (False, True):
         failed, answer = wire(context, name, {
-            "title": "Calibration note",
-            "canonical_text": "An outside report describes a calibration procedure.",
+            **body,
             "source_type": "web_page",
             "idempotency_key": "calibration-from-outside",
         })
         assert not failed, answer
         assert answer["status"] == "review_required"
-        assert answer["receipt"] == "Waiting for owner review. The owner can approve or reject it using the review console."
+        assert answer["receipt"] == f"Waiting for owner review. The owner can approve or reject it using {place}."
+        assert answer.get("idempotent_replay", False) is replay
+        current_id = answer["memory"]["id"] if "memory" in answer else answer["memory_id"]
+        if replay:
+            assert current_id == memory_id
+        memory_id = current_id
+    if kind == "lesson":
+        monkeypatch.setenv("ALICE_AGENT_API_KEY", label_harness.key("admin_agent"))
+        failed, decided = wire(context, "alice_memory_correct", {"action": "approve", "review_item_id": memory_id})
+        assert not failed, decided
+        assert decided["memory"]["status"] == "active"

@@ -71,7 +71,8 @@ Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review app
 Unreleased (on main, not in v0.25.0): An agent runs these owner commands only on the owner's explicit instruction.
 Unreleased (on main, not in v0.25.0): Lessons already awaiting review stay queued after upgrade, and a replay returns a waiting receipt with the review location.
 
-A reviewer using `alice_memory_correct` can approve a lesson with this request:
+The `alice_memory_correct` tool is on the full tool list (`ALICE_MCP_FULL_TOOLS=1`).
+A reviewer can approve a lesson with this request:
 
 ```json
 {"action":"approve","review_item_id":"00000000-0000-4000-8000-000000000001"}

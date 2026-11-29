@@ -217,7 +217,7 @@ def _review_queue_rows(
 
 
 def count_pending_review(store, identity: AgentIdentity | None) -> int:
-    """Count the default queue page without recording an access or producing excerpts."""
+    """Count the reader's default queue view without recording an access or producing excerpts."""
 
     from alicebot_api.vnext_label_guard import label_read_scope
 
@@ -227,13 +227,11 @@ def count_pending_review(store, identity: AgentIdentity | None) -> int:
         domains=tuple(VNEXT_DOMAINS),
         sensitivity_allowed=_REVIEW_SENSITIVITIES,
     )
-    if decision.decision == "blocked":
-        return 0
     with label_read_scope(store):
         rows = _review_queue_rows(
             store, identity=identity, decision=decision, status="candidate", label_projection=True,
         )
-    return min(len(rows), DEFAULT_CONTINUITY_REVIEW_LIMIT)
+    return len(rows)
 
 
 def _vnext_memory_review(
@@ -385,18 +383,46 @@ def _vnext_memory_review(
         )
         if not owner_cli:
             rows = rows[:limit]
-        items = [
-            present_model_item(
+        preview_guard = None
+        preview_ids: set[str] = set()
+        if owner_cli:
+            from alicebot_api.vnext_label_guard import LabelGuard
+
+            # A derived row can carry a stored level below its effective one.
+            # Keep excerpts within the same selection the owner list used before.
+            preview_guard = LabelGuard.for_filters(
+                store, decision.effective_domains, _REVIEW_SENSITIVITIES,
+                decision.effective_project_scope, identity=identity,
+            )
+            preview_rows = [row for row in rows if str(row.get("sensitivity") or "unknown") in _REVIEW_SENSITIVITIES]
+            preview_ids = {str(row["id"]) for row in preview_guard.admit_rows("memory", preview_rows)}
+        items: list[JsonObject] = []
+        for row in rows:
+            if preview_guard is not None and str(row["id"]) not in preview_ids:
+                sensitivity = str(row.get("sensitivity") or "unknown")
+                if sensitivity in _REVIEW_SENSITIVITIES:
+                    effective = preview_guard.effective_row("memory", row)
+                    if effective is not None:
+                        sensitivity = str(effective.get("sensitivity") or sensitivity)
+                items.append({
+                    "id": str(row["id"]),
+                    "writer": {**memory_writer(store, row)},
+                    "sensitivity": sensitivity,
+                    "text_withheld": True,
+                    **_owner_queue_fields(row),
+                })
+                continue
+            items.append(present_model_item(
                 _compact_vnext_memory(row, provenance_count=_provenance_count(store, row.get("id"))),
                 source=row,
                 writer=memory_writer(store, row),
-            )
-            for row in rows
-        ]
+            ))
     if vnext_status != "active":
         waiting_count = 0
         for row, item in zip(rows, items, strict=True):
             if owner_cli:
+                if item.get("text_withheld") is True:
+                    continue
                 item.update(_owner_queue_fields(row))
             lesson = _waiting_lesson(row)
             if lesson is None:

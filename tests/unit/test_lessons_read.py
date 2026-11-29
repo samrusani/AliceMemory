@@ -365,8 +365,8 @@ def test_surface(monkeypatch):
     assert tools["alice_lessons"]["annotations"] == tools["alice_recall"]["annotations"]
     old = [item for item in list_mcp_tools() if item["name"] != "alice_lessons"]
     digest = hashlib.sha256(json.dumps(old, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    # The full surface includes the owner review location in the commit description.
-    assert digest == "dd062d41b8259c884db0dc305c61664134e6f0eddea567ddc10b832d1c7fb57e"
+    # The full surface includes the owner review location for facts and lessons in the commit description.
+    assert digest == "5288281efc7389465d19d90fbf037a1f562802ce71050b397bacb13cc0f27d56"
     assert tools["alice_lessons"]["description"].endswith("With an agent key, also see what became of the lessons you wrote.")
 
 

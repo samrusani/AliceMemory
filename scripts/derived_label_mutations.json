@@ -980,10 +980,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1330,
+          "line": 1331,
           "before": "A call answered HTTP 404 changes nothing",
           "after": "A call answered HTTP 404 may change a thing",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -1144,10 +1144,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1330,
+          "line": 1331,
           "before": "the only row it adds is the policy event that the operator gate records for its own refusal",
           "after": "it adds no row",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -1160,10 +1160,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1330,
+          "line": 1331,
           "before": "counts only the derived rows the caller may read now",
           "after": "counts the derived rows",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -1587,17 +1587,17 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3077,
+          "line": 3083,
           "before": "memory = effective_row_for_fence(self.store, identity, kind, memory)\n        return self._policy_checked_write(",
           "after": "return self._policy_checked_write(",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         },
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2866,
+          "line": 2872,
           "before": "settled = effective_row_for_fence(self.store, identity, kind, memory)\n        domains, sensitivity_allowed, project_scope, project_floor = policy_labels(settled)",
           "after": "settled = memory\n        domains, sensitivity_allowed, project_scope, project_floor = policy_labels(settled)",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -1754,10 +1754,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 270,
+          "line": 268,
           "before": "            if memory is None or outside_caller_limits(store, identity, \"memory\", memory):",
           "after": "            if memory is None:",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -1770,10 +1770,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 674,
+          "line": 700,
           "before": "        if target is None or outside_caller_limits(store, identity, \"memory\", target):",
           "after": "        if target is None:",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -1786,10 +1786,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 754,
+          "line": 780,
           "before": "        if memory is None or outside_caller_limits(store, identity, \"memory\", memory):\n            raise MCPReferenceNotFoundError(f\"memory {memory_id} was not found\")\n        # Re-authorize the row after acquiring its mutation lock.",
           "after": "        if memory is None:\n            raise MCPReferenceNotFoundError(f\"memory {memory_id} was not found\")\n        # Re-authorize the row after acquiring its mutation lock.",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -1819,10 +1819,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3016,
+          "line": 3022,
           "before": "        self._answer_as_missing_if_unreadable(\n            identity=identity, decision=decision, memory=memory, target_type=target_type, answer_as_missing=answer_as_missing\n        )\n        return self._record_write_decision(",
           "after": "        return self._record_write_decision(",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -1835,10 +1835,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3058,
+          "line": 3064,
           "before": "            self._answer_as_missing_if_unreadable(\n                identity=identity, decision=decision, memory=memory, target_type=\"memory\", answer_as_missing=answer_as_missing\n            )\n            self._record_write_decision(identity=identity, decision=decision, memory=memory)",
           "after": "            self._record_write_decision(identity=identity, decision=decision, memory=memory)",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -1851,10 +1851,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2973,
+          "line": 2979,
           "before": "if not answer_as_missing or decision.decision != \"blocked\":",
           "after": "if not answer_as_missing or decision.decision != \"blocked\" or memory.get(\"deleted_at\") is not None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -1867,10 +1867,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2054,
+          "line": 2060,
           "before": "if successor is None or outside_caller_limits(self.store, identity, \"memory\", successor):",
           "after": "if successor is None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -1883,10 +1883,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 1694,
+          "line": 1700,
           "before": "            answer_as_missing=False,\n        )\n        confirmation_now = _agentic_metadata(memory).get(\"confirmation\")",
           "after": "        )\n        confirmation_now = _agentic_metadata(memory).get(\"confirmation\")",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -2034,10 +2034,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1340,
+          "line": 1341,
           "before": "The call now writes what a call on a missing id writes, which is nothing: no policy event and no agent record, because a key reads them back in its own policy telemetry. ",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -2066,10 +2066,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2973,
+          "line": 2979,
           "before": "if not answer_as_missing or decision.decision != \"blocked\":",
           "after": "if not answer_as_missing or decision.decision != \"blocked\" or memory.get(\"deleted_at\") is not None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -2082,10 +2082,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2973,
+          "line": 2979,
           "before": "if not answer_as_missing or decision.decision != \"blocked\":",
           "after": "if not answer_as_missing or decision.decision != \"blocked\" or memory.get(\"deleted_at\") is not None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -2098,10 +2098,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2973,
+          "line": 2979,
           "before": "if not answer_as_missing or decision.decision != \"blocked\":",
           "after": "if not answer_as_missing or decision.decision != \"blocked\" or memory.get(\"deleted_at\") is not None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -2114,10 +2114,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2973,
+          "line": 2979,
           "before": "if not answer_as_missing or decision.decision != \"blocked\":",
           "after": "if not answer_as_missing or decision.decision != \"blocked\" or memory.get(\"deleted_at\") is not None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -2130,10 +2130,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2973,
+          "line": 2979,
           "before": "if not answer_as_missing or decision.decision != \"blocked\":",
           "after": "if not answer_as_missing or decision.decision != \"blocked\" or memory.get(\"deleted_at\") is not None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -2146,10 +2146,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2973,
+          "line": 2979,
           "before": "if not answer_as_missing or decision.decision != \"blocked\":",
           "after": "if not answer_as_missing:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -2210,10 +2210,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1101,
+          "line": 1102,
           "before": "A refused `redact` of an archived or redacted row writes nothing, as a",
           "after": "A refused `redact` of an archived or redacted row is audited, as a",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -3844,10 +3844,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3351,
+          "line": 3357,
           "before": "            \"revisions\": revisions,\n            \"events\": events,\n            \"provenance_links\": links,",
           "after": "            \"revisions\": revisions,\n            \"events\": [],\n            \"provenance_links\": links,",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -3860,10 +3860,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3351,
+          "line": 3357,
           "before": "            \"revisions\": revisions,\n            \"events\": events,\n            \"provenance_links\": links,",
           "after": "            \"revisions\": [],\n            \"events\": events,\n            \"provenance_links\": links,",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -4004,10 +4004,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1338,
+          "line": 1339,
           "before": "`GET /v0/vnext/memories/{id}/audit` returns the same lists for a readable derived memory, in the memory, its revisions and the `changes` of its events, the ids of archived members included. ",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -4762,10 +4762,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1338,
+          "line": 1339,
           "before": " The words of a memory that was redacted after the report was made stay in the report as well, but a report that recorded a redacted memory is read by the owner and an unbound admin key only (see [Redacted memories](#redacted-memories)).",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -5193,10 +5193,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1552,
+          "line": 1553,
           "before": "redacting a memory now restricts reports and derived rows built from it to the owner and an unbound admin key until they are regenerated without it",
           "after": "redacting a memory leaves reports as they were",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -5257,10 +5257,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1556,
+          "line": 1557,
           "before": "Archiving keeps reports' historical content and does not restrict them.",
           "after": "Archiving restricts them.",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -5389,10 +5389,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1558,
+          "line": 1559,
           "before": "The recommended fix of the check is to regenerate or delete those reports, and not `alicebot vnext labels repair`",
           "after": "The recommended fix of the check is labels repair",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -5649,10 +5649,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1566,
+          "line": 1567,
           "before": "only when that key may read every labelled row the edge joins and none of them is redacted",
           "after": "for every key",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -5665,10 +5665,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1566,
+          "line": 1567,
           "before": "From v0.20.2, a graph edge has no label",
           "after": "From v0.20.2, the graph edges are the exception: they have no label",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -5681,10 +5681,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1568,
+          "line": 1569,
           "before": "The only tools a key can call are the core tools",
           "after": "A key can call any tool",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -5700,7 +5700,7 @@
           "line": 345,
           "before": "It does not rewrite\n  the reports and cards made from the memory before: they keep the words they\n  copied",
           "after": "It rewrites\n  the reports and cards made from the memory before: they lose the words they\n  copied",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -5971,10 +5971,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1566,
+          "line": 1567,
           "before": "A project end that names the project by a name or by an id that finds no project row hides nothing",
           "after": "A project end hides every edge",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -6083,10 +6083,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1338,
+          "line": 1339,
           "before": "but a report that recorded a redacted memory is read by the owner and an unbound admin key only (see [Redacted memories](#redacted-memories))",
           "after": "but a report that recorded a redacted memory is read like any other report (see [Redacted memories](#redacted-memories))",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -6099,10 +6099,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1338,
+          "line": 1339,
           "before": "and a key that can read the report reads those words (from v0.21.0, a key with limits no longer reads the roll-up entry or the member digest of a row it may not read);",
           "after": "(from v0.21.0, a key with limits no longer reads the roll-up entry or the member digest of a row it may not read);",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -6163,10 +6163,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1330,
+          "line": 1331,
           "before": "and the rule that fences it is under [Graph edges and beliefs](#redacted-memories-and-the-graph).",
           "after": "and its limit is listed in the release security note.",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -6211,10 +6211,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1566,
+          "line": 1567,
           "before": "The review route checks the memory, source, belief and entity ends only, so it also refuses an edge whose end is an artifact, an open loop or a project to a key with limits, as it refuses an edge whose end no longer exists, even when that key may read the row and the neighborhood lists the edge. ",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -6435,10 +6435,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3275,
+          "line": 3281,
           "before": "        if guard.active:\n            rows = SavedProvenanceReader(",
           "after": "        if False:\n            rows = SavedProvenanceReader(",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -7108,10 +7108,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3272,
+          "line": 3278,
           "before": "rows = newest_admitted_rows(\n            guard, \"memory\", lambda size: self._newest_commits(size, **lesson_options), want=max(limit, 1),\n        )",
           "after": "rows = newest_admitted_rows(\n            guard, \"memory\", lambda size: self._newest_commits(size, **lesson_options), want=limit,\n        )",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -7640,10 +7640,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1366,
+          "line": 1367,
           "before": "(the sweep holds it as an expected failure).",
           "after": "(the sweep holds it as an expected failure); and `POST /v0/vnext/queue/process-next` answers HTTP 500 to every caller because its claim statement is ambiguous in PostgreSQL.",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -7864,10 +7864,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1346,
+          "line": 1347,
           "before": " A task that completes writes `task.updated` and `queue.task_completed`, and both name the artifact the task made, so the workspace feed of a key with a ceiling holds neither event, and not the id of the artifact, when the task was above its ceiling.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -7912,10 +7912,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1366,
+          "line": 1367,
           "before": " and, for a task that a worker has claimed, of its claim event (`task.claimed`) and of its failure events (`task.updated` and `queue.task_failed`)",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -8843,10 +8843,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1356,
+          "line": 1357,
           "before": "A loop that was made earlier and is found again by its digest is judged on its effective labels like a new loop: ",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -9408,10 +9408,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "a quote saved of a memory follows that memory as a quote saved of a source follows its source",
           "after": "a quote saved of a memory is shown to every caller",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -9440,10 +9440,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "`memory_ids`, `memory_ref`, `memory_refs`, `memory_references`, `source_memory_ids`",
           "after": "`memory_ids`, `memory_ref`, `memory_refs`, `memory_references`, `source_memory_ids`, `memory_notes`",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -9472,10 +9472,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1562,
+          "line": 1563,
           "before": "but not through recall, the context pack or the default context tree, because the default sensitivity filter of those three reads an unverified row as regulated.",
           "after": "and through recall, the context pack and the default context tree, because the default sensitivity filter of those three reads an unverified row as regulated.",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10049,10 +10049,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "is looked up as well, because it may name a memory:",
           "after": "is not looked up, because it names no memory:",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10081,10 +10081,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "the `quote` and the `conversation_excerpt` become `null`, and so does any other text in the entry (a sentence that has the id in it, or a string in a `memory_id`, `source_id`, `id` or `ref` field that holds more than an id), while the entry keeps its ids, its numbers and its booleans under the fields the product writes",
           "after": "the `quote` and the `conversation_excerpt` become `null` while the entry keeps every other field",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10097,10 +10097,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1562,
+          "line": 1563,
           "before": "A request that names every sensitivity lists them: the `sensitivity_allowed` argument of `alice_recall` and of the context pack, and the `sensitivity_allowed` query of the context tree.",
           "after": "A request that names every sensitivity (the `sensitivity_allowed` option of the context pack, the `sensitivity_allowed` query of the context tree) lists them. Recall takes no sensitivity argument, so it never lists them.",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10129,10 +10129,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "and the three feeds of events (the recent events and the agent activity of the workspace, and the events of a source trace) hold that payload to the same rule as the events of one memory in its audit",
           "after": "and nothing else holds that payload",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10403,10 +10403,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "recent events, agent activity and the source traces it embeds), the project dashboard",
           "after": "recent events and the source traces it embeds), the project dashboard",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10451,10 +10451,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "and a `#` and what follows it after a reference is dropped, so `memory:<id>#chunk-1` reads `memory:<id>`",
           "after": "and a `#` fragment after a reference is kept",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10499,10 +10499,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "Not judged: the text of an entry beside a refused ref that names a stored source or memory the caller may read, which keeps the strings under the fields the product writes, a `quote` or a string beside a `source_id` (the reader cannot tell whose words they are; every other field name goes from it with its value); words a writer typed in a field that is not a ref",
           "after": "Not judged: the name of a field, which is kept as written (a word used as a key cannot be told from a label); text in an entry that names no refused memory, beside an entry that does (an entry that names nothing loses its `quote` and `conversation_excerpt`, and no other string); words a writer typed in a field that is not a ref",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10531,10 +10531,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": " A ref that lists tens of thousands of ids is read in several passes and its ids are looked up in slices of 500, so each page that returns the commit takes longer in proportion to the size of the ref, bounded by the body limit: about eight times as long at 100,000 ids on SQLite, against a few milliseconds more for a page of ordinary commits.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10787,10 +10787,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3575,
+          "line": 3581,
           "before": "            \"source_refs\": json_safe(list(request.source_refs)),\n            \"conversation_excerpt\": request.conversation_excerpt,\n",
           "after": "            \"source_refs\": [{\"source_id\": ref, \"label\": \"x\"} for ref in request.source_refs],\n            \"conversation_excerpt\": request.conversation_excerpt,\n",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -10819,10 +10819,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "The names of the fields are withheld with their values. A name holds words whatever its value is, so the entry keeps a field only when its name is one the product writes (the memory reference keys,",
           "after": "The names of the fields are kept as written (the memory reference keys,",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10835,10 +10835,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "a `text`, `excerpt`, `snippet`, `note` or `page` field goes whole, and so does an id that sits under a name such as `origin`, `ref_id` or `evidence`",
           "after": "a `text` field goes",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10851,10 +10851,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": " From v0.21.0 the commit route, the memory proposal and the agent-output ingest (the sync of the `agent_output` connector included) refuse an entry of `source_refs` that is an object, a number, a boolean, `null`, a nested array, a blank string or a string that is the text of a JSON object or array (v0.20.2 accepted and stored one as sent), so the reader is the fence for the rows stored by earlier releases.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -10867,10 +10867,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "`source_ref`, `source_refs`, `source_references`, `selected_source_ids` and `sources`, `id`, `ref`,",
           "after": "`source_ref`, `source_refs`, `selected_source_ids` and `sources`, `id`, `ref`,",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -11876,10 +11876,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "An entry names a row when a reference position says so (`source_id`, `memory_id`, a `source:` or `memory:` ref) and the row is stored and readable by the caller, and only then does it keep its text; an id under `chunk_id`, in a sentence or in a quote, and an id that names no stored row, name nothing, so adding one to an entry keeps no quote.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -11892,10 +11892,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": "A quote or an excerpt that is an object or a list is read like the rest of the ref, and an id typed in the text of a quote or of the commit's excerpt (`memory:<id> words`) takes the quote when it names a stored memory the caller may not read. ",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -11908,10 +11908,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1317,
+          "line": 1318,
           "before": "the same rule holds the other rows that keep a structure their writer chose. A source made by the agent-output ingest keeps the `source_refs` it was sent in its `metadata_json` and again in `metadata_json.raw_payload`.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -11924,10 +11924,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1317,
+          "line": 1318,
           "before": "now show a key with limits both copies of the refs with the ids and a `null` quote, and drop an entry that names a source the key may not read; the stored row is not changed.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -11940,10 +11940,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1317,
+          "line": 1318,
           "before": "`alicebot vnext memories audit` with an agent key now authorizes the memory and its replacement chain as the audit route does and holds the result to the reader; in v0.20.0 it returned the audit as stored to a key that reached it.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -12036,10 +12036,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1310,
+          "line": 1311,
           "before": "returns the source subject to the route's current read fence (the memory audit, recent commits and source routes hold a\nsaved quote, and the refs a source kept, to the caller now, see the paragraphs below);",
           "after": "returns what was stored subject to the route's current read fence (the memory audit and recent commits routes hold a\nsaved quote to the caller now, see the paragraph below);",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -12260,10 +12260,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1315,
+          "line": 1316,
           "before": ", and the entry beside a refused ref is held to the same rule on names whether or not it names a readable row: one that names nothing readable loses its text as well, and one that names a stored source or memory the caller may read keeps its text and loses every name the product does not write, with its value",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -13751,10 +13751,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1359,
+          "line": 1360,
           "before": "a failed item or a failed sync without the id the importer gave the item (for a file, its path) and without the cursor",
           "after": "a failed sync without the cursor",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -14007,10 +14007,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1366,
+          "line": 1367,
           "before": "a key that imports a public item at a path it already knows (it was told the path or guessed it) is then shown a failed import of that same path, so it can confirm that a failed import of a path it can name exists, and it learns the path it sent and nothing about the file; and the workspace",
           "after": "and the workspace",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -14023,10 +14023,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1361,
+          "line": 1362,
           "before": " `failed_external_ids` follows it too, each id in its place in the list: a folder sync names files the caller never sent, and an item the caller did send that failed is `null` as well unless an import of it made a source the key may read.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -14359,10 +14359,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1348,
+          "line": 1349,
           "before": "A report the caller may not read now is left out, whether the run made it or found it again under the same digest. ",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -14407,10 +14407,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1348,
+          "line": 1349,
           "before": "The four generation routes answer HTTP 404 with `{\"detail\": \"vNext artifact was not found\"}`, and the tools `alice_generate_daily_brief`, `alice_generate_weekly_synthesis`, `alice_generate_connections`, `alice_generate_contradictions` and `alice_vnext_find_connections`, and the `daily_brief`, `weekly_synthesis`, `connection_report` and `contradiction_report` branches of `alice_vnext_generate_artifact`, answer the error `not_found`. ",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -14634,7 +14634,7 @@
           "line": 634,
           "before": "            refuse_unstorable_json(ref, name=\"each source_ref\")\n",
           "after": "            pass\n",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -15564,7 +15564,7 @@
           "line": 2220,
           "before": "    if name != \"alice_open_loops\":\n        return False\n",
           "after": "    if True:\n        return False\n",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -15580,7 +15580,7 @@
           "line": 2227,
           "before": "    return action is None or (isinstance(action, str) and action.strip().lower() in (\"\", \"list\"))\n",
           "after": "    return True\n",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -15721,10 +15721,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1453,
+          "line": 1454,
           "before": "`alice_open_loops` with its `list` action), is run once more with every stored",
           "after": "`alice_open_loops`), is run once more with every stored",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -15737,10 +15737,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1456,
+          "line": 1457,
           "before": "written is never run twice",
           "after": "written may be run twice",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -18829,10 +18829,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 416,
+          "line": 442,
           "before": "    \"text\",\n    \"decision_text\",\n",
           "after": "    \"text\",\n",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -19457,7 +19457,7 @@
           "line": 640,
           "before": "        if not is_producer_source_ref(ref):\n            raise VNextMemoryCommitValidationError(SOURCE_REF_SHAPE_MESSAGE)\n",
           "after": "        if False and not is_producer_source_ref(ref):\n            raise VNextMemoryCommitValidationError(SOURCE_REF_SHAPE_MESSAGE)\n",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24074,7 +24074,7 @@
           "line": 1096,
           "before": "        reasons.append(\"lesson_requires_approval\")\n        mode = \"propose_review\"\n        status = \"review_required\"\n        reason = \"lesson_requires_approval\"",
           "after": "        pass",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24090,7 +24090,7 @@
           "line": 1033,
           "before": "    if promotion_settings is not None and request.lesson is None and request.rule is None:",
           "after": "    if promotion_settings is not None and request.rule is None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24106,7 +24106,7 @@
           "line": 1067,
           "before": "        if \"instruction_shaped_content\" in lesson_floor_hits:",
           "after": "        if False:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24122,7 +24122,7 @@
           "line": 99,
           "before": "    hard_floor_hits,",
           "after": "    writer_trust_for as hard_floor_hits,",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24151,10 +24151,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 4464,
+          "line": 4470,
           "before": "if path.startswith((\"/\", \"~\")) or \"..\" in path.split(\"/\") or re.search(r\"^[A-Za-z]:\", path) or \":\" in path:",
           "after": "if False:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24170,7 +24170,7 @@
           "line": 493,
           "before": "        payload[\"lesson\"] = request.lesson.to_value_record()",
           "after": "        pass",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24183,10 +24183,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 4628,
+          "line": 4634,
           "before": "        domain = (\n            \"project\"\n            if domain_raw is None\n            else _enum_value(domain_raw, field_name=\"domain\", allowed_values=VNEXT_DOMAINS, aliases=_DOMAIN_ALIASES)\n        )\n        title = _optional_text(payload.get(\"title\")) or lesson_derived_title(lesson)",
           "after": "        domain = _enum_value(\n            domain_raw if domain_raw is not None else \"unknown\",\n            field_name=\"domain\",\n            allowed_values=VNEXT_DOMAINS,\n            aliases=_DOMAIN_ALIASES,\n        )\n        title = _optional_text(payload.get(\"title\")) or lesson_derived_title(lesson)",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24199,10 +24199,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2098,
+          "line": 2104,
           "before": "        # A memory that carries a lesson is never corrected: the block and the\n        # derived text would disagree. Every identity is refused; the lesson\n        # changes by rejecting the memory and recording a new one.\n        refuse_lesson_mutation(memory, with_text=True)",
           "after": "        pass",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24215,10 +24215,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 678,
+          "line": 704,
           "before": "        if resolved_action in {\"edit\", \"supersede\"}:\n            # The shared service check, not a copy: a memory that carries a\n            # lesson is never edited or superseded in place, so the block and\n            # the derived text can never disagree. The refusal carries the\n            # fixed words, which the caller reads.\n            try:\n                refuse_lesson_mutation(target, with_text=True)\n            except VNextMemoryCommitValidationError as exc:\n                raise MCPInvalidRequestError(str(exc)) from None",
           "after": "        if False:\n            pass",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -24231,10 +24231,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 1806,
+          "line": 1812,
           "before": "        # A memory that carries a lesson is never confirmed with new text: the\n        # block and the derived text would disagree. A confirm without new\n        # text works and keeps the block.\n        refuse_lesson_mutation(memory, with_text=canonical_text is not None)",
           "after": "        pass",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24250,14 +24250,14 @@
           "line": 680,
           "before": "    scanned_refs: tuple[object, ...] = request.source_refs\n    if request.lesson is not None:\n        scanned_refs = (*request.source_refs, *request.lesson.paths)",
           "after": "    scanned_refs: tuple[object, ...] = request.source_refs",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         },
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
           "line": 1059,
           "before": "        if request.lesson.paths:\n            lesson_floor_candidate = replace(\n                lesson_floor_candidate,\n                conversation_excerpt=\" \".join(\n                    (*((lesson_floor_candidate.conversation_excerpt or \"\").split()), *request.lesson.paths)\n                ).strip(),\n            )",
           "after": "        pass",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24273,7 +24273,7 @@
           "line": 1059,
           "before": "        if request.lesson.paths:\n            lesson_floor_candidate = replace(\n                lesson_floor_candidate,\n                conversation_excerpt=\" \".join(\n                    (*((lesson_floor_candidate.conversation_excerpt or \"\").split()), *request.lesson.paths)\n                ).strip(),\n            )",
           "after": "        pass",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24286,10 +24286,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 4469,
+          "line": 4475,
           "before": "        if \"\\\\\" in path:\n            raise VNextMemoryCommitValidationError(\n                f\"{field} entries must be repo-relative paths or globs: a backslash is not a path separator\"\n            )",
           "after": "        pass",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24305,7 +24305,7 @@
           "line": 1067,
           "before": "        if \"instruction_shaped_content\" in lesson_floor_hits:\n            reasons.append(\"lesson_instruction_shaped\")\n            mode = \"reject\"\n            status = \"rejected\"\n        elif \"credential_material\" in lesson_floor_hits:",
           "after": "        if lesson_floor_hits:\n            reasons.append(\"lesson_instruction_shaped\")\n            mode = \"reject\"\n            status = \"rejected\"\n        elif False:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24337,7 +24337,7 @@
           "line": 948,
           "before": "    elif (secret_verdict := _request_contains_secret_marker(request)) is not None:",
           "after": "    elif request.lesson is not None:\n        pass\n    elif (secret_verdict := _request_contains_secret_marker(request)) is not None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24356,7 +24356,7 @@
           "line": 993,
           "before": "    if mode == \"commit\":",
           "after": "    if mode == \"commit\" and request.lesson is None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24465,10 +24465,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 4469,
+          "line": 4475,
           "before": "if \"\\\\\" in path:",
           "after": "if False:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24481,10 +24481,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 4464,
+          "line": 4470,
           "before": "if path.startswith((\"/\", \"~\")) or \"..\" in path.split(\"/\") or re.search(r\"^[A-Za-z]:\", path) or \":\" in path:",
           "after": "if False:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -24539,7 +24539,7 @@
           "line": 2198,
           "before": "        \"alice_lessons\",\n        \"alice_resume\",",
           "after": "        \"alice_resume\",",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -24811,7 +24811,7 @@
           "line": 2198,
           "before": "        \"alice_lessons\",\n        \"alice_resume\",",
           "after": "        \"alice_resume\",",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -24923,7 +24923,7 @@
           "line": 28,
           "before": "    \"lessons.py\",\n",
           "after": "",
-          "sha256": "ede8ba0e535b78e84e5be7948491f6937791067e1c780e7d4da6c16405ce2ec3"
+          "sha256": "490217e532d7c1284735302785cc6368177c630475a3cd3c5689fdc67ca8c086"
         }
       ],
       "pytest": [
@@ -24939,7 +24939,7 @@
           "line": 257,
           "before": "        \"name\": \"alice_capture\",",
           "after": "        \"name\": \"alice_capture_mutant\",",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -24971,7 +24971,7 @@
           "line": 1134,
           "before": "    {\n        \"name\": \"alice_lessons\",\n        \"description\": (\n            \"Find published lessons relevant to a task or the files about to be touched. \"\n            \"With an agent key, also see what became of the lessons you wrote.\"\n        ),\n        \"inputSchema\": {\n            \"type\": \"object\",\n            \"additionalProperties\": False,\n            \"required\": [\"task\"],\n            \"properties\": {\n                **_AGENT_IDENTITY_SCHEMA_PROPERTIES,\n                \"task\": {\"type\": \"string\", \"description\": \"What the agent is about to do.\"},\n                \"paths\": {\"type\": \"array\", \"maxItems\": 16, \"items\": {\"type\": \"string\"}, \"description\": \"Files the agent is about to touch.\"},\n                \"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 10, \"description\": \"Maximum lessons to return, default five.\"},\n            },\n        },\n    },\n",
           "after": "",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -27045,7 +27045,7 @@
           "line": 62,
           "before": "\"do_instead\":\"Review the release checks after editing the notes.\"",
           "after": "\"instead\":\"Review the release checks after editing the notes.\"",
-          "sha256": "f527b749e4bbd35eca4713630121dd23e0cee57ff734b92068cebc2e9e9c2205"
+          "sha256": "c2a61c6ae76603e4ed0e6c6ab4b9033613c6f5180e64af56b7195602fc799728"
         }
       ],
       "pytest": [
@@ -27338,10 +27338,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 1670,
+          "line": 1676,
           "before": "        if memory is None:\n            raise MemoryNotFoundError(\"confirmation was not found\")",
           "after": "        if memory is None:\n            raise VNextMemoryCommitValidationError(\"confirmation was not found\")",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -27933,7 +27933,7 @@
           "line": 107,
           "before": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.",
           "after": "Stable identifier of the calling agent.",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -27949,7 +27949,7 @@
           "line": 107,
           "before": "\"Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.\"",
           "after": "(\"x\" * 300 + \"Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.\")",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -28074,10 +28074,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1055,
+          "line": 1056,
           "before": "Leave out `agent_id`, `agent_identity`, `permission_profile` and `project_scope`, or narrow them",
           "after": "Leave out `agent_id`, `permission_profile` and `project_scope`, or narrow them",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -28090,10 +28090,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1055,
+          "line": 1056,
           "before": "| `identity_claim_refused` | An identity field claims an agent, profile or project scope the caller's key does not grant, or contains a blank project scope item. | Leave out `agent_id`, `agent_identity`, `permission_profile` and `project_scope`, or narrow them to what the key grants, then retry. |\n",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -28125,7 +28125,7 @@
           "line": 107,
           "before": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.",
           "after": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one. Extra.",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -28141,7 +28141,7 @@
           "line": 107,
           "before": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one.",
           "after": "Calling agent identifier. With an agent key, omit it: the key sets it. A keyless caller may declare one. Extra.",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -28938,10 +28938,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2911,
+          "line": 2917,
           "before": "if action != \"memory.unexpire\" and (",
           "after": "if False and action != \"memory.unexpire\" and (",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -28954,10 +28954,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2920,
+          "line": 2926,
           "before": "if commit_block_kind(memory, legacy_lesson=True) is not None and not caller_may_publish_lesson(identity):",
           "after": "if False and commit_block_kind(memory, legacy_lesson=True) is not None and not caller_may_publish_lesson(identity):",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -28970,10 +28970,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2911,
+          "line": 2917,
           "before": "if action != \"memory.unexpire\" and (",
           "after": "if False and action != \"memory.unexpire\" and (",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -28986,10 +28986,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2920,
+          "line": 2926,
           "before": "if commit_block_kind(memory, legacy_lesson=True) is not None and not caller_may_publish_lesson(identity):",
           "after": "if False and commit_block_kind(memory, legacy_lesson=True) is not None and not caller_may_publish_lesson(identity):",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -29002,10 +29002,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2058,
+          "line": 2064,
           "before": "self.refuse_unauthorized_write(identity=identity, action=\"memory.undo\", memory=successor, retirement_target=False)",
           "after": "self.refuse_unauthorized_write(identity=identity, action=\"memory.undo\", memory=successor)",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -29021,7 +29021,7 @@
           "line": 1008,
           "before": "\"the standing to decide it; retiring or unexpiring a lesson needs publishing standing. \"",
           "after": "\"\"",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -29037,7 +29037,7 @@
           "line": 1008,
           "before": "\"the standing to decide it; retiring or unexpiring a lesson needs publishing standing. \"",
           "after": "\"\"",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -29338,10 +29338,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3490,
+          "line": 3496,
           "before": "            if content_differs or not _stored_labels_are_the_requests(memory, request, identity):",
           "after": "            if False:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -29354,10 +29354,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3490,
+          "line": 3496,
           "before": "            if content_differs or not _stored_labels_are_the_requests(memory, request, identity):",
           "after": "            if content_differs:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30282,10 +30282,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3444,
+          "line": 3450,
           "before": "            return get_memory_by_commit_digest(idempotency_key)",
           "after": "            return None",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30298,10 +30298,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3444,
+          "line": 3450,
           "before": "            return get_memory_by_commit_digest(idempotency_key)",
           "after": "            return None",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30314,10 +30314,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2605,
+          "line": 2611,
           "before": "        valid_to_iso = _valid_to_iso(valid_to)",
           "after": "        valid_to_iso = _valid_to_iso(\"9999-01-01T00:00:00Z\")",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30330,10 +30330,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2605,
+          "line": 2611,
           "before": "        valid_to_iso = _valid_to_iso(valid_to)",
           "after": "        valid_to_iso = _valid_to_iso(\"9999-01-01T00:00:00Z\")",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30394,10 +30394,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 352,
+          "line": 350,
           "before": "    elif normalized_status == \"all\":\n        vnext_status = None",
           "after": "    elif normalized_status == \"all\":\n        vnext_status = \"active\"",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -30410,10 +30410,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 352,
+          "line": 350,
           "before": "    elif normalized_status == \"all\":\n        vnext_status = None",
           "after": "    elif normalized_status == \"all\":\n        vnext_status = \"active\"",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -30538,10 +30538,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3486,
+          "line": 3492,
           "before": "            try:\n                self._assert_idempotent_request_matches(memory=memory, request=request)\n            except VNextMemoryCommitValidationError:\n                content_differs = True",
           "after": "            try:\n                pass\n            except VNextMemoryCommitValidationError:\n                content_differs = True",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30554,10 +30554,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3486,
+          "line": 3492,
           "before": "            try:\n                self._assert_idempotent_request_matches(memory=memory, request=request)\n            except VNextMemoryCommitValidationError:\n                content_differs = True",
           "after": "            try:\n                pass\n            except VNextMemoryCommitValidationError:\n                content_differs = True",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30586,10 +30586,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1359,
+          "line": 1360,
           "before": "The connector status route is an operator route: the owner on an install without active keys and an unbound trusted or admin key may call it; every other key is refused, and a call without a key is refused while an active key exists ([operator access](#saved-quotes)).",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -30730,10 +30730,10 @@
       "edits": [
         {
           "file": "docs/alpha/mcp-tools.md",
-          "line": 1355,
+          "line": 1356,
           "before": "The context-tree route is an operator route: the owner on an install without active keys and an unbound trusted or admin key may call it; every other key is refused, and a call without a key is refused while an active key exists ([operator access](#saved-quotes)).",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -30746,10 +30746,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2979,
+          "line": 2985,
           "before": "        if outside_caller_limits(self.store, identity, kind, memory):\n            raise MemoryNotFoundError(\"memory was not found\")",
           "after": "        if False and outside_caller_limits(self.store, identity, kind, memory):\n            raise MemoryNotFoundError(\"memory was not found\")",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30762,10 +30762,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2979,
+          "line": 2985,
           "before": "        if outside_caller_limits(self.store, identity, kind, memory):\n            raise MemoryNotFoundError(\"memory was not found\")",
           "after": "        if False and outside_caller_limits(self.store, identity, kind, memory):\n            raise MemoryNotFoundError(\"memory was not found\")",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30794,10 +30794,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3444,
+          "line": 3450,
           "before": "            return get_memory_by_commit_digest(idempotency_key)",
           "after": "            return None",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -30810,10 +30810,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3444,
+          "line": 3450,
           "before": "            return get_memory_by_commit_digest(idempotency_key)",
           "after": "            return None",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -35596,10 +35596,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3479,
+          "line": 3485,
           "before": "        if is_unpublished_lesson(memory) and outside_caller_limits(self.store, identity, \"memory\", memory):",
           "after": "        if is_unpublished_lesson(memory):",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -35612,10 +35612,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3479,
+          "line": 3485,
           "before": "        if is_unpublished_lesson(memory) and outside_caller_limits(self.store, identity, \"memory\", memory):",
           "after": "        if is_unpublished_lesson(memory):",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -35628,10 +35628,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3479,
+          "line": 3485,
           "before": "        if is_unpublished_lesson(memory) and outside_caller_limits(self.store, identity, \"memory\", memory):",
           "after": "        if is_unpublished_lesson(memory):",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -35644,10 +35644,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3056,
+          "line": 3062,
           "before": "        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
           "after": "        if answer_as_missing and is_unpublished_lesson(memory):\n            raise MemoryNotFoundError(\"memory was not found\")\n        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -35660,10 +35660,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3056,
+          "line": 3062,
           "before": "        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
           "after": "        if answer_as_missing and is_unpublished_lesson(memory):\n            raise MemoryNotFoundError(\"memory was not found\")\n        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -35676,10 +35676,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3056,
+          "line": 3062,
           "before": "        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
           "after": "        if answer_as_missing and is_unpublished_lesson(memory):\n            raise MemoryNotFoundError(\"memory was not found\")\n        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -35788,10 +35788,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 352,
+          "line": 350,
           "before": "    elif normalized_status == \"all\":\n        vnext_status = None",
           "after": "    elif normalized_status == \"all\":\n        vnext_status = \"candidate\"",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -35804,10 +35804,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 352,
+          "line": 350,
           "before": "    elif normalized_status == \"all\":\n        vnext_status = None",
           "after": "    elif normalized_status == \"all\":\n        vnext_status = \"candidate\"",
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -35964,10 +35964,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3056,
+          "line": 3062,
           "before": "        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
           "after": "        if answer_as_missing and is_unpublished_lesson(memory):\n            raise MemoryNotFoundError(\"memory was not found\")\n        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -35980,10 +35980,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3056,
+          "line": 3062,
           "before": "        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
           "after": "        if answer_as_missing and is_unpublished_lesson(memory):\n            raise MemoryNotFoundError(\"memory was not found\")\n        if decision.decision == \"blocked\":\n            # Records the refusal, then raises AgentPolicyBlockedError for a blocked decision.",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -36156,10 +36156,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2095,
+          "line": 2101,
           "before": "        if memory is None or outside_lesson_review_standing(memory, identity):",
           "after": "        if memory is None or is_unpublished_lesson(memory):",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -36172,10 +36172,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2095,
+          "line": 2101,
           "before": "        if memory is None or outside_lesson_review_standing(memory, identity):",
           "after": "        if memory is None or is_unpublished_lesson(memory):",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -36351,7 +36351,7 @@
           "line": 1138,
           "before": "            \"With an agent key, also see what became of the lessons you wrote.\"\n",
           "after": "",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -36367,7 +36367,7 @@
           "line": 952,
           "before": "                        \"The writer of a lesson can see its reason. Write for that writer and leave out other writers' lessons.\"\n",
           "after": "",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -36729,7 +36729,7 @@
           "before": "if row.get(\"status\") not in {\"candidate\", \"needs_review\"}:",
           "after": "if row.get(\"status\") not in {\"candidate\", \"needs_review\", \"active\"}:",
           "line": 144,
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -36824,7 +36824,7 @@
           "before": "SIMILAR_REVIEW_LIMIT = 10",
           "after": "SIMILAR_REVIEW_LIMIT = 11",
           "line": 138,
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -36967,7 +36967,7 @@
           "before": "                        \"Returns closest readable published lessons by words, paths or vectors, with reasons and no verdict on \"\n                        \"agreement, conflict or duplication.\"\n",
           "after": "",
           "line": 359,
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -36984,7 +36984,7 @@
           "before": "            \"was flagged. Use alice_memory_correct to act on an item. Waiting lessons show their fields and closest readable published \"\n            \"lessons by words, paths or vectors, with reasons and no verdict on agreement, conflict or duplication.\"",
           "after": "            \"was flagged. Use alice_memory_correct to act on an item.\"",
           "line": 882,
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -37019,8 +37019,8 @@
           "file": "apps/api/src/alicebot_api/mcp/review.py",
           "before": "                _similar_for_lesson(context, identity, lesson, str(row[\"id\"]))",
           "after": "                []",
-          "line": 406,
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "line": 432,
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -37038,8 +37038,8 @@
           "file": "apps/api/src/alicebot_api/mcp/review.py",
           "before": "            detail[\"similar\"] = _similar_for_lesson(context, identity, waiting_lesson, memory_id)",
           "after": "            detail[\"similar\"] = []",
-          "line": 329,
-          "sha256": "ff684e061e923d0e621e072950942dd65ae6d760a36ce063adf8f598473c831e"
+          "line": 327,
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
         }
       ],
       "pytest": [
@@ -37120,10 +37120,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2146,
+          "line": 2152,
           "before": "                pending_confirmation, outcome=\"confirmed\", terminal_at=now if review_standing else None",
           "after": "                pending_confirmation, outcome=\"confirmed\"",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -37136,10 +37136,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2232,
+          "line": 2238,
           "before": "                if not _confirmation_has_expired(confirmation):",
           "after": "                if False:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -37152,10 +37152,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2113,
+          "line": 2119,
           "before": "        if status in {\"candidate\", \"needs_review\", \"private_only\"} and not consolidation:",
           "after": "        if status in {\"candidate\", \"needs_review\", \"private_only\"}:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -37168,10 +37168,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2113,
+          "line": 2119,
           "before": "        if status in {\"candidate\", \"needs_review\", \"private_only\"} and not consolidation:",
           "after": "        if status in {\"candidate\", \"needs_review\", \"private_only\", \"stale\"} and not consolidation:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -37184,10 +37184,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 2224,
+          "line": 2230,
           "before": "        review = self._write_policy_decision(identity=identity, action=\"memory.review\", memory=memory)\n        if review.decision != \"blocked\":",
           "after": "        review = self._write_policy_decision(identity=identity, action=\"memory.review\", memory=memory)\n        if review.decision != \"blocked\" and confirmation is not None:",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -37200,10 +37200,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 1248,
+          "line": 1253,
           "before": "    return deadline.tzinfo is None or deadline < _utc_now()",
           "after": "    return True",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -39171,7 +39171,7 @@
           "line": 7,
           "before": "Alice runs on Linux and macOS, and Windows is not supported for now.",
           "after": "Alice runs on Linux and macOS.",
-          "sha256": "739498f0466aeb315c917436ce6e84d9239e28de8041720cf566a6e42ce7eb1b"
+          "sha256": "97b13f28eb44bdb50d0089f793aed9ab78e6dc8e97b7eee12eac6070b16870f0"
         }
       ],
       "pytest": [
@@ -39267,7 +39267,7 @@
           "line": 660,
           "before": "If both calls are accepted, a commit sent twice without an `idempotency_key` is stored twice.",
           "after": "",
-          "sha256": "dc2a6783e359fe22a53367f9e6023ed46d1f42b812f5a5ffb0794859e888d5df"
+          "sha256": "fac36fa04bed21b2aa56c563f13d87836a2806314815c03b7ff944b549146ccd"
         }
       ],
       "pytest": [
@@ -39445,10 +39445,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 1268,
+          "line": 1273,
           "before": "    return identity.no_active_agent_keys and identity.permission_profile in {\n        \"trusted_local_agent\", \"project_scoped_agent\",\n    }",
           "after": "    return False",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -39657,10 +39657,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3596,
+          "line": 3602,
           "before": "            agentic[\"keyless_lesson_publishing_standing\"] = True",
           "after": "            pass",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -39675,10 +39675,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 4650,
+          "line": 4656,
           "before": "        title = rule.rule[:80]",
           "after": "        title = rule.reason[:80]",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -39695,7 +39695,7 @@
           "line": 1121,
           "before": "RULE_REQUIRES_PUBLISHER = \"rule_requires_owner_or_admin\"",
           "after": "RULE_REQUIRES_PUBLISHER = \"rule_authority_required\"",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -39712,7 +39712,7 @@
           "line": 1122,
           "before": "RULE_CANNOT_WAIT = \"rule_cannot_wait\"",
           "after": "RULE_CANNOT_WAIT = \"rule_wait_refused\"",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -39777,10 +39777,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 3662,
+          "line": 3668,
           "before": "            if refreshed is not None:\n                memory = refreshed",
           "after": "            if refreshed is not None:\n                memory = {**refreshed, \"supersedes\": None}",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -40066,7 +40066,7 @@
           "line": 57,
           "before": "fields = {} if label is None else {\"source_type\": label}",
           "after": "fields = {} if label is None else {\"source_type\": \"agent-observation\" if label == \"agent_observation\" else label}",
-          "sha256": "67ec056b980c1677e23ac94c13728399e0e7eae299cadad86ee12775c707c8ec"
+          "sha256": "0899e35dcd081d7f48f1b36cac4f1995b3a9b7d0ce38cf775393ccb526ddb2fd"
         }
       ],
       "pytest": [
@@ -40081,10 +40081,10 @@
       "edits": [
         {
           "file": "tests/support/keyless_observation_contract.py",
-          "line": 139,
+          "line": 144,
           "before": "\"sensitivity\": \"internal\", \"source_type\": label})",
           "after": "\"sensitivity\": \"internal\", \"source_type\": \"trusted_agent\" if label == \"agent_observation\" else label})",
-          "sha256": "67ec056b980c1677e23ac94c13728399e0e7eae299cadad86ee12775c707c8ec"
+          "sha256": "0899e35dcd081d7f48f1b36cac4f1995b3a9b7d0ce38cf775393ccb526ddb2fd"
         }
       ],
       "pytest": [
@@ -40099,10 +40099,10 @@
       "edits": [
         {
           "file": "tests/support/keyless_observation_contract.py",
-          "line": 162,
+          "line": 167,
           "before": "for source in ({}, OBSERVATION):",
           "after": "for source in ({}, {\"source_type\": \"AGENT_OBSERVATION\"}):",
-          "sha256": "67ec056b980c1677e23ac94c13728399e0e7eae299cadad86ee12775c707c8ec"
+          "sha256": "0899e35dcd081d7f48f1b36cac4f1995b3a9b7d0ce38cf775393ccb526ddb2fd"
         }
       ],
       "pytest": [
@@ -40119,7 +40119,7 @@
           "line": 16,
           "before": "LABELED_RULE = {**RULE, **OBSERVATION}",
           "after": "LABELED_RULE = RULE",
-          "sha256": "67ec056b980c1677e23ac94c13728399e0e7eae299cadad86ee12775c707c8ec"
+          "sha256": "0899e35dcd081d7f48f1b36cac4f1995b3a9b7d0ce38cf775393ccb526ddb2fd"
         }
       ],
       "pytest": [
@@ -40184,7 +40184,7 @@
           "line": 112,
           "before": "raise OSError(\"synthetic count failure\")",
           "after": "return False",
-          "sha256": "ae6fbc4cb65524cb0f29633e680d10ddb9238916cc50e32fca96bbd7f706caa8"
+          "sha256": "72c4c0d8b36cbc7b8c98c327e2caa50f14594c95144a505b1b7b4cd056b9edb8"
         }
       ],
       "pytest": [
@@ -40200,7 +40200,7 @@
           "line": 126,
           "before": "raise CountError(\"synthetic count failure\")",
           "after": "return 0",
-          "sha256": "ae6fbc4cb65524cb0f29633e680d10ddb9238916cc50e32fca96bbd7f706caa8"
+          "sha256": "72c4c0d8b36cbc7b8c98c327e2caa50f14594c95144a505b1b7b4cd056b9edb8"
         }
       ],
       "pytest": [
@@ -40216,7 +40216,7 @@
           "line": 9,
           "before": "OBSERVATION = {\"source_type\": \"agent_observation\"}",
           "after": "OBSERVATION = {\"source_type\": \"trusted_agent\"}",
-          "sha256": "67ec056b980c1677e23ac94c13728399e0e7eae299cadad86ee12775c707c8ec"
+          "sha256": "0899e35dcd081d7f48f1b36cac4f1995b3a9b7d0ce38cf775393ccb526ddb2fd"
         }
       ],
       "pytest": [
@@ -40233,7 +40233,7 @@
           "line": 179,
           "before": "@pytest.mark.parametrize(\"source_type\", [\"agent_observation\", \"\"], ids=[\"observation\", \"empty\"])",
           "after": "@pytest.mark.parametrize(\"source_type\", [\"trusted_agent\", \"\"], ids=[\"observation\", \"empty\"])",
-          "sha256": "ae6fbc4cb65524cb0f29633e680d10ddb9238916cc50e32fca96bbd7f706caa8"
+          "sha256": "72c4c0d8b36cbc7b8c98c327e2caa50f14594c95144a505b1b7b4cd056b9edb8"
         }
       ],
       "pytest": [
@@ -40249,7 +40249,7 @@
           "line": 17,
           "before": "PROMOTION_PERSONA = \"personal\"",
           "after": "PROMOTION_PERSONA = \"enterprise\"",
-          "sha256": "67ec056b980c1677e23ac94c13728399e0e7eae299cadad86ee12775c707c8ec"
+          "sha256": "0899e35dcd081d7f48f1b36cac4f1995b3a9b7d0ce38cf775393ccb526ddb2fd"
         }
       ],
       "pytest": [
@@ -40266,7 +40266,7 @@
           "line": 144,
           "before": "(\"commit\", {**RULE, **fields})",
           "after": "(\"commit\", RULE)",
-          "sha256": "ae6fbc4cb65524cb0f29633e680d10ddb9238916cc50e32fca96bbd7f706caa8"
+          "sha256": "72c4c0d8b36cbc7b8c98c327e2caa50f14594c95144a505b1b7b4cd056b9edb8"
         }
       ],
       "pytest": [
@@ -40282,7 +40282,7 @@
           "line": 164,
           "before": "read_scope = [\"alpha\"]",
           "after": "read_scope = [\"beta\"]",
-          "sha256": "ae6fbc4cb65524cb0f29633e680d10ddb9238916cc50e32fca96bbd7f706caa8"
+          "sha256": "72c4c0d8b36cbc7b8c98c327e2caa50f14594c95144a505b1b7b4cd056b9edb8"
         }
       ],
       "pytest": [
@@ -40314,7 +40314,7 @@
           "line": 428,
           "before": "worked out in your own work. With active",
           "after": "worked out yourself. With active",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -40328,10 +40328,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/review_commands.py",
-          "line": 80,
+          "line": 85,
           "before": "        arguments.update(action=command, reason=args.reason)",
           "after": "        arguments.update(action=command, reason=\"A fixed reason.\")",
-          "sha256": "d6dd795390a4772bce7659e2f937cf635a5647283a29832d9e6e5e92ceafa0cc"
+          "sha256": "59e84b0bae3fbb58d4c0444808e5d6d3695c6920b1f933a2d0d435877a0420c7"
         }
       ],
       "pytest": [
@@ -40344,10 +40344,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/review_commands.py",
-          "line": 17,
+          "line": 18,
           "before": "_NOT_WAITING = \"No waiting memory with that ID.\"",
           "after": "_NOT_WAITING = \"This review item is unavailable.\"",
-          "sha256": "d6dd795390a4772bce7659e2f937cf635a5647283a29832d9e6e5e92ceafa0cc"
+          "sha256": "59e84b0bae3fbb58d4c0444808e5d6d3695c6920b1f933a2d0d435877a0420c7"
         }
       ],
       "pytest": [
@@ -40376,10 +40376,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 1136,
-          "before": "place = \"`alice-memory review`\" if sqlite else \"the review console\"",
-          "after": "place = \"`alice-memory doctor`\" if sqlite else \"the review console\"",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "line": 1137,
+          "before": "place = \"`alice-memory review`\"",
+          "after": "place = \"`alice-memory doctor`\"",
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -40392,10 +40392,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/review_commands.py",
-          "line": 35,
-          "before": "{timing}  {json.dumps(excerpt)}'",
+          "line": 39,
+          "before": "{timing}  {preview}'",
           "after": "{timing}'",
-          "sha256": "d6dd795390a4772bce7659e2f937cf635a5647283a29832d9e6e5e92ceafa0cc"
+          "sha256": "59e84b0bae3fbb58d4c0444808e5d6d3695c6920b1f933a2d0d435877a0420c7"
         }
       ],
       "pytest": [
@@ -40408,10 +40408,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 1136,
-          "before": "place = \"`alice-memory review`\" if sqlite else \"the review console\"",
-          "after": "place = \"`alice-memory review`\" if sqlite else \"the server\"",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "line": 1139,
+          "before": "place = \"`alice_memory_correct`\"",
+          "after": "place = \"the review console\"",
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -40424,10 +40424,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
-          "line": 1136,
-          "before": "place = \"`alice-memory review`\" if sqlite else \"the review console\"",
-          "after": "place = \"`alice-memory review`\" if sqlite else \"the server\"",
-          "sha256": "fc811862dfcdfef37127af3bee0a4857ff4c0d7f9fd1dee0c1df425e368e88c7"
+          "line": 1141,
+          "before": "place = \"the review console\"",
+          "after": "place = \"the server\"",
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
         }
       ],
       "pytest": [
@@ -40441,9 +40441,9 @@
         {
           "file": "apps/api/src/alicebot_api/mcp/definitions.py",
           "line": 301,
-          "before": "the owner decides with alice-memory review on SQLite",
-          "after": "the owner decides with alice-memory doctor on SQLite",
-          "sha256": "afc0fa0853d6ed28f9545587687146ba8efe08d2113a6436bb164a5861539d88"
+          "before": "the owner uses alice-memory review on SQLite",
+          "after": "the owner uses alice-memory doctor on SQLite",
+          "sha256": "1126a6ba48a3a1df0d0aebab2e01877a1447e1e3678770101cd615e8870454ff"
         }
       ],
       "pytest": [
@@ -40537,6 +40537,70 @@
         "tests/unit/test_store_graph_open_loops_split.py::test_graph_open_loop_sources_pin_all_code_sql_parameters_and_comments"
       ],
       "expected_failure": "test_graph_open_loop_sources_pin_all_code_sql_parameters_and_comments"
+    },
+    {
+      "name": "owner-review-lists-every-sensitivity",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/review_commands.py",
+          "line": 57,
+          "before": "\"sensitivity_allowed\": list(ALL_SENSITIVITY)",
+          "after": "\"sensitivity_allowed\": [\"internal\"]",
+          "sha256": "59e84b0bae3fbb58d4c0444808e5d6d3695c6920b1f933a2d0d435877a0420c7"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_cli_owner_review.py::test_owner_list_includes_all_levels_with_restricted_previews"
+      ],
+      "expected_failure": "test_owner_list_includes_all_levels_with_restricted_previews"
+    },
+    {
+      "name": "owner-review-withheld-derived-level",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/mcp/review.py",
+          "line": 406,
+          "before": "sensitivity = str(effective.get(\"sensitivity\") or sensitivity)",
+          "after": "sensitivity = str(row.get(\"sensitivity\") or \"unknown\")",
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_cli_owner_review.py::test_owner_list_reports_the_effective_level_of_a_withheld_derived_row"
+      ],
+      "expected_failure": "test_owner_list_reports_the_effective_level_of_a_withheld_derived_row"
+    },
+    {
+      "name": "owner-review-brief-count-is-unpaged",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/mcp/review.py",
+          "line": 234,
+          "before": "    return len(rows)\n\n\ndef _vnext_memory_review(",
+          "after": "    return min(len(rows), DEFAULT_CONTINUITY_REVIEW_LIMIT)\n\n\ndef _vnext_memory_review(",
+          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_cli_owner_review.py::test_review_brief_counts_all_matching_default_rows"
+      ],
+      "expected_failure": "test_review_brief_counts_all_matching_default_rows"
+    },
+    {
+      "name": "owner-review-server-lesson-receipt-mcp",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/vnext_memory_commit.py",
+          "line": 1139,
+          "before": "place = \"`alice_memory_correct`\"",
+          "after": "place = \"the review console\"",
+          "sha256": "187e643a5bf553d614ca6fd86a72ac02ec3e34a1330cbccf49db37046082e55f"
+        }
+      ],
+      "pytest": [
+        "tests/integration/test_closest_lessons_postgres.py::test_server_mcp_commit_receipt_names_the_console"
+      ],
+      "expected_failure": "test_server_mcp_commit_receipt_names_the_console"
     }
   ]
 }

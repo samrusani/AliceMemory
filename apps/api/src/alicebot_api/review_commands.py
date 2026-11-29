@@ -12,6 +12,7 @@ from uuid import UUID
 from alicebot_api.mcp.review import _vnext_memory_correct, _vnext_memory_review
 from alicebot_api.mcp.types import MCPReferenceNotFoundError, MCPRuntimeContext, MCPToolError
 from alicebot_api.onramp import resolve_db_path, sqlite_url_for_path
+from alicebot_api.vnext_agent_control import ALL_SENSITIVITY
 
 
 _NOT_WAITING = "No waiting memory with that ID."
@@ -25,14 +26,17 @@ def _refuse(message: str = _NOT_WAITING) -> int:
 
 def _list_line(item: Mapping[str, object]) -> str:
     writer = cast(Mapping[str, str], item["writer"])
-    text = str(item.get("canonical_text") or "")
-    excerpt = text[:96] + ("..." if len(text) > 96 else "")
     reasons = cast(list[str], item["reasons"])
     deadline = item.get("confirmation_deadline")
     timing = f"  deadline={json.dumps(deadline)}" if deadline else ""
+    if item.get("text_withheld") is True:
+        preview = f'sensitivity={item["sensitivity"]}  [text withheld]'
+    else:
+        text = str(item.get("canonical_text") or "")
+        preview = json.dumps(text[:96] + ("..." if len(text) > 96 else ""))
     return (
         f'{item["id"]}  {item["kind"]}  {json.dumps(writer["id"])} ({writer["established"]})'
-        f'  {json.dumps(", ".join(str(reason) for reason in reasons))}{timing}  {json.dumps(excerpt)}'
+        f'  {json.dumps(", ".join(str(reason) for reason in reasons))}{timing}  {preview}'
     )
 
 
@@ -50,7 +54,8 @@ def run_review(args: argparse.Namespace) -> int:
         items: list[Mapping[str, object]] = []
         if path.is_file():
             result = _vnext_memory_review(
-                context, {"status": "pending_review"}, owner_cli=True, include_confirmations=args.all,
+                context, {"status": "pending_review", "sensitivity_allowed": list(ALL_SENSITIVITY)},
+                owner_cli=True, include_confirmations=args.all,
             )
             items = cast(list[Mapping[str, object]], result["items"])
         if args.json:

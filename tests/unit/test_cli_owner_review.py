@@ -16,7 +16,9 @@ from alicebot_api.mcp.types import MCPNotPermittedError, MCPReferenceNotFoundErr
 from alicebot_api.onramp import bootstrap_database, main, sqlite_url_for_path
 from alicebot_api.session_briefing import SESSION_BRIEF_CHAR_CAP, SESSION_BRIEF_FRAME, brief_char_len
 from alicebot_api.sqlite_store import SQLiteVNextStore, sqlite_user_connection
+from alicebot_api.vnext_agent_control import ALL_SENSITIVITY, PERMISSION_PROFILES
 from alicebot_api.vnext_agent_keys import create_agent_key
+from alicebot_api.vnext_derived_labels import with_derived_from
 
 
 USER_ID = UUID("00000000-0000-4000-8000-000000000001")
@@ -307,18 +309,22 @@ def test_review_brief_counts_only_the_default_queue_and_stays_within_the_cap(vau
 
 
 @pytest.mark.parametrize("mode", ["full", "compact"])
-@pytest.mark.parametrize("name", ["alice_memory_commit", "alice_vnext_commit_memory"])
-def test_waiting_receipt_names_local_owner_review_on_each_sqlite_commit_name(vault, monkeypatch, mode, name):
+@pytest.mark.parametrize(("name", "kind"), [
+    ("alice_memory_commit", "fact"), ("alice_memory_commit", "lesson"), ("alice_vnext_commit_memory", "fact"),
+])
+def test_waiting_receipt_names_local_owner_review_on_each_sqlite_commit_name(vault, monkeypatch, mode, name, kind):
     """Guard edit: change the SQLite review location in the waiting receipt."""
 
     monkeypatch.setenv("ALICE_MCP_COMMIT_RESULT", mode)
     monkeypatch.setenv("ALICE_LEGACY_SURFACES", "1")
     monkeypatch.setenv("ALICE_MCP_LEGACY_TOOLS", "1")
-    args = {**FACT, "source_type": "web_page", "idempotency_key": "commit-waiting"}
-    for _ in range(2):
+    body = FACT if kind == "fact" else {"lesson": LESSON}
+    args = {**body, "source_type": "web_page", "idempotency_key": "commit-waiting"}
+    for replay in (False, True):
         answer = vault.call(name, args)
         assert answer["status"] == "review_required"
         assert answer["receipt"] == OWNER_RECEIPT
+        assert answer.get("idempotent_replay", False) is replay
 
 
 def test_bare_review_listing_prints_writer_reason_and_text(vault, capsys):
@@ -332,3 +338,130 @@ def test_bare_review_listing_prints_writer_reason_and_text(vault, capsys):
         answer["memory"]["id"], "fact", '"owner" (declared_on_keyless_install)',
         "non_direct_source_requires_review", FACT["canonical_text"],
     ))
+
+
+def test_owner_list_includes_all_levels_with_restricted_previews(vault, capsys):
+    """Guard edit: ask for only internal rows from the owner list."""
+
+    restricted = {"confidential", "regulated", "sacred"}
+    candidates: dict[str, dict] = {}
+    confirmations: dict[str, dict] = {}
+    for level in ALL_SENSITIVITY:
+        for waiting_confirmation in (False, True):
+            kind = "lesson" if level in restricted and not waiting_confirmation else "fact"
+            label = f"{level}-{'confirmation' if waiting_confirmation else 'candidate'}"
+            title = f"Synthetic title {label}"
+            body = (
+                {"lesson": {**{field: f"Synthetic {field} {label}" for field in LESSON}, "paths": [f"notes/{label}.md"]}}
+                if kind == "lesson" else {"canonical_text": f"Synthetic fact text {label}"}
+            )
+            args = {"title": title, "sensitivity": level, **body}
+            if waiting_confirmation:
+                args["confidence"] = 0.7
+                result = vault.call("alice_memory_commit", args)
+                assert result["status"] == "confirmation_required"
+                destination = confirmations
+            else:
+                result = vault.call("alice_memory_commit", {**args, "source_type": "web_page"})
+                assert result["status"] == "review_required"
+                destination = candidates
+            destination[result["memory"]["id"]] = {"level": level, "kind": kind, "record": result}
+
+    default_ids = {identifier for identifier, row in candidates.items() if row["level"] not in restricted}
+    tool_items = vault.call("alice_memory_review", {"status": "pending_review"})["items"]
+    assert {item["id"] for item in tool_items} == default_ids
+
+    for args, expected in (((), candidates), (("list",), candidates), (("list", "--all"), candidates | confirmations)):
+        assert vault.cli("review", *args) == 0
+        plain = capsys.readouterr().out
+        assert vault.cli("review", *args, "--json") == 0
+        raw_json = capsys.readouterr().out
+        parsed = json.loads(raw_json)
+        assert [line.split()[0] for line in plain.splitlines()] == [item["id"] for item in parsed]
+        assert {item["id"] for item in parsed} == expected.keys()
+        lines = dict(zip((item["id"] for item in parsed), plain.splitlines(), strict=True))
+        if "--all" not in args:
+            visible = [item for item in parsed if item["id"] in default_ids]
+            assert [{k: row[k] for k in tool} for row, tool in zip(visible, tool_items, strict=True)] == tool_items
+        for item in parsed:
+            details = expected[item["id"]]
+            level = details["level"]
+            if level not in restricted:
+                continue
+            result = details["record"]
+            memory = result["memory"]
+            expected_item = {
+                "id": memory["id"], "writer": {"id": "owner", "established": "declared_on_keyless_install"},
+                "sensitivity": level, "kind": details["kind"], "text_withheld": True,
+                "reasons": result["policy_decision"]["reasons"],
+            }
+            if item["id"] in confirmations:
+                expected_item["confirmation_deadline"] = result["confirmation"]["expires_at"]
+            assert item == expected_item
+            line = lines[item["id"]]
+            assert all(value in line for value in (details["kind"], '"owner"', *item["reasons"], f"sensitivity={level}", "[text withheld]"))
+            if item["id"] in confirmations:
+                assert item["confirmation_deadline"] in line
+            lesson = result.get("lesson", {})
+            for secret in (memory["title"], memory["canonical_text"], *lesson.values(), *lesson.get("paths", [])):
+                if isinstance(secret, str) and secret:
+                    assert secret not in plain
+                    assert json.dumps(secret)[1:-1] not in raw_json
+            assert vault.cli("review", "show", item["id"], "--json") == 0
+            shown = json.loads(capsys.readouterr().out)["memory"]
+            assert [json.loads(shown[field]) for field in ("title", "canonical_text")] == [
+                memory["title"], memory["canonical_text"],
+            ]
+            if details["kind"] == "lesson":
+                assert shown["value"]["lesson"] == memory["value"]["lesson"]
+
+
+def test_review_brief_counts_all_matching_default_rows(vault, capsys, monkeypatch):
+    """Guard edit: cap the review count at the queue tool's page size."""
+
+    for level in ("confidential", "regulated", "sacred"):
+        result = vault.call("alice_memory_commit", {**FACT, **PROJECT, "sensitivity": level, "source_type": "web_page"})
+        assert result["status"] == "review_required"
+    assert vault.cli("brief") == 0
+    assert "Waiting for owner review" not in capsys.readouterr().out
+
+    for number in range(28):
+        result = vault.call("alice_memory_commit", {
+            **FACT, **PROJECT, "title": f"Calibration note {number}", "source_type": "web_page",
+            "project_scope": ["alpha" if number < 23 else "beta"],
+        })
+        assert result["status"] == "review_required"
+    assert vault.call("alice_memory_review", {"status": "pending_review"})["count"] == 20
+    assert vault.cli("brief") == 0
+    assert "Waiting for owner review: 28. The owner can run `alice-memory review`." in capsys.readouterr().out
+
+    for profile in PERMISSION_PROFILES:
+        key = vault.key(f"alpha-{profile}", profile, "alpha")
+        monkeypatch.setenv("ALICE_AGENT_API_KEY", key)
+        assert vault.call("alice_memory_review", {"status": "pending_review"}, key)["count"] == 20
+        assert vault.call("alice_memory_review", {"status": "pending_review", "limit": 50}, key)["count"] == 23
+        assert vault.cli("brief") == 0
+        assert "Waiting for owner review: 23. The owner can run `alice-memory review`." in capsys.readouterr().out
+
+
+def test_owner_list_reports_the_effective_level_of_a_withheld_derived_row(vault, capsys):
+    """Guard edit: label a withheld derived row with its stored level."""
+
+    with sqlite_user_connection(vault.path, USER_ID) as connection:
+        store = SQLiteVNextStore(connection, USER_ID)
+        source = store.create_source({"source_type": "note", "content_hash": "fixture-note", "sensitivity": "confidential"})
+        row = store.create_memory({
+            **FACT, "memory_key": "synthetic-copy", "sensitivity": "public", "status": "candidate",
+            "metadata_json": with_derived_from({}, {"sources": [source]}),
+        })
+        # Simulate a stored label from before the source's current label was enforced on writes.
+        connection.execute("UPDATE memories SET sensitivity = ? WHERE id = ?", ("public", str(row["id"])))
+    assert vault.call("alice_memory_review", {"status": "pending_review"})["items"] == []
+    assert vault.cli("review", "--json") == 0
+    output = capsys.readouterr().out
+    assert FACT["canonical_text"] not in output
+    assert FACT["title"] not in output
+    item, = json.loads(output)
+    assert item["id"] == str(row["id"])
+    assert item["text_withheld"] is True
+    assert item["sensitivity"] == "confidential"

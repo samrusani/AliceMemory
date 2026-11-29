@@ -100,7 +100,12 @@ def assert_policy(receipt, expected, *, lesson_waits=False, sqlite=False):
         status, reason = "review_required", APPROVAL
         reasons.append(reason)
     assert receipt["status"] == status, receipt
-    review_place = "`alice-memory review`" if sqlite else "the review console"
+    if sqlite:
+        review_place = "`alice-memory review`"
+    elif "lesson" in receipt:
+        review_place = "`alice_memory_correct`"
+    else:
+        review_place = "the review console"
     assert receipt["receipt"] == {
         "committed": "saved as a fact.",
         "review_required": f"Waiting for owner review. The owner can approve or reject it using {review_place}.",

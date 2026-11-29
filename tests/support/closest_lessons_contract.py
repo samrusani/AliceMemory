@@ -142,7 +142,7 @@ class ClosestLessonsContract:
             expected = read(v, writer, proposal)
             answer = commit(v, writer, proposal)
             assert answer["status"] == "review_required"
-            place = "the review console" if v.admin_url else "`alice-memory review`"
+            place = "`alice_memory_correct`" if v.admin_url else "`alice-memory review`"
             assert answer["receipt"] == f"Waiting for owner review. The owner can approve or reject it using {place}."
             check_matches(answer["similar"], expected)
             assert answer["similar"][0]["writer"]["id"] == "author"

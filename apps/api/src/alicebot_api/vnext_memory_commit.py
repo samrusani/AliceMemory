@@ -1125,7 +1125,7 @@ RULE_PUBLISHER_MESSAGE = "Only the owner or an admin key can write a rule."
 _KEPT_REJECTION_REASONS = ("unsafe_secret_storage", "agent_policy_blocked")
 
 
-def memory_commit_receipt(status: str, *, reason: str | None = None, sqlite: bool = False) -> str:
+def memory_commit_receipt(status: str, *, reason: str | None = None, sqlite: bool = False, lesson: bool = False) -> str:
     """One line a host can print. Only a committed row is a fact."""
 
     if status == "committed":
@@ -1133,7 +1133,12 @@ def memory_commit_receipt(status: str, *, reason: str | None = None, sqlite: boo
     if status == "confirmation_required":
         return "needs confirmation."
     if status == "review_required":
-        place = "`alice-memory review`" if sqlite else "the review console"
+        if sqlite:
+            place = "`alice-memory review`"
+        elif lesson:
+            place = "`alice_memory_correct`"
+        else:
+            place = "the review console"
         return f"Waiting for owner review. The owner can approve or reject it using {place}."
     if status == "rejected" and reason == "sensitivity_above_agent_ceiling":
         return SENSITIVITY_ABOVE_CEILING_RECEIPT
@@ -1616,6 +1621,7 @@ class VNextMemoryCommitService:
                 str(payload.get("status") or ""),
                 reason=str(reason) if isinstance(reason, str) else None,
                 sqlite=isinstance(self.store, SQLiteVNextStore),
+                lesson="lesson" in payload,
             ),
         }
 

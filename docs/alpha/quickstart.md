@@ -65,7 +65,9 @@ This is the same SQLite path, for one user: four MCP tools by default (`alice_me
 
 ## Review waiting memories (SQLite)
 
-Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review` or `alice-memory review list` to see waiting memories, and `alice-memory review show <id>` to read one in full.
+Unreleased (on main, not in v0.25.0): The owner's `alice-memory review` list includes every sensitivity level, with titles, text, and lesson fields withheld outside the queue tool's default levels until the owner runs `alice-memory review show <id>`.
+
+Unreleased (on main, not in v0.25.0): The session brief counts all waiting memories in the reader's default queue view, without a page limit.
 
 Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review approve <id> [--reason TEXT]` to accept a memory or `alice-memory review reject <id> --reason TEXT` to close it.
 
