@@ -90,6 +90,7 @@ DOORS = {
     "mcp/lessons.py:_handle_alice_lessons": "_matched_lesson_entries",
     "mcp/lessons.py:_matched_lesson_entries": None,
     "mcp/lessons.py:_select_published_lessons": None,
+    "mcp/lessons.py:select_brief_lessons_and_rules": None,
     "vnext_memory_commit.py:VNextMemoryCommitService.authorize_memory_action": None,
     "vnext_memory_commit.py:VNextMemoryCommitService._write_policy_decision": None,
     "vnext_memory_commit.py:VNextMemoryCommitService._rule_replacement_target": None,

@@ -949,6 +949,19 @@ def _memory_text(row: Mapping[str, object]) -> str:
     return ""
 
 
+def _is_lesson_line(row: Mapping[str, object], text: str) -> bool:
+    if row.get("memory_type") != "procedure" or not text.startswith("Applies when: "):
+        return False
+    value = row.get("value")
+    if not isinstance(value, Mapping) or not isinstance(value.get("lesson"), Mapping):
+        return False
+    try:
+        lesson = _memory_commit._lesson_block_from_payload(value["lesson"])
+    except _memory_commit.VNextMemoryCommitValidationError:
+        return False
+    return text == _memory_commit.lesson_derived_text(lesson)
+
+
 def _loop_text(row: Mapping[str, object]) -> str:
     for key in ("title", "description"):
         value = row.get(key)
@@ -1272,7 +1285,7 @@ def _render_brief(
     for row in facts:
         text = _memory_text(row)
         if text:
-            label = "lesson" if commit_block_kind(row) == "lesson" else _LABEL_FACT
+            label = "lesson" if _is_lesson_line(row, text) else _LABEL_FACT
             fact_items.append((label, text, mark_for(row)))
     loop_items: list[tuple[str, str, str]] = []
     for row in open_loops:

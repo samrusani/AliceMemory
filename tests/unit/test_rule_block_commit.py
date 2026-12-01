@@ -374,6 +374,19 @@ def test_sqlite_brief_cuts_only_the_reason_and_quotes_hostile_text(keyless_rule_
     assert json.loads(line.split(": ", 1)[1]).startswith(f"{stored} Reason:")
 
 
+def test_sqlite_brief_labels_genuine_lesson_lines(keyless_rule_vault):
+    """Guard edit: use the fact label for every memory line."""
+
+    from tests.support.rules_read_contract import LESSON, write
+
+    write(keyless_rule_vault, LESSON, caller="owner", kind="lesson")
+    line = next(line for line in _read_rule_brief(keyless_rule_vault, "owner").splitlines() if line.startswith("**"))
+    assert line == (
+        f'**lesson**: "Applies when: {LESSON["applies_when"]} Do instead: {LESSON["do_instead"]} '
+        f'What happened: {LESSON["what_happened"]}"'
+    )
+
+
 def test_sqlite_lookup_and_brief_share_one_publication_selection(keyless_rule_vault, monkeypatch):
     """Guard edit: leave rules out of the brief's publication selection."""
 
@@ -396,6 +409,7 @@ def test_sqlite_lookup_and_brief_share_one_publication_selection(keyless_rule_va
     monkeypatch.setattr(lessons, "_select_published_lessons", track)
     monkeypatch.setattr(SQLiteVNextStore, "stream_lesson_revisions", revisions)
     lesson = write(vault, LESSON, caller="owner", kind="lesson")
+    cases.clear()
     assert lookup(vault, "owner")["count"] == 1
     assert cases == [("list", True), ("history", False, (lesson["id"],))]
     cases.clear()
@@ -403,6 +417,7 @@ def test_sqlite_lookup_and_brief_share_one_publication_selection(keyless_rule_va
     assert cases == [("scan", True), ("history", False, (lesson["id"],))]
     cases.clear()
     rule = write(vault, RULE, caller="owner")
+    cases.clear()
     assert [entry["id"] for entry in lookup(vault, "owner")["rules"]] == [rule["id"]]
     assert cases == [("list", True), ("history", True, (rule["id"], lesson["id"]))]
     cases.clear()

@@ -20344,7 +20344,7 @@
           "line": 451,
           "before": "ranking=SourceRanking.document(),",
           "after": "ranking=SourceRanking.passage(),",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -24827,7 +24827,7 @@
           "line": 91,
           "before": "    \"mcp/lessons.py:_matched_lesson_entries\": None,\n",
           "after": "",
-          "sha256": "10914023ac9652bf93cc03d75afe2f45a3fe64b6bb891917a04c6d6d3daecd05"
+          "sha256": "f3a1aa9bae55d3b510fa0934f0255cee7815d088d95d5bde4a6b7f5ff7c5d00f"
         }
       ],
       "pytest": [
@@ -24840,10 +24840,10 @@
       "edits": [
         {
           "file": "tests/unit/test_label_door_registry.py",
-          "line": 154,
+          "line": 155,
           "before": "    \"mcp/lessons.py:_RevisionView.list_events\": \"private attribution delegate; memory_writer receives only a memory admitted by the lesson handler\",\n",
           "after": "",
-          "sha256": "10914023ac9652bf93cc03d75afe2f45a3fe64b6bb891917a04c6d6d3daecd05"
+          "sha256": "f3a1aa9bae55d3b510fa0934f0255cee7815d088d95d5bde4a6b7f5ff7c5d00f"
         }
       ],
       "pytest": [
@@ -24859,7 +24859,7 @@
           "line": 90,
           "before": "    \"mcp/lessons.py:_handle_alice_lessons\": \"_matched_lesson_entries\",",
           "after": "    \"mcp/lessons.py:_handle_alice_lessons\": \"_publication\",",
-          "sha256": "10914023ac9652bf93cc03d75afe2f45a3fe64b6bb891917a04c6d6d3daecd05"
+          "sha256": "f3a1aa9bae55d3b510fa0934f0255cee7815d088d95d5bde4a6b7f5ff7c5d00f"
         }
       ],
       "pytest": [
@@ -25587,7 +25587,7 @@
           "line": 594,
           "before": "caller_limited=SourceReadFence.for_identity(identity).keyed_read_fenced,",
           "after": "caller_limited=False,",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -25603,7 +25603,7 @@
           "line": 453,
           "before": "caller_limited=caller_limited,",
           "after": "caller_limited=False,",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -26896,10 +26896,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/session_briefing.py",
-          "line": 1209,
+          "line": 1222,
           "before": "opening = \"Shared lessons may apply.\"",
           "after": "opening = \"\"",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -26963,7 +26963,7 @@
           "line": 475,
           "before": "        lesson_count, lesson_scan_incomplete, rules, rules_scan_incomplete = select_brief_lessons_and_rules(\n            store,\n            domains=list(effective_domains),\n            sensitivity=list(lesson_sensitivity_allowed or effective_sensitivity_allowed),\n            projects=effective_project_scope,\n        )\n",
           "after": "        lesson_count, lesson_scan_incomplete, rules, rules_scan_incomplete = 0, False, [], False\n",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -26976,10 +26976,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/session_briefing.py",
-          "line": 1203,
+          "line": 1216,
           "before": "if lesson_count or lesson_scan_incomplete or has_task_rules or rules_scan_incomplete:",
           "after": "if lesson_count >= 0 or lesson_scan_incomplete or has_task_rules or rules_scan_incomplete:",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27061,7 +27061,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND project_id='beta' LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27078,7 +27078,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND sensitivity='confidential' LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27095,7 +27095,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND status='candidate' LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27112,7 +27112,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND status='rejected' LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27129,7 +27129,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND status='superseded' LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27146,7 +27146,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND valid_to IS NOT NULL LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27163,7 +27163,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND status='archived' AND canonical_text <> '[REDACTED]' LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27180,7 +27180,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND status='archived' AND canonical_text='[REDACTED]' LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27197,7 +27197,7 @@
           "line": 481,
           "before": "        always, task_rules = partition_rule_entries(rules)",
           "after": "        lesson_count += int(store._execute(\"SELECT 1 FROM memories WHERE user_id = ? AND json_type(value, '$.lesson') = 'object' LIMIT 1\", (store.user_id,)).fetchone() is not None)\n        always, task_rules = partition_rule_entries(rules)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27277,7 +27277,7 @@
           "line": 493,
           "before": "        lesson_count=lesson_count,\n        lesson_scan_incomplete=lesson_scan_incomplete,",
           "after": "        lesson_count=0,\n        lesson_scan_incomplete=lesson_scan_incomplete,",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27293,7 +27293,7 @@
           "line": 92,
           "before": "    \"mcp/lessons.py:_select_published_lessons\": None,\n",
           "after": "",
-          "sha256": "10914023ac9652bf93cc03d75afe2f45a3fe64b6bb891917a04c6d6d3daecd05"
+          "sha256": "f3a1aa9bae55d3b510fa0934f0255cee7815d088d95d5bde4a6b7f5ff7c5d00f"
         }
       ],
       "pytest": [
@@ -27485,7 +27485,7 @@
           "line": 478,
           "before": "            sensitivity=list(lesson_sensitivity_allowed or effective_sensitivity_allowed),",
           "after": "            sensitivity=list(effective_sensitivity_allowed),",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -27498,10 +27498,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/session_briefing.py",
-          "line": 1221,
+          "line": 1234,
           "before": "        if brief_char_len(_brief_rendered((*lines, lesson_line))) <= budget:",
           "after": "        if True:",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -28365,7 +28365,7 @@
           "line": 530,
           "before": "            except AgentKeyAuthenticationError:\n                raise\n",
           "after": "            except AgentKeyAuthenticationError:\n                return None, True\n",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -30477,7 +30477,7 @@
           "line": 315,
           "before": "    if in_project_view and tuple(effective_project_scope) != project_view.scope:",
           "after": "    if False and in_project_view and tuple(effective_project_scope) != project_view.scope:",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -30493,7 +30493,7 @@
           "line": 523,
           "before": "            if store.count_active_agent_api_keys() == 0:\n                return None, False",
           "after": "            if store.count_active_agent_api_keys() == 0:\n                return None, True",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -39922,7 +39922,7 @@
           "line": 218,
           "before": "        code, result = v.call(tool, {\"title\": \"Fixture\", \"canonical_text\": \"Fixture content.\", \"rule\": RULE}, \"owner\")",
           "after": "        code, result = v.call(tool, {\"title\": \"Fixture\", \"canonical_text\": \"Fixture content.\"}, \"owner\")",
-          "sha256": "9d79bd063f11c3b3cb16132598c024dd9a7b5dee76d1a6890241e2d9d285518d"
+          "sha256": "5fc84e32d06b4a3dee7564ea9c02da6ca881de6ea58cfcd32629d2bdfd76359e"
         }
       ],
       "pytest": [
@@ -39954,7 +39954,7 @@
           "line": 265,
           "before": "        \"alice_vnext_scheduler_run_now\", {\"workflow_type\": \"staleness_sweep\"}, \"owner\",",
           "after": "        \"alice_memory_manage\", {\"action\": \"expire\"}, \"owner\",",
-          "sha256": "9d79bd063f11c3b3cb16132598c024dd9a7b5dee76d1a6890241e2d9d285518d"
+          "sha256": "5fc84e32d06b4a3dee7564ea9c02da6ca881de6ea58cfcd32629d2bdfd76359e"
         }
       ],
       "pytest": [
@@ -39986,7 +39986,7 @@
           "line": 257,
           "before": "    code, answer = rule_vault.call(door, args, \"trusted\")",
           "after": "    code, answer = rule_vault.call(door, args, \"admin\")",
-          "sha256": "9d79bd063f11c3b3cb16132598c024dd9a7b5dee76d1a6890241e2d9d285518d"
+          "sha256": "5fc84e32d06b4a3dee7564ea9c02da6ca881de6ea58cfcd32629d2bdfd76359e"
         }
       ],
       "pytest": [
@@ -40015,10 +40015,10 @@
       "edits": [
         {
           "file": "tests/unit/test_label_door_registry.py",
-          "line": 95,
+          "line": 96,
           "before": "    \"vnext_memory_commit.py:VNextMemoryCommitService._rule_replacement_target\": None,",
           "after": "",
-          "sha256": "10914023ac9652bf93cc03d75afe2f45a3fe64b6bb891917a04c6d6d3daecd05"
+          "sha256": "f3a1aa9bae55d3b510fa0934f0255cee7815d088d95d5bde4a6b7f5ff7c5d00f"
         }
       ],
       "pytest": [
@@ -40031,10 +40031,10 @@
       "edits": [
         {
           "file": "tests/unit/test_label_door_registry.py",
-          "line": 186,
+          "line": 187,
           "before": "    \"vnext_memory_commit.py:VNextMemoryCommitService._create_committed_memory\": \"reloads the row created by this commit after its supersession link is written\",",
           "after": "",
-          "sha256": "10914023ac9652bf93cc03d75afe2f45a3fe64b6bb891917a04c6d6d3daecd05"
+          "sha256": "f3a1aa9bae55d3b510fa0934f0255cee7815d088d95d5bde4a6b7f5ff7c5d00f"
         }
       ],
       "pytest": [
@@ -40360,10 +40360,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/session_briefing.py",
-          "line": 1197,
+          "line": 1210,
           "before": "    if pending_review_count:\n        waiting = f\"Waiting for owner review:",
           "after": "    if False and pending_review_count:\n        waiting = f\"Waiting for owner review:",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -40460,7 +40460,7 @@
           "line": 83,
           "before": "    \"mcp/review.py:_review_queue_rows\": None,\n",
           "after": "",
-          "sha256": "10914023ac9652bf93cc03d75afe2f45a3fe64b6bb891917a04c6d6d3daecd05"
+          "sha256": "f3a1aa9bae55d3b510fa0934f0255cee7815d088d95d5bde4a6b7f5ff7c5d00f"
         }
       ],
       "pytest": [
@@ -40473,10 +40473,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/session_briefing.py",
-          "line": 1198,
+          "line": 1211,
           "before": "waiting = f\"Waiting for owner review: {pending_review_count}.",
           "after": "waiting = f\"Waiting for owner review: {pending_review_count + 1}.",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -40735,10 +40735,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/session_briefing.py",
-          "line": 1228,
+          "line": 1241,
           "before": "amount = f\"at least {count}\" if rules_scan_incomplete else str(count)",
           "after": "amount = f\"at least {count}\" if rules_scan_incomplete else str(count + 1)",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -40751,10 +40751,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/session_briefing.py",
-          "line": 1238,
+          "line": 1251,
           "before": "_brief_line_for(\"rule\", f\"{rule} Reason:",
           "after": "_brief_line_for(\"fact\", f\"{rule} Reason:",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -40786,7 +40786,7 @@
           "line": 97,
           "before": "FACT_LIMIT = 8",
           "after": "FACT_LIMIT = 7",
-          "sha256": "343fc9913acbd6accd338c79f837b86195d07eb70f40c71eac4d5139fcd02b7a"
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
         }
       ],
       "pytest": [
@@ -40809,6 +40809,22 @@
         "tests/unit/test_rule_block_commit.py::test_sqlite_rule_lookup_stops_at_the_stored_character_limit"
       ],
       "expected_failure": "test_sqlite_rule_lookup_stops_at_the_stored_character_limit"
+    },
+    {
+      "name": "rules-brief-lesson-label",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/session_briefing.py",
+          "line": 1288,
+          "before": "label = \"lesson\" if _is_lesson_line(row, text) else _LABEL_FACT",
+          "after": "label = _LABEL_FACT",
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_rule_block_commit.py::test_sqlite_brief_labels_genuine_lesson_lines"
+      ],
+      "expected_failure": "test_sqlite_brief_labels_genuine_lesson_lines"
     }
   ]
 }
