@@ -117,6 +117,13 @@ def capture(
     return payload
 
 
+def brief_with_owner_review(brief: str) -> str:
+    """The parity vault has two visible review candidates."""
+    frame, body = brief.split("\n", 1)
+    notice = "Waiting for owner review: 2. The owner can run `alice-memory review`."
+    return f"{frame}\n{notice}\n{body}"
+
+
 def build_parity_vault(data_dir: Path) -> MCPRuntimeContext:
     """The fixture vault of the byte-for-byte tests.
 

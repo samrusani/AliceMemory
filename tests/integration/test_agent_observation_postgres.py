@@ -182,15 +182,24 @@ def test_cli_observation_keeps_waiting(label_harness, capsys, keyed, source_type
     h = label_harness
     if keyed:
         h.key("admin_agent")
-    result = cli_main([
+    args = [
         "--database-url", h.urls["app"], "--user-id", str(h.user_id),
         "vnext", "memories", "commit", "--title", FACT["title"], "--text", FACT["canonical_text"],
-        "--source-type", source_type,
-    ])
-    output = capsys.readouterr()
+        "--source-type", source_type, "--idempotency-key", "cli-observation",
+    ]
     if source_type:
-        assert result == 0, output.err
-        assert_policy(json.loads(output.out), NON_DIRECT)
+        memory_id = None
+        for replay in (False, True):
+            result = cli_main(args)
+            output = capsys.readouterr()
+            assert result == 0, output.err
+            answer = json.loads(output.out)
+            assert_policy(answer, NON_DIRECT)
+            assert answer.get("idempotent_replay", False) is replay
+            if replay:
+                assert answer["memory"]["id"] == memory_id
+            memory_id = answer["memory"]["id"]
     else:
-        assert result == 1
+        assert cli_main(args) == 1
+        output = capsys.readouterr()
         assert json.loads(output.err)["error"]["code"] == "invalid_request"

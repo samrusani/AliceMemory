@@ -32,7 +32,7 @@ from alicebot_api.credential_floor import (
     withhold_credential_text,
 )
 from alicebot_api.project_view import ProjectView
-from alicebot_api.vnext_lesson_visibility import lesson_mutation_fence
+from alicebot_api.vnext_lesson_visibility import commit_block_kind, lesson_mutation_fence
 from alicebot_api.write_bounds import MAX_CORRECTION_FIELD_CHARS, first_oversized
 from alicebot_api.contracts import (
     CONTINUITY_REVIEW_QUEUE_ORDER,
@@ -59,8 +59,10 @@ from alicebot_api.recall_framing import (
 )
 from alicebot_api.store import JsonObject
 from alicebot_api.vnext_agent_control import (
+    AgentIdentity,
     AgentPolicyBlockedError,
     PolicyDecision,
+    evaluate_agent_policy,
     resource_project_scope,
 )
 from alicebot_api.vnext_embeddings import DeferredMemoryEmbedding
@@ -134,6 +136,8 @@ from .types import MCPArgumentError, MCPInvalidRequestError, MCPPreconditionFail
 
 
 SIMILAR_REVIEW_LIMIT = 10
+_REVIEW_SENSITIVITIES = ("public", "internal", "private", "highly_sensitive", "unknown")
+_CLI_REVIEW_CHANNEL: JsonObject = {"decision_channel": "cli"}
 
 
 def _waiting_lesson(row: Mapping[str, object]) -> LessonBlock | None:
@@ -149,7 +153,94 @@ def _waiting_lesson(row: Mapping[str, object]) -> LessonBlock | None:
         return None
 
 
-def _vnext_memory_review(context: MCPRuntimeContext, arguments: Mapping[str, object]) -> JsonObject:
+def _pending_confirmation(row: Mapping[str, object]) -> Mapping[str, object] | None:
+    metadata = row.get("metadata_json")
+    agentic = metadata.get("agentic_memory") if isinstance(metadata, Mapping) else None
+    confirmation = agentic.get("confirmation") if isinstance(agentic, Mapping) else None
+    if isinstance(confirmation, Mapping) and confirmation.get("status") == "pending":
+        return confirmation
+    return None
+
+
+def _waiting_for_owner(row: Mapping[str, object]) -> bool:
+    return row.get("status") in {"candidate", "needs_review"}
+
+
+def _owner_queue_fields(row: Mapping[str, object]) -> JsonObject:
+    metadata = row.get("metadata_json")
+    agentic = metadata.get("agentic_memory") if isinstance(metadata, Mapping) else None
+    policy = agentic.get("policy_decision") if isinstance(agentic, Mapping) else None
+    reasons = policy.get("reasons") if isinstance(policy, Mapping) else None
+    confirmation = _pending_confirmation(row)
+    fields: JsonObject = {
+        "kind": commit_block_kind(row) or "fact",
+        "reasons": reasons if isinstance(reasons, list) and reasons else [str(row.get("status"))],
+    }
+    if confirmation is not None:
+        deadline = confirmation.get("expires_at")
+        fields["confirmation_deadline"] = deadline if isinstance(deadline, str) else None
+    return fields
+
+
+def _review_queue_rows(
+    store, *, identity: AgentIdentity | None, decision: PolicyDecision, status: str | None,
+    include_confirmations: bool = False,
+    label_projection: bool = False,
+) -> list[JsonObject]:
+    from alicebot_api.vnext_label_guard import admit_loaded
+
+    if include_confirmations:
+        candidates = store.list_memories(statuses=("candidate", "needs_review"))
+        candidates = [
+            row for row in candidates
+            if row.get("status") == "candidate" or _pending_confirmation(row) is not None
+        ]
+    elif label_projection:
+        candidates = store.list_memories(status=status, label_projection=True)
+    else:
+        candidates = store.list_memories(status=status)
+    rows = [
+        row for row in candidates
+        if _resource_matches_project_scope(row, decision.effective_project_scope)
+        and str(row.get("domain") or "unknown") in decision.effective_domains
+        and str(row.get("sensitivity") or "unknown") in decision.effective_sensitivity_allowed
+    ]
+    return admit_loaded(
+        store,
+        kind="memory",
+        rows=rows,
+        domains=decision.effective_domains,
+        sensitivity_allowed=decision.effective_sensitivity_allowed,
+        projects=decision.effective_project_scope,
+        identity=identity,
+    )
+
+
+def count_pending_review(store, identity: AgentIdentity | None) -> int:
+    """Count the reader's default queue view without recording an access or producing excerpts."""
+
+    from alicebot_api.vnext_label_guard import label_read_scope
+
+    decision = evaluate_agent_policy(
+        identity=identity,
+        action="review_items.lookup",
+        domains=tuple(VNEXT_DOMAINS),
+        sensitivity_allowed=_REVIEW_SENSITIVITIES,
+    )
+    with label_read_scope(store):
+        rows = _review_queue_rows(
+            store, identity=identity, decision=decision, status="candidate", label_projection=True,
+        )
+    return len(rows)
+
+
+def _vnext_memory_review(
+    context: MCPRuntimeContext,
+    arguments: Mapping[str, object],
+    *,
+    owner_cli: bool = False,
+    include_confirmations: bool = False,
+) -> JsonObject:
     identity = _agent_identity_from_arguments(context, arguments)
     requested_domains = _parse_string_list(arguments, "domains")
     requested_sensitivity = _parse_string_list(arguments, "sensitivity_allowed")
@@ -175,6 +266,8 @@ def _vnext_memory_review(context: MCPRuntimeContext, arguments: Mapping[str, obj
             # built from its labels (that decision would repeat them, and so would the review filters it falls outside)
             # and before anything is recorded: the policy events and the agent record are events a key can read back.
             if memory is None or outside_caller_limits(store, identity, "memory", memory):
+                raise MCPReferenceNotFoundError(f"memory {memory_id} was not found")
+            if owner_cli and not _waiting_for_owner(memory):
                 raise MCPReferenceNotFoundError(f"memory {memory_id} was not found")
             judged = effective_row_for_fence(store, identity, "memory", memory)
             target_domains, target_sensitivity_allowed, target_projects, target_floor = policy_labels(judged)
@@ -218,6 +311,8 @@ def _vnext_memory_review(context: MCPRuntimeContext, arguments: Mapping[str, obj
                 framed_memory = frame_disclosed_tree(shown_memory)
                 if isinstance(framed_memory, dict):
                     framed_memory["writer"] = memory_writer(store, memory)
+                    if owner_cli:
+                        framed_memory.update(_owner_queue_fields(shown_memory))
                 detail = {
                     "memory": framed_memory,
                     "revisions": frame_disclosed_tree(shown_revisions),
@@ -274,40 +369,61 @@ def _vnext_memory_review(context: MCPRuntimeContext, arguments: Mapping[str, obj
         arguments,
         action="review_items.lookup",
         domains=requested_domains or tuple(VNEXT_DOMAINS),
-        sensitivity_allowed=requested_sensitivity or ("public", "internal", "private", "highly_sensitive", "unknown"),
+        sensitivity_allowed=requested_sensitivity or _REVIEW_SENSITIVITIES,
         project_scope=requested_projects,
         project_view=ProjectView.unscoped(),
     )
     with _vnext_store_context(context) as store:
-        rows = [
-            row
-            for row in store.list_memories(status=vnext_status)
-            if _resource_matches_project_scope(row, decision.effective_project_scope)
-            and str(row.get("domain") or "unknown") in decision.effective_domains
-            and str(row.get("sensitivity") or "unknown") in decision.effective_sensitivity_allowed
-        ]
-        from alicebot_api.vnext_label_guard import admit_loaded
-
-        rows = admit_loaded(
+        rows = _review_queue_rows(
             store,
-            kind="memory",
-            rows=rows,
-            domains=decision.effective_domains,
-            sensitivity_allowed=decision.effective_sensitivity_allowed,
-            projects=decision.effective_project_scope,
             identity=identity,
-        )[:limit]
-        items = [
-            present_model_item(
+            decision=decision,
+            status=vnext_status,
+            include_confirmations=include_confirmations,
+        )
+        if not owner_cli:
+            rows = rows[:limit]
+        preview_guard = None
+        preview_ids: set[str] = set()
+        if owner_cli:
+            from alicebot_api.vnext_label_guard import LabelGuard
+
+            # A derived row can carry a stored level below its effective one.
+            # Keep excerpts within the same selection the owner list used before.
+            preview_guard = LabelGuard.for_filters(
+                store, decision.effective_domains, _REVIEW_SENSITIVITIES,
+                decision.effective_project_scope, identity=identity,
+            )
+            preview_rows = [row for row in rows if str(row.get("sensitivity") or "unknown") in _REVIEW_SENSITIVITIES]
+            preview_ids = {str(row["id"]) for row in preview_guard.admit_rows("memory", preview_rows)}
+        items: list[JsonObject] = []
+        for row in rows:
+            if preview_guard is not None and str(row["id"]) not in preview_ids:
+                sensitivity = str(row.get("sensitivity") or "unknown")
+                if sensitivity in _REVIEW_SENSITIVITIES:
+                    effective = preview_guard.effective_row("memory", row)
+                    if effective is not None:
+                        sensitivity = str(effective.get("sensitivity") or sensitivity)
+                items.append({
+                    "id": str(row["id"]),
+                    "writer": {**memory_writer(store, row)},
+                    "sensitivity": sensitivity,
+                    "text_withheld": True,
+                    **_owner_queue_fields(row),
+                })
+                continue
+            items.append(present_model_item(
                 _compact_vnext_memory(row, provenance_count=_provenance_count(store, row.get("id"))),
                 source=row,
                 writer=memory_writer(store, row),
-            )
-            for row in rows
-        ]
+            ))
     if vnext_status != "active":
         waiting_count = 0
         for row, item in zip(rows, items, strict=True):
+            if owner_cli:
+                if item.get("text_withheld") is True:
+                    continue
+                item.update(_owner_queue_fields(row))
             lesson = _waiting_lesson(row)
             if lesson is None:
                 continue
@@ -540,7 +656,12 @@ def _refuse_oversized_correction(**fields: object) -> None:
         raise MCPArgumentError(f"{oversized} must serialize to {MAX_CORRECTION_FIELD_CHARS} characters or fewer")
 
 
-def _vnext_memory_correct(context: MCPRuntimeContext, arguments: Mapping[str, object]) -> JsonObject:
+def _vnext_memory_correct(
+    context: MCPRuntimeContext,
+    arguments: Mapping[str, object],
+    *,
+    owner_cli: bool = False,
+) -> JsonObject:
     identity = lesson_mutation_fence(_agent_identity_from_arguments(context, arguments))
     requested_action = _parse_required_text(arguments, "action")
     resolved_action = _resolve_review_apply_action(requested_action, allow_legacy=True)
@@ -562,6 +683,10 @@ def _vnext_memory_correct(context: MCPRuntimeContext, arguments: Mapping[str, ob
         # Preliminary policy/orientation read only. The mutation transaction
         # below re-authorizes after taking its locks; taking a row lock here
         # would invert graph -> row ordering for consolidation acceptance.
+        # The local owner command holds the SQLite writer lock here as well
+        # so the consolidation branch can act on the same waiting row.
+        if owner_cli:
+            store.lock_label_writes()
         target = store.get_memory(memory_id)
         from alicebot_api.vnext_label_guard import (
             apply_unverified_rule,
@@ -573,6 +698,8 @@ def _vnext_memory_correct(context: MCPRuntimeContext, arguments: Mapping[str, ob
         # A memory the caller may not read is the same error as one that does not exist, before a policy decision is
         # built from its labels (that decision would repeat them) and before anything is recorded.
         if target is None or outside_caller_limits(store, identity, "memory", target):
+            raise MCPReferenceNotFoundError(f"memory {memory_id} was not found")
+        if owner_cli and not _waiting_for_owner(target):
             raise MCPReferenceNotFoundError(f"memory {memory_id} was not found")
         if resolved_action in {"edit", "supersede"}:
             # The shared service check, not a copy: a memory that carries a
@@ -612,6 +739,7 @@ def _vnext_memory_correct(context: MCPRuntimeContext, arguments: Mapping[str, ob
                         memory_id,
                         reason=reason or "Approved through alice_memory_correct.",
                         identity=identity,
+                        **({"decision_channel": "cli"} if owner_cli else {}),
                     )
                     consolidation_deferred_inputs = consolidation_service.deferred_embedding_inputs
                 except AgentPolicyBlockedError as exc:
@@ -655,6 +783,8 @@ def _vnext_memory_correct(context: MCPRuntimeContext, arguments: Mapping[str, ob
         # check commits a durable policy audit event; this second check closes
         # the gap where a target could be reassigned between authorization and
         # update.
+        if owner_cli and not _waiting_for_owner(memory):
+            raise MCPReferenceNotFoundError(f"memory {memory_id} was not found")
         locked_judged = effective_row_for_fence(store, identity, "memory", memory)
         locked_domains, locked_sensitivity, locked_scope, locked_floor = policy_labels(locked_judged)
         _locked_actor_type, _locked_actor_id, locked_decision = _policy_checked(
@@ -695,11 +825,14 @@ def _vnext_memory_correct(context: MCPRuntimeContext, arguments: Mapping[str, ob
             activation = rule_activation_decision(memory, identity, locked_decision)
             if activation is not locked_decision:
                 _raise_mcp_policy_blocked(activation)
+        decision_channel = _CLI_REVIEW_CHANNEL if owner_cli else None
         event_payload: VNextJsonObject = {
             "requested_action": requested_action,
             "resolved_action": resolved_action,
             "reason": reason,
         }
+        if owner_cli:
+            event_payload["decision_channel"] = "cli"
 
         rationale_withheld = False
         if resolved_action == "confirm":
@@ -737,6 +870,7 @@ def _vnext_memory_correct(context: MCPRuntimeContext, arguments: Mapping[str, ob
                 revision_type="promoted",
                 action_label="approve",
                 reason=reason,
+                metadata=decision_channel,
                 actor_type=actor_type,
                 actor_id=actor_id,
             )
@@ -758,6 +892,7 @@ def _vnext_memory_correct(context: MCPRuntimeContext, arguments: Mapping[str, ob
                 revision_type="rejected",
                 action_label="reject",
                 reason=reason,
+                metadata=decision_channel,
                 actor_type=actor_type,
                 actor_id=actor_id,
             )

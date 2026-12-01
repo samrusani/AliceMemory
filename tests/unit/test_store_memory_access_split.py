@@ -96,8 +96,9 @@ SOURCE_RECEIPTS = {
     # Re-minted so the two roll-up lookups overlap scope or floor. Previous receipt 64f21989...
     # Re-minted so the memory partition read passes the floor identity.
     # Previous receipt 1580dca3...
+    # The brief's queue count reads the same label columns as SQLite label reads.
     "apps/api/src/alicebot_api/vnext_stores/sqlite/memory_access.py": (
-        "2bf982b57450fd94c92629cd37a963532f805c951d34d3e0a03a7fe613799a87"
+        "6402aec7d6600bbcb044e61ab86448e72e96879fe6f8c2a15bdcd0d37cf9581a"
     ),
 }
 
@@ -259,7 +260,7 @@ EXPECTED_CLASS_ORDERS = {
 #: ``exclude_global_domains`` leaves out global rows in those domains before ``LIMIT`` when the request tuple holds
 #: the reserved global marker. The Postgres runtime resolves no project view, so its readers have no such argument,
 #: and every other parameter must still match.
-SQLITE_ONLY_PARAMETERS = frozenset({"exclude_global_domains", "row_local_rank"})
+SQLITE_ONLY_PARAMETERS = frozenset({"exclude_global_domains", "row_local_rank", "label_projection"})
 
 
 def _without_sqlite_only_parameters(signature: inspect.Signature) -> inspect.Signature:
@@ -324,6 +325,7 @@ def _assert_no_facade_imports(texts: dict[str, str]) -> None:
 
 
 def test_memory_access_source_receipts_pin_sql_parameters_and_comments() -> None:
+    """Guard edit: replace the brief label projection with the full memory columns."""
     texts = _source_texts()
     _assert_source_receipts(texts)
     _assert_no_facade_imports(texts)
@@ -342,6 +344,7 @@ def test_memory_access_source_receipts_pin_sql_parameters_and_comments() -> None
 
 
 def test_memory_access_methods_are_direct_grafts_in_native_backend_order() -> None:
+    """Guard edit: omit the queue count projection from the SQLite-only parameters."""
     specs = (
         (
             POSTGRES_FACADE_PATH,

@@ -80,6 +80,7 @@ DOORS = {
     "mcp/evidence_artifacts.py:_handle_alice_vnext_memory_audit": "_authorize_explain_resource",
     "mcp/evidence_artifacts.py:_authorize_vnext_artifact_target": None,
     "mcp/review.py:_vnext_memory_review": None,
+    "mcp/review.py:_review_queue_rows": None,
     "mcp/review.py:_vnext_memory_correct": None,
     "routers/vnext_memories.py:review_vnext_memory": None,
     "routers/vnext_memories.py:get_vnext_memory_audit": None,
@@ -312,6 +313,7 @@ def test_every_exact_door_calls_the_guard() -> None:
 
 
 def test_every_scanned_reader_is_classified() -> None:
+    """Guard edit: omit the shared review queue reader from the registry."""
     classified = set(DOORS) | set(NOT_A_DOOR)
     missing: list[str] = []
     for relative in SCAN_MODULES:

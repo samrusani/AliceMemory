@@ -41,7 +41,7 @@ def sqlite_observations(tmp_path, monkeypatch):
 @pytest.mark.parametrize(("caller", "kind", "payload", "expected"), list(matrix_cases("mcp")))
 def test_sqlite_observation_matrix(sqlite_observations, caller, kind, payload, expected):
     """Guard edit: submit the hyphenated spelling for the plain observation cell."""
-    check_matrix_cell(sqlite_observations[3], caller, kind, payload, expected)
+    check_matrix_cell(sqlite_observations[3], caller, kind, payload, expected, sqlite=True)
 
 
 @pytest.mark.parametrize("kind", BODIES)
@@ -52,7 +52,7 @@ def test_sqlite_keyed_sources(sqlite_observations, profile, kind, label):
     vault, _, _, call = sqlite_observations
     key = vault.key("fixture-writer", "admin_agent" if profile == "bound-admin" else profile,
                     "alpha" if profile == "bound-admin" else None)
-    check_keyed_cell(lambda action, args: call(action, args, key), profile, kind, label)
+    check_keyed_cell(lambda action, args: call(action, args, key), profile, kind, label, sqlite=True)
 
 
 @pytest.mark.parametrize("kind", BODIES)
@@ -81,7 +81,7 @@ def test_sqlite_observation_without_a_key_table(tmp_path, monkeypatch, claimed, 
     context = MCPRuntimeContext(database_url=sqlite_url_for_path(path), user_id=uuid4())
     error, receipt = call_mcp(context, monkeypatch, "commit", {**FACT, **OBSERVATION, **(TRUSTED if claimed else {})})
     assert error == "ok", receipt
-    assert_policy(receipt, NON_DIRECT)
+    assert_policy(receipt, NON_DIRECT, sqlite=True)
 
 
 @pytest.mark.parametrize("claimed", [False, True])
@@ -92,7 +92,7 @@ def test_sqlite_service_without_a_key_count(sqlite_observations, claimed):
     with store_context() as store:
         identity = AgentIdentity(**TRUSTED) if claimed else None
         receipt = VNextMemoryCommitService(store).commit(identity=identity, request=request)
-        assert_policy(receipt, NON_DIRECT)
+        assert_policy(receipt, NON_DIRECT, sqlite=True)
 
 
 def test_sqlite_key_count_error_keeps_the_refusal(sqlite_observations, monkeypatch):
@@ -114,7 +114,7 @@ def test_sqlite_first_key_and_last_revocation(sqlite_observations):
     with store_context() as store:
         row, key = create_agent_key(store, user_id=vault.user, agent_id="fixture-admin", permission_profile="admin_agent")
     assert call("commit", args)[0] == "not_permitted"
-    assert_policy(call("commit", args, key)[1], NON_DIRECT)
+    assert_policy(call("commit", args, key)[1], NON_DIRECT, sqlite=True)
     with store_context() as store:
         store.revoke_agent_api_key(key_id=str(row["id"]))
     assert_policy(call("commit", args)[1], COMMITTED)
@@ -126,4 +126,4 @@ def test_sqlite_observation_with_promotion(sqlite_observations, monkeypatch, key
     vault, _, _, call = sqlite_observations
     monkeypatch.setenv("ALICE_MEMORY_PERSONA", PROMOTION_PERSONA)
     key = vault.key("fixture-admin", "admin_agent") if keyed else None
-    check_promotion_fact(lambda action, args: call(action, args, key), keyed=keyed)
+    check_promotion_fact(lambda action, args: call(action, args, key), keyed=keyed, sqlite=True)

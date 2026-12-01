@@ -124,7 +124,7 @@ def test_mcp_carriers_are_complete_bounded_and_do_not_import_onramps() -> None:
 
 
 def test_mcp_registry_order_definitions_and_alias_identity_are_frozen() -> None:
-    """Guard: remove retirement standing from the manage tool description."""
+    """Guard edit: change the SQLite review location in the commit description."""
     core_definitions = mcp_registry._CORE_TOOL_DEFINITIONS
     legacy_definitions = mcp_registry._LEGACY_TOOL_DEFINITIONS
     handlers = mcp_registry._TOOL_HANDLERS
@@ -196,7 +196,8 @@ def test_mcp_registry_order_definitions_and_alias_identity_are_frozen() -> None:
     # Lesson commits and waiting reviews describe the closest published matches and their reasons.
     # The core commit schema adds rule, and core identity fields describe the default profile.
     # The commit source type describes observations and active agent keys.
-    assert _digest(core_definitions) == "3abf7930fa2f3f569a4e0acdf8c405a94974baa0af929d54b7ebba9b6d6eddf0"
+    # The commit outcome names the owner review location for facts and lessons on each backend.
+    assert _digest(core_definitions) == "a5d1b5dc67e20091ba1881e3293247a175554e729ca5891f0469c48e26bb7684"
     assert _digest(legacy_definitions) == "6b302f61e48d4f6196af8a7d2c8882130d565d84134f51bba38648f84c09089e"
     ordered_handler_map = [(name, handler.__name__) for name, handler in handlers.items() if name != "alice_lessons"]
     assert _digest(ordered_handler_map) == "fb200cfbecef6249b7cf80b17b0737d3b44cfdd04cda8c701d491ed4ac401798"

@@ -143,7 +143,8 @@ SOURCE_RECEIPTS = {
     # Re-minted for the ``clamp_follows`` argument of the label hook in ``update_open_loop``. Previous receipt cb4e420e...
     SQLITE_CARRIER_PATH: "6e80249b8e41625e9b3d8d41a97e5d8eb2cc492e00b932dde8ea47e3f6b7f54d",
     POSTGRES_COLUMNS_PATH: "1a782bf3eb87f68f67434508baab0f82d49cb40a0c547cde49bbc972e2f1d182",
-    SQLITE_COLUMNS_PATH: "be81b8628d0831d3d02b280b5455fb02333db5740ebef8d85d58024384ae6556",
+    # The shared SQLite column module includes the memory label projection.
+    SQLITE_COLUMNS_PATH: "aaf06dae0b151fecff317f0fe5041b18122cd7fdeb56e3fb634f7f3cf375e2f8",
 }
 EXPECTED_METHOD_AST_MANIFESTS = {
     # Postgres manifest matches the carrier after the label lock. Previous 25580884...
@@ -314,6 +315,7 @@ def _metadata_manifest(module: object, path: Path) -> str:
 
 
 def test_graph_open_loop_sources_pin_all_code_sql_parameters_and_comments() -> None:
+    """Guard edit: change the comment above the SQLite memory label columns."""
     texts = {path: path.read_text(encoding="utf-8") for path in SOURCE_RECEIPTS}
     _assert_source_receipts(texts)
     for path, expected in EXPECTED_METHOD_AST_MANIFESTS.items():

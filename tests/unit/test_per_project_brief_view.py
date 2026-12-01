@@ -35,6 +35,7 @@ from tests.unit.fixtures_v0200_per_project_goldens import GOLDENS
 from tests.unit.per_project_s2_support import (
     add_loop,
     add_memory,
+    brief_with_owner_review,
     build_parity_vault,
     capture,
     context_for,
@@ -335,7 +336,9 @@ def test_library_functions_never_detect_a_project(tmp_path: Path, monkeypatch: p
     """Mutation: call the resolver from inside ``compile_session_brief`` or ``compile_local_session_brief``.
 
     With the working folder inside a repository that has a remote and scoping on in the environment, the library
-    brief for the unscoped view is exactly the v0.20.0 golden, and the resolver raises if it is called at all.
+    brief for the unscoped view adds the review line to the v0.20.0 golden, and the resolver raises if called.
+
+    Guard edit: increase the count printed in the review line by one.
     """
 
     data_dir = tmp_path / "vault"
@@ -360,7 +363,7 @@ def test_library_functions_never_detect_a_project(tmp_path: Path, monkeypatch: p
         project_view=ProjectView.unscoped(),
         exclude_global_domains=frozenset(),
     )
-    assert brief == GOLDENS["brief_no_query"]
+    assert brief == brief_with_owner_review(str(GOLDENS["brief_no_query"]))
     scoped = compile_local_session_brief(
         database,
         user_id=USER_ID,

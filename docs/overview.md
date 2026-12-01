@@ -6,7 +6,9 @@ This page holds the detail the one-page README carries in short. The README open
 
 Alice is a local-first memory service for AI agents. It lets them resume interrupted work, track open loops, recall decisions with provenance, and improve when corrected. They do not have to re-read transcripts or trust opaque summaries.
 
-Agents connect over MCP, HTTP API, or CLI. Humans stay in control. Agent writes land as policy-checked commits or reviewable proposals. On SQLite you approve, correct, or forget memory with the full tool set (`ALICE_MCP_FULL_TOOLS=1`). The Postgres stack adds a local review console.
+Agents connect over MCP, HTTP API, or CLI. Humans stay in control. Agent writes land as policy-checked commits or reviewable proposals. On SQLite you can correct or forget memory with the full tool set (`ALICE_MCP_FULL_TOOLS=1`). The Postgres stack adds a local review console.
+
+Unreleased (on main, not in v0.25.0): The SQLite owner can decide waiting memories with `alice-memory review`, which an agent runs only on the owner's explicit instruction.
 
 ## How Alice compares
 

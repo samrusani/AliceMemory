@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "docs/alpha/known-limitations.md"
 
-# The page is 15,382 characters, and its longest bullet is at most 800 characters. It was 19,297 characters in 57
+# The page is 15,327 characters, and its longest bullet is at most 800 characters. It was 19,297 characters in 57
 # bullets before the version history and the bounds that other pages own left it. The old page before that was 30,000,
 # with single bullets of 4,000 to 6,000. The page cap is fitted to its current length, so new material requires a fit
 # and nothing grows back into a record without this test failing. A bullet is one or two sentences, and
@@ -29,7 +29,8 @@ PAGE = ROOT / "docs/alpha/known-limitations.md"
 # page with the v0.23.0 header; refitted for v0.24.1.
 # Fit 2026-11-24 to the v0.25.0 release header.
 # Fit 2026-11-25 to the Windows support and duplicate commit bullets.
-MAX_PAGE_CHARS = 15_382
+# Fit 2026-11-28 to the SQLite review bullet.
+MAX_PAGE_CHARS = 15_327
 MAX_BULLET_CHARS = 800
 MAX_BULLET_SENTENCES = 2
 
@@ -132,7 +133,7 @@ def test_the_page_is_short_and_no_bullet_is_a_record() -> None:
 
     Mutations, each one alone: put the old 4,000 character query bounds bullet, the old open loop fence paragraph or the
     1,090 character key-bound source bullet back; add two sentences to any bullet; add a 1,000 character paragraph of
-    history to the page.
+    history to the page. Adding one character to the SQLite review bullet also breaks the fitted page cap.
 
     The floor on the number of bullets was 40 for the 57 bullet page. The page is 40 bullets now, because the scope
     items are one short paragraph and the bounds that other pages own are one sentence each, so the floor is 20: it only

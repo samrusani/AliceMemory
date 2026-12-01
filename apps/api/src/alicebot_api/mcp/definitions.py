@@ -296,13 +296,14 @@ _CORE_TOOL_DEFINITIONS: list[dict[str, object]] = [
     {
         "name": "alice_memory_commit",
         "description": (
-            "Record one fact as durable, immediately recallable memory. Use this whenever you learn something worth keeping, including when the user has not asked you to remember it. This is the write verb for ordinary memory. The write "
-            "is policy-checked, never blind: the outcome is 'committed', 'confirmation_required', "
-            "'review_required' (waits for human review), or 'rejected'. A write above this agent's "
+            "Record one durable, immediately recallable fact worth keeping, even if the user has not asked. "
+            "The policy-checked outcome is 'committed', 'confirmation_required', "
+            "'review_required' (the owner uses alice-memory review on SQLite, and on Postgres uses the review console "
+            "for facts and alice_memory_correct for lessons), or 'rejected'. A write above this agent's "
             "sensitivity ceiling is rejected: This was not saved. Do not retry with a lower "
             "sensitivity label. Tell the user. The owner can raise this agent's clearance or "
-            "store the memory themselves. A new write needs title "
-            "and canonical_text. On 'confirmation_required' the fact is not stored yet: ask the "
+            "store the memory themselves. A new fact needs title "
+            "and canonical_text. On 'confirmation_required' the memory waits for confirmation: ask the "
             "user, showing them the proposed text. Then call this tool again with "
             "confirmation_id, confirmation_action ('confirm' if they agreed, 'reject' if they "
             "did not) and the same identity fields you sent with the write, and no memory "
