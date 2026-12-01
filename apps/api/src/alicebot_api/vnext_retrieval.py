@@ -3181,6 +3181,7 @@ class VNextRetrievalService:
         lessons_only: bool = False,
         include_expired: bool = False,
         lesson_admitted_ids: frozenset[str] | None = None,
+        rules_only: bool = False,
     ) -> tuple[list[JsonObject], str]:
         """Ranked memory rows of the full-text stage and the label of the pass that found them.
 
@@ -3228,6 +3229,8 @@ class VNextRetrievalService:
         if lessons_only:
             options["lessons_only"] = True
             options["lesson_candidate_ids"] = lesson_admitted_ids
+            if rules_only:
+                options["rules_only"] = True
         fts = callable(search_memories_fts)
         source = str(getattr(self.store, "fts_stage_source", "postgres_fts")) if fts else "store_lexical"
         rows = active_search(limit=limit, **options)

@@ -278,6 +278,7 @@ def list_memories(
     lessons_only: bool = False,
     lesson_projection: bool = False,
     lesson_lazy_metadata: bool = False,
+    include_rule_blocks: bool = False,
 ) -> list[VNextRow]:
     """List memories. ``include_expired=False`` leaves out a memory whose ``valid_to`` has passed.
 
@@ -342,6 +343,8 @@ def list_memories(
             params.extend((escaped_query, escaped_query, escaped_query))
     expiry_sql = "" if include_expired else f" AND {POSTGRES_UNEXPIRED_SQL}"
     lesson_sql = " AND jsonb_typeof(value -> 'lesson') = 'object'" if lessons_only else ""
+    if include_rule_blocks:
+        lesson_sql = " AND (jsonb_typeof(value -> 'lesson') = 'object' OR jsonb_typeof(value -> 'rule') = 'object')"
     order_sql = (
         ("ORDER BY created_at DESC, id ASC" if lesson_projection else "ORDER BY created_at DESC, id DESC")
         if order_by_created_at
@@ -892,6 +895,7 @@ def search_memories_fts(
     scope_window_end: datetime | None = None,
     lessons_only: bool = False,
     lesson_candidate_ids: frozenset[str] | None = None,
+    rules_only: bool = False,
 ) -> list[VNextRow]:
     memory_type_list = list(memory_types) or None
     project_list = list(project_scope_identity(projects)) or None
@@ -913,6 +917,8 @@ def search_memories_fts(
     from alicebot_api.vnext_label_sql import hidden_memory_input_sql
     label_sql = hidden_memory_input_sql(sensitivity_allowed, sqlite=False, alias="memories")
     lesson_sql = " AND status = 'active' AND jsonb_typeof(value -> 'lesson') = 'object'" if lessons_only else ""
+    if rules_only:
+        lesson_sql = " AND status = 'active' AND jsonb_typeof(value -> 'rule') = 'object'"
     if lesson_candidate_ids is not None:
         lesson_sql += " AND id = ANY(%s::uuid[])"
     ordering = "fts_score DESC, created_at DESC, id ASC" if lessons_only else "fts_score DESC, updated_at DESC, created_at DESC, id DESC"

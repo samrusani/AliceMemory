@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Unreleased (on main, not in v0.25.0): `alice_lessons` returns readable published rules that always apply or match the task, and the session brief labels rules and lessons and counts always rules it leaves out for size (`python -m pytest tests/unit/test_rule_block_commit.py tests/integration/test_rule_block_postgres.py`). v0.25.0 had no rule block and printed lesson text on fact lines (the same lesson reproduction on the v0.25.0 tag).
+
 - Unreleased (on main, not in v0.25.0): The web console's development tree now pins `cross-spawn` to 7.1.2 through a pnpm override, up from 7.0.6 (`pnpm why cross-spawn` from `apps/web`). The production audit passed before and after the change (`node scripts/npm-advisory-audit.mjs --prod --audit-level=high` from `apps/web`).
 
 - Unreleased (on main, not in v0.25.0): The SQLite owner can list, inspect, approve and reject waiting memories with `alice-memory review`, and the waiting receipt and local session brief give the review location (`python -m pytest tests/unit/test_cli_owner_review.py tests/integration/test_closest_lessons_postgres.py`). v0.25.0 has no owner review command and its waiting receipt names no location (the same reproduction on the v0.25.0 tag).

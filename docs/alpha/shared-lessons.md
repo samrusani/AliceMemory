@@ -102,7 +102,12 @@ Unreleased (on main, not in v0.25.0): Leave `applies_when` (at most 300 characte
 Unreleased (on main, not in v0.25.0): With active keys, the owner and admin keys may write rules, and without active keys an unnamed caller or a caller with declared admin, trusted local or project-scoped standing may write them within the usual write limits.
 Unreleased (on main, not in v0.25.0): To change a rule, commit a new rule with `replaces` set to the readable active rule's memory ID, which supersedes the earlier rule in the same transaction.
 Unreleased (on main, not in v0.25.0): A rule is never edited in place, and you can retire it without a replacement using the existing expire action.
-Unreleased (on main, not in v0.25.0): Rules never wait for review or confirmation, appear in ordinary memory reads within the caller's read limits, and stay out of lesson lookups, counts and the waiting lessons queue.
+Unreleased (on main, not in v0.25.0): Rules never wait for review or confirmation, appear in ordinary memory reads within the caller's read limits, and stay out of the lesson count and the waiting lessons queue.
+Unreleased (on main, not in v0.25.0): The brief shows the rules that always apply as far as its size allows and says how many it does not show, and `alice_lessons` returns them.
+Unreleased (on main, not in v0.25.0): The lookup returns at most 12 rules that always apply and 4,000 characters, oldest first, followed by at most 8 rules that match the task or paths and 4,000 characters in lesson match order.
+Unreleased (on main, not in v0.25.0): Each group stops at the first whole rule that exceeds its cap, counting the stored rule, reason, and optional condition, and `rules_left_out` gives the readable omissions under `always` and `for_task`.
+Unreleased (on main, not in v0.25.0): Alice shows each rule as a stored note with its reason and writer, without telling the agent to obey it.
+Unreleased (on main, not in v0.25.0): A key gets a rule where it gets a lesson with the same labels, so a key bound to a project gets readable rules in that project and leaves out rules stored without a project.
 
 ## A generic stdio server entry
 

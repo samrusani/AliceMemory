@@ -412,6 +412,8 @@ response; they are the source of truth.
 
 ## alice_lessons
 
+Unreleased (on main, not in v0.25.0): The lookup returns rules that always apply and rules that match the task or paths in `rules`, with readable omissions in `rules_left_out` and the lesson count and limit applying to `lessons`.
+
 See [Shared lessons](shared-lessons.md) for team instructions and examples.
 
 Call `alice_lessons` with `task`, a required

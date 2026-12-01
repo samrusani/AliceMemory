@@ -500,7 +500,9 @@ def list_memories(
     lessons_only: bool = False,
     lesson_projection: bool = False,
     lesson_lazy_metadata: bool = False,
+    include_rule_blocks: bool = False,
     label_projection: bool = False,
+    exclude_rule_blocks: bool = False,
 ) -> list[VNextRow]:
     """List memories. ``include_expired=False`` leaves out a memory whose ``valid_to`` has passed.
 
@@ -546,6 +548,10 @@ def list_memories(
         limit_sql = " LIMIT ?"
         params.append(limit)
     lesson_sql = " AND json_type(value, '$.lesson') = 'object'" if lessons_only else ""
+    if include_rule_blocks:
+        lesson_sql = " AND (json_type(value, '$.lesson') = 'object' OR json_type(value, '$.rule') = 'object')"
+    if exclude_rule_blocks:
+        lesson_sql += " AND json_type(value, '$.rule') IS NOT 'object'"
     columns = LESSON_MEMORY_COLUMNS if lesson_projection else ", ".join(MEMORY_COLUMNS)
     if label_projection:
         columns = ", ".join(MEMORY_LABEL_COLUMNS)
@@ -585,6 +591,7 @@ def list_memories_view_partitions(
     query: str | None = None,
     order_by_created_at: bool = False,
     include_expired: bool = True,
+    exclude_rule_blocks: bool = False,
 ) -> tuple[list[VNextRow], list[VNextRow]]:
     """The project's memories and the global memories in one scan (spec 6.2, 12).
 
@@ -623,6 +630,8 @@ def list_memories_view_partitions(
     if clauses is None:
         return [], []
     head_sql, head_params, tail_sql, tail_params = clauses
+    if exclude_rule_blocks:
+        tail_sql += " AND json_type(value, '$.rule') IS NOT 'object'"
     partition_sql, partition_params = _project_view_partition_sql(
         placeholders=self._placeholders,
         projects=(*project_ids, GLOBAL_PROJECT_MARKER),
@@ -1259,6 +1268,7 @@ def search_memories_fts(
     lessons_only: bool = False,
     row_local_rank: bool = False,
     lesson_candidate_ids: frozenset[str] | None = None,
+    rules_only: bool = False,
 ) -> list[VNextRow]:
     # Strict pass ANDs every non-stopword term (websearch parity);
     # match_any (the retrieval OR-fallback) ORs them instead so a
@@ -1290,6 +1300,8 @@ def search_memories_fts(
     from alicebot_api.vnext_label_sql import hidden_memory_input_sql
     label_sql = hidden_memory_input_sql(sensitivity_allowed, sqlite=True)
     lesson_sql = " AND m.status = 'active' AND json_type(m.value, '$.lesson') = 'object'" if lessons_only else ""
+    if rules_only:
+        lesson_sql = " AND m.status = 'active' AND json_type(m.value, '$.rule') = 'object'"
     if lesson_candidate_ids is not None:
         lesson_sql += " AND m.id IN (SELECT value FROM json_each(?))"
     ordering = "fts_score DESC, m.created_at DESC, m.id ASC" if lessons_only else "fts_score DESC, m.updated_at DESC, m.created_at DESC, m.id DESC"

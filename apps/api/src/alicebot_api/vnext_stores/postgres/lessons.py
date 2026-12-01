@@ -22,15 +22,21 @@ _REVISION_FIELDS = frozenset(
 )
 
 
-def stream_lesson_memories(store: Any, *, domains, sensitivity, projects, lazy_metadata):
+def stream_lesson_memories(store: Any, *, domains, sensitivity, projects, lazy_metadata, include_rule_blocks=False):
     """Intersect possible publication records with the store's ordinary read fence."""
+    revision_filter = "r.new_value -> 'lesson' IS NOT NULL"
+    if include_rule_blocks:
+        revision_filter = (
+            f"CASE WHEN jsonb_typeof(m.value -> 'lesson') = 'object' THEN {revision_filter} "
+            "ELSE jsonb_typeof(m.value -> 'rule') = 'object' AND r.new_value -> 'rule' IS NOT NULL END"
+        )
     with store.conn.cursor() as cursor:
         cursor.execute(
             "SELECT m.id FROM memories AS m WHERE m.status = 'active' "
             "AND m.memory_type = 'procedure' AND m.deleted_at IS NULL "
             "AND EXISTS (SELECT 1 FROM memory_revisions AS r "
             "WHERE r.memory_id = m.id AND r.user_id = m.user_id "
-            "AND r.new_value -> 'lesson' IS NOT NULL AND ("
+            f"AND ({revision_filter}) AND ("  # nosec B608
             "(r.action = 'agentic_memory_commit' AND r.revision_type = 'created') OR "
             "(r.action = 'agentic_memory_confirm_confirm' AND r.revision_type = 'promoted') OR "
             "(r.action IN ('memory_correct_approve', 'memory_review_accept', 'memory_review_promote') "
@@ -43,8 +49,16 @@ def stream_lesson_memories(store: Any, *, domains, sensitivity, projects, lazy_m
         status="active", memory_types=("procedure",), domains=domains,
         sensitivity_allowed=sensitivity, projects=projects, include_expired=False,
         lessons_only=True, lesson_projection=True, lesson_lazy_metadata=lazy_metadata,
+        **({"include_rule_blocks": True} if include_rule_blocks else {}),
     )
-    yield from (row for row in rows if str(row["id"]) in possible)
+    candidates = [row for row in rows if str(row["id"]) in possible]
+    if include_rule_blocks:
+        from collections.abc import Mapping
+
+        lessons = [row for row in candidates if isinstance(row["value"].get("lesson"), Mapping)]
+        rules = [row for row in candidates if not isinstance(row["value"].get("lesson"), Mapping)]
+        candidates = sorted(rules, key=lambda row: (row["created_at"], str(row["id"]))) + lessons
+    yield from candidates
 
 
 def select_lesson_outcome_rows(store: Any, *, writer: str, updated_since: datetime):
@@ -69,10 +83,12 @@ def select_lesson_outcome_rows(store: Any, *, writer: str, updated_since: dateti
 
 
 def stream_lesson_revisions(
-    self: Any, memory_ids: Sequence[str], *, include_reason: bool = False,
+    self: Any, memory_ids: Sequence[str], *, include_reason: bool = False, include_rule_blocks: bool = False,
 ) -> Iterator[dict[str, object]]:
     fields = _REVISION_FIELDS | {"reason"} if include_reason else _REVISION_FIELDS
     columns = ", ".join("r." + name.strip() for name in REVISION_COLUMNS.split(",") if name.strip() in fields)
+    if include_rule_blocks:
+        columns += ", r.new_value -> 'rule' AS publication_rule"
     with self.conn.cursor() as cursor:
         # Column names come from the shared constants; IDs are bound parameters.
         cursor.execute(

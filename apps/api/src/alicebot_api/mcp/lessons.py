@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from contextlib import ExitStack, contextmanager
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 import fnmatch
 from heapq import nlargest
-from itertools import groupby
+from itertools import groupby, islice
 import json
 import logging
 from pathlib import Path
@@ -18,7 +19,7 @@ from alicebot_api.credential_floor import RATIONALE_WITHHELD_PLACEHOLDER, carrie
 from alicebot_api.project_view import ProjectView
 from alicebot_api.json_bounds import loads_stored
 from alicebot_api.recall_framing import memory_writer, with_result_framing
-from alicebot_api.vnext_agent_control import ALL_SENSITIVITY, AgentIdentity, PolicyDecision, evaluate_agent_policy
+from alicebot_api.vnext_agent_control import ALL_SENSITIVITY, AgentIdentity, PolicyDecision, evaluate_agent_policy, resource_project_scope
 from alicebot_api.vnext_derived_labels import is_redacted_row
 from alicebot_api.vnext_event_log import append_event
 from alicebot_api.vnext_json import json_safe
@@ -26,11 +27,14 @@ from alicebot_api.vnext_label_guard import LabelGuard, admit_loaded, label_read_
 from alicebot_api.vnext_lifecycle import default_memory_decision_reason
 from alicebot_api.vnext_memory_commit import (
     LessonBlock,
+    RuleBlock,
     VNextMemoryCommitValidationError,
     _lesson_block_from_payload,
     _lesson_paths,
+    _rule_block_from_payload,
     _utc_now,
 )
+from alicebot_api.vnext_project_scope import is_global_scope
 from alicebot_api.vnext_retrieval import VNextRetrievalService, _parse_timestamp, reciprocal_rank_fusion
 from alicebot_api.vnext_source_fence import SourceReadFence
 from alicebot_api.vnext_stores.postgres import lessons as postgres_lessons
@@ -44,6 +48,9 @@ from .types import MCPArgumentError, MCPRuntimeContext
 
 logger = logging.getLogger(__name__)
 SIMILAR_LESSON_LIMIT = 3
+ALWAYS_RULE_LIMIT = 12
+TASK_RULE_LIMIT = 8
+RULE_GROUP_CHAR_LIMIT = 4_000
 
 LESSON_OUTCOME_WINDOW = timedelta(days=7)
 LESSON_OUTCOME_UPDATED_MARGIN = timedelta(hours=1)
@@ -79,6 +86,18 @@ class _RevisionView:
         return self.store.list_events(**kwargs)
 
 
+@dataclass
+class _RuleSelection:
+    published: list[tuple[Mapping[str, object], RuleBlock, dict[str, object]]] = field(default_factory=list)
+    incomplete: bool = False
+
+
+def _stored_block(row, name):
+    value = row.get("value")
+    block = value.get(name) if isinstance(value, Mapping) else None
+    return block if isinstance(block, Mapping) else None
+
+
 def _path_matches(paths, entries):
     return any(
         fnmatch.fnmatchcase(path.removeprefix("./"), entry.removeprefix("./")) for path in paths for entry in entries
@@ -101,11 +120,12 @@ def _writer_can_publish(row):
     )
 
 
-def _publication(row, revisions):
+def _publication(row, revisions, *, rules_only=False):
     value = row.get("value")
-    lesson = value.get("lesson") if isinstance(value, Mapping) else None
+    block_key = "rule" if rules_only else "lesson"
+    lesson = value.get(block_key) if isinstance(value, Mapping) else None
     for revision in revisions:
-        published_lesson = revision.get("publication_lesson")
+        published_lesson = revision.get(f"publication_{block_key}")
         if isinstance(published_lesson, str):
             try:
                 published_lesson = json.loads(published_lesson)
@@ -217,22 +237,32 @@ def _lesson_outcomes(store, *, identity: AgentIdentity, domains, sensitivity, pr
     return result
 
 
-def _select_published_lessons(store, *, domains, sensitivity, projects, limit, order, scan_state=None):
+def _publication_batches(rows, size, *, include_rules):
+    if size is None:
+        yield list(rows)
+        return
+    groups = (group for _, group in groupby(rows, lambda row: _stored_block(row, "lesson") is not None)) if include_rules else (rows,)
+    for group in groups:
+        while batch := list(islice(group, size)):
+            yield batch
+
+
+def _select_published_lessons(store, *, domains, sensitivity, projects, limit, order, scan_state=None, rules=None):
     """Select readable published lesson rows in the caller's requested order."""
-    from itertools import islice
     from alicebot_api.sqlite_store import SQLiteVNextStore
     from alicebot_api.vnext_stores.postgres.lessons import stream_lesson_memories as stream_postgres_lessons
     from alicebot_api.vnext_stores.sqlite.lessons import stream_lesson_memories
 
     lazy_metadata = not LabelGuard.for_filters(store, domains, sensitivity, projects).active
+    rule_options = {"include_rule_blocks": True} if rules is not None else {}
     if order is None:
         if isinstance(store.conn, sqlite3.Connection):
             rows = stream_lesson_memories(
-                store, domains=domains, sensitivity=sensitivity, projects=projects, lazy_metadata=lazy_metadata
+                store, domains=domains, sensitivity=sensitivity, projects=projects, lazy_metadata=lazy_metadata, **rule_options,
             )
         else:
             rows = stream_postgres_lessons(
-                store, domains=domains, sensitivity=sensitivity, projects=projects, lazy_metadata=lazy_metadata
+                store, domains=domains, sensitivity=sensitivity, projects=projects, lazy_metadata=lazy_metadata, **rule_options,
             )
         batch_size = 64
     else:
@@ -241,23 +271,40 @@ def _select_published_lessons(store, *, domains, sensitivity, projects, limit, o
             status="active", memory_types=("procedure",), domains=domains,
             sensitivity_allowed=sensitivity, projects=projects, include_expired=False,
             lessons_only=True, lesson_projection=True, lesson_lazy_metadata=lazy_metadata,
-            **global_option,
+            **global_option, **rule_options,
         ))
         batch_size = None
     grouped: dict[str, list[dict[str, object]]] = {}
     choices = []
     examined = 0
+    rules_examined = 0
     limit_reached = False
     if scan_state is not None:
         scan_state["limit_reached"] = False
     try:
-        while True:
-            batch = list(islice(rows, batch_size)) if batch_size is not None else list(rows)
+        for batch in _publication_batches(rows, batch_size, include_rules=rules is not None):
             if not batch:
                 break
             batch = admit_loaded(
                 store, kind="memory", rows=batch, domains=domains, sensitivity_allowed=sensitivity, projects=projects
             )
+            rule_index = {}
+            if rules is not None:
+                lesson_batch = []
+                for row in batch:
+                    # Preserve the lesson match when a historic row has both blocks.
+                    if _stored_block(row, "lesson") is not None:
+                        lesson_batch.append(row)
+                        continue
+                    block = _stored_block(row, "rule")
+                    if block is None:
+                        continue
+                    if order is None and rules_examined >= 256:
+                        rules.incomplete = True
+                        continue
+                    rules_examined += 1
+                    rule_index[str(row["id"])] = (row, block)
+                batch = lesson_batch
             if order is None:
                 remaining = 256 - examined
                 if len(batch) > remaining:
@@ -268,18 +315,38 @@ def _select_published_lessons(store, *, domains, sensitivity, projects, limit, o
                 examined += len(batch)
                 candidates = []
                 for row in batch:
-                    value = row.get("value")
-                    block = value.get("lesson") if isinstance(value, Mapping) else None
-                    if isinstance(block, Mapping):
+                    block = _stored_block(row, "lesson")
+                    if block is not None:
                         candidates.append((row, block, False, False, 0.0))
-            else:
+            elif batch or rules is None:
                 candidates = order(batch)
+            else:
+                candidates = []
             indexed = {str(row["id"]): (row, block, matched_path, matched_text, score)
                        for row, block, matched_path, matched_text, score in candidates}
-            revisions = store.stream_lesson_revisions(list(indexed))
+            if rule_index:
+                revisions = store.stream_lesson_revisions([*rule_index, *indexed], include_rule_blocks=True)
+            elif rules is not None and not indexed and not batch:
+                # The extra block filter found no publication to check.
+                if batch_size is None or limit_reached:
+                    break
+                continue
+            else:
+                revisions = store.stream_lesson_revisions(list(indexed))
             try:
                 for mid, group in groupby(revisions, key=lambda rev: str(rev.get("memory_id"))):
                     records = list(group)
+                    if rules is not None and mid in rule_index:
+                        row, block = rule_index[mid]
+                        try:
+                            rule = _rule_block_from_payload(block)
+                        except VNextMemoryCommitValidationError:
+                            continue
+                        publication = _publication(row, records, rules_only=True)
+                        if publication is not None:
+                            grouped[mid] = records
+                            rules.published.append((row, rule, publication))
+                        continue
                     row, block, matched_path, matched_text, score = indexed[mid]
                     try:
                         lesson = _lesson_block_from_payload(block)
@@ -307,6 +374,7 @@ def _select_published_lessons(store, *, domains, sensitivity, projects, limit, o
 def _matched_lesson_entries(
     store, *, identity: AgentIdentity | None, decision: PolicyDecision, task: str,
     paths: tuple[str, ...], limit: int, exclude_id: str | None = None,
+    rule_entries: list[dict[str, object]] | None = None,
 ):
     domains = list(decision.effective_domains)
     sensitivity = list(decision.effective_sensitivity_allowed)
@@ -314,7 +382,7 @@ def _matched_lesson_entries(
     fence = SourceReadFence.for_identity(identity)
     match_reason: dict[str, str] = {}
 
-    def order(rows):
+    def order(rows, *, rules_only=False):
         if exclude_id is not None:
             rows = [row for row in rows if str(row["id"]) != exclude_id]
         service = VNextRetrievalService(store)
@@ -330,6 +398,7 @@ def _matched_lesson_entries(
             lessons_only=True,
             read_fence=fence,
             lesson_admitted_ids=candidate_ids,
+            **({"rules_only": True} if rules_only else {}),
         )
         vector, status = service._memory_vector_rows(
             query=task,
@@ -360,7 +429,7 @@ def _matched_lesson_entries(
         candidates = []
         for row in rows:
             value = row.get("value")
-            block = value.get("lesson") if isinstance(value, Mapping) else None
+            block = value.get("rule" if rules_only else "lesson") if isinstance(value, Mapping) else None
             if not isinstance(block, Mapping):
                 continue
             mid = str(row["id"])
@@ -376,15 +445,27 @@ def _matched_lesson_entries(
         candidates.sort(key=lambda item: (not item[2], not item[3]))
         return candidates
 
+    selected_rules = _RuleSelection() if rule_entries is not None else None
     choices, grouped = _select_published_lessons(
-        store, domains=domains, sensitivity=sensitivity, projects=projects, limit=limit, order=order
+        store, domains=domains, sensitivity=sensitivity, projects=projects, limit=limit, order=order, rules=selected_rules,
     )
-    full_rows = store.get_memories_by_ids([str(row["id"]) for row, *_ in choices])
+    rule_choices = []
+    if selected_rules is not None and selected_rules.published:
+        always = [choice for choice in selected_rules.published if not (choice[1].applies_when or choice[1].paths)]
+        always.sort(key=lambda choice: (choice[0]["created_at"], str(choice[0]["id"])))
+        conditional = {
+            str(choice[0]["id"]): choice for choice in selected_rules.published if choice[1].applies_when or choice[1].paths
+        }
+        matches = order([choice[0] for choice in conditional.values()], rules_only=True) if conditional else []
+        rule_choices = always + [conditional[str(row["id"])] for row, *_ in matches]
+    full_rows = store.get_memories_by_ids([str(row["id"]) for row, *_ in (*choices, *rule_choices)])
     full_rows = admit_loaded(
         store, kind="memory", rows=full_rows, domains=domains, sensitivity_allowed=sensitivity, projects=projects
     )
     full_by_id = {str(row["id"]): row for row in full_rows}
     view = _RevisionView(store, grouped)
+    if rule_entries is not None and rule_choices:
+        rule_entries.extend(_rule_records(rule_choices, full_by_id, view, for_brief=False))
     result = [
         {
             "id": str(row["id"]),
@@ -413,6 +494,59 @@ def _matched_lesson_entries(
             for item in result
         ]
     return result
+
+
+def _rule_records(choices, full_by_id, view, *, for_brief):
+    entries = []
+    for row, rule, publication in choices:
+        identifier = str(row["id"])
+        full = full_by_id.get(identifier)
+        if full is None:
+            continue
+        entry = {
+            "id": identifier,
+            **{name: value for name, value in rule.to_value_record().items() if name != "replaces"},
+            "writer": memory_writer(view, full),
+            "published": publication,
+        }
+        if for_brief:
+            entry["is_global"] = is_global_scope(resource_project_scope(full))
+        entries.append(entry)
+    return entries
+
+
+def select_brief_lessons_and_rules(store, *, domains, sensitivity, projects):
+    scan_state: dict[str, bool] = {}
+    rules = _RuleSelection()
+    choices, grouped = _select_published_lessons(
+        store, domains=domains, sensitivity=sensitivity, projects=projects, limit=21, order=None,
+        scan_state=scan_state, rules=rules,
+    )
+    entries = []
+    if rules.published:
+        full_rows = store.get_memories_by_ids([str(row["id"]) for row, *_ in rules.published])
+        full_rows = admit_loaded(
+            store, kind="memory", rows=full_rows, domains=domains, sensitivity_allowed=sensitivity, projects=projects,
+        )
+        full_by_id = {str(row["id"]): row for row in full_rows}
+        entries = _rule_records(rules.published, full_by_id, _RevisionView(store, grouped), for_brief=True)
+    return len(choices), scan_state["limit_reached"], entries, rules.incomplete
+
+
+def partition_rule_entries(entries):
+    always, conditional = [], []
+    for entry in entries:
+        (conditional if entry.get("applies_when") or entry.get("paths") else always).append(entry)
+    return always, conditional
+
+
+def cap_rule_entries(entries, limit):
+    characters = 0
+    for index, entry in enumerate(entries):
+        characters += len(entry["rule"]) + len(entry["reason"]) + len(entry.get("applies_when", ""))
+        if index >= limit or characters > RULE_GROUP_CHAR_LIMIT:
+            return entries[:index], len(entries) - index
+    return entries, 0
 
 
 @contextmanager
@@ -483,8 +617,16 @@ def _handle_alice_lessons(context: MCPRuntimeContext, arguments: Mapping[str, ob
         lock = getattr(store, "lock_label_writes", None)
         if callable(lock):
             lock()
-        result = _matched_lesson_entries(store, identity=identity, decision=decision, task=task, paths=paths, limit=limit)
+        rules: list[dict[str, object]] = []
+        result = _matched_lesson_entries(
+            store, identity=identity, decision=decision, task=task, paths=paths, limit=limit, rule_entries=rules,
+        )
         response: dict[str, object] = {"count": len(result), "lessons": result}
+        if rules:
+            always, conditional = partition_rule_entries(rules)
+            always, always_out = cap_rule_entries(always, ALWAYS_RULE_LIMIT)
+            conditional, conditional_out = cap_rule_entries(conditional, TASK_RULE_LIMIT)
+            response.update(rules=always + conditional, rules_left_out={"always": always_out, "for_task": conditional_out})
         if identity is not None and identity.auth == "agent_api_key":
             yours = _lesson_outcomes(
                 store, identity=identity, domains=decision.effective_domains,

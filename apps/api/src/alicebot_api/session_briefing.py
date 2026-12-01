@@ -37,7 +37,7 @@ import json
 import unicodedata
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Protocol, cast
+from typing import Protocol, TypedDict, cast
 from uuid import UUID
 
 from alicebot_api.vnext_source_fence import SourceReadFence
@@ -67,6 +67,7 @@ from alicebot_api.vnext_project_scope import (
     source_project_scope,
 )
 from alicebot_api.vnext_recall_visibility import memory_window_is_open
+from alicebot_api.vnext_lesson_visibility import commit_block_kind
 from alicebot_api.vnext_repositories import JsonObject
 from alicebot_api.vnext_retrieval import (
     MEMORY_SEARCHABLE_STATUSES,
@@ -113,6 +114,10 @@ _LABEL_SOURCE = "source"
 _LABEL_OPEN_LOOP = "open loop"
 
 
+class _BriefMemoryOptions(TypedDict, total=False):
+    exclude_rule_blocks: bool
+
+
 class SessionBriefStore(Protocol):
     def list_memories(
         self,
@@ -132,6 +137,7 @@ class SessionBriefStore(Protocol):
         # ``None`` is "not stated" and the store refuses it when ``projects`` holds
         # the global marker. The brief always states it.
         exclude_global_domains: Sequence[str] | None = None,
+        exclude_rule_blocks: bool = False,
     ) -> list[JsonObject]: ...
 
     def list_memories_view_partitions(
@@ -146,6 +152,7 @@ class SessionBriefStore(Protocol):
         statuses: Sequence[str] | None = None,
         order_by_created_at: bool = False,
         include_expired: bool = True,
+        exclude_rule_blocks: bool = False,
     ) -> tuple[list[JsonObject], list[JsonObject]]: ...
 
     def list_open_loops_view_partitions(
@@ -315,6 +322,7 @@ def compile_session_brief(
     facts: list[JsonObject] = []
     open_loops: list[JsonObject] = []
     if effective_sensitivity_allowed:
+        memory_options: _BriefMemoryOptions = {"exclude_rule_blocks": True} if isinstance(store, SQLiteVNextStore) else {}
         if in_project_view:
             # One scan returns the project's rows and the global rows (spec 12).
             facts = project_first_fill(
@@ -331,6 +339,7 @@ def compile_session_brief(
                     sensitivity_allowed=sensitivity_filter,
                     order_by_created_at=True,
                     include_expired=False,
+                    **memory_options,
                 ),
             )
         else:
@@ -349,6 +358,7 @@ def compile_session_brief(
                 # Stated even when empty: a view that asks for the global marker
                 # (the global view) must say what it holds back.
                 exclude_global_domains=tuple(sorted(held_back)),
+                **memory_options,
             )
         facts = [
             row
@@ -450,21 +460,27 @@ def compile_session_brief(
 
     lesson_count = 0
     lesson_scan_incomplete = False
+    always_rules: list[dict[str, object]] = []
+    always_rules_left_out = 0
+    has_task_rules = False
+    rules_scan_incomplete = False
     if effective_sensitivity_allowed and hasattr(store, "stream_lesson_revisions"):
-        from alicebot_api.mcp.lessons import _select_published_lessons
+        from alicebot_api.mcp.lessons import (
+            ALWAYS_RULE_LIMIT,
+            cap_rule_entries,
+            partition_rule_entries,
+            select_brief_lessons_and_rules,
+        )
 
-        scan_state: dict[str, bool] = {}
-        choices, _ = _select_published_lessons(
+        lesson_count, lesson_scan_incomplete, rules, rules_scan_incomplete = select_brief_lessons_and_rules(
             store,
             domains=list(effective_domains),
             sensitivity=list(lesson_sensitivity_allowed or effective_sensitivity_allowed),
             projects=effective_project_scope,
-            limit=21,
-            order=None,
-            scan_state=scan_state,
         )
-        lesson_count = len(choices)
-        lesson_scan_incomplete = scan_state["limit_reached"]
+        always, task_rules = partition_rule_entries(rules)
+        always_rules, always_rules_left_out = cap_rule_entries(always, ALWAYS_RULE_LIMIT)
+        has_task_rules = bool(task_rules)
 
     return _render_brief(
         facts=facts,
@@ -477,6 +493,10 @@ def compile_session_brief(
         lesson_count=lesson_count,
         lesson_scan_incomplete=lesson_scan_incomplete,
         pending_review_count=pending_review_count,
+        always_rules=always_rules,
+        always_rules_left_out=always_rules_left_out,
+        has_task_rules=has_task_rules,
+        rules_scan_incomplete=rules_scan_incomplete,
     )
 
 
@@ -623,7 +643,7 @@ def _merge_recent_change_targets(
         if not target_id or target_id in seen_fact_ids:
             continue
         row = store.get_memory(target_id)
-        if row is None:
+        if row is None or commit_block_kind(row) == "rule":
             continue
         facts.append(dict(row))
         seen_fact_ids.add(target_id)
@@ -709,7 +729,7 @@ def _brief_omits_memory(row: Mapping[str, object]) -> bool:
     this is the last stage every row passes, whatever door it came through.
     """
 
-    if str(row.get("status") or "") == "superseded":
+    if str(row.get("status") or "") == "superseded" or commit_block_kind(row) == "rule":
         return True
     if not memory_window_is_open(row):
         return True
@@ -1084,7 +1104,7 @@ def _shorten_to_word_boundary(source: str, prefix: str) -> str:
     return bounded
 
 
-def _brief_line_for(label: str, text: str, mark: str = "") -> str | None:
+def _brief_line_for(label: str, text: str, mark: str = "", *, required_prefix: str = "") -> str | None:
     """One brief line, cut at 1,500 units when the note is longer.
 
     The cut is the longest prefix that fits. It ends on a word boundary
@@ -1114,7 +1134,10 @@ def _brief_line_for(label: str, text: str, mark: str = "") -> str | None:
             hi = mid - 1
     if best == 0:
         return None
-    prefix = _shorten_to_word_boundary(flattened, "".join(graphemes[:best]))
+    longest = "".join(graphemes[:best])
+    prefix = _shorten_to_word_boundary(flattened, longest)
+    if not prefix.startswith(required_prefix):
+        prefix = longest if longest.startswith(required_prefix) else ""
     if not prefix:
         return None
     return _cut_brief_line(label, prefix, stored, mark)
@@ -1151,6 +1174,10 @@ def _render_brief(
     lesson_count: int = 0,
     lesson_scan_incomplete: bool = False,
     pending_review_count: int = 0,
+    always_rules: Sequence[Mapping[str, object]] = (),
+    always_rules_left_out: int = 0,
+    has_task_rules: bool = False,
+    rules_scan_incomplete: bool = False,
 ) -> str:
     """Lay out the brief.
 
@@ -1173,21 +1200,54 @@ def _render_brief(
             lines.append(waiting)
             review_line = waiting
     lesson_line = None
-    if lesson_count or lesson_scan_incomplete:
+    if lesson_count or lesson_scan_incomplete or has_task_rules or rules_scan_incomplete:
         if lesson_count > 20:
             opening = "Shared lessons: more than 20."
         elif lesson_scan_incomplete and lesson_count:
             opening = f"Shared lessons: at least {lesson_count}."
         elif lesson_scan_incomplete:
             opening = "Shared lessons may apply."
-        else:
+        elif lesson_count:
             opening = f"Shared lessons: {lesson_count}."
-        lesson_line = f"{opening} Call alice_lessons with your task before you start."
+        else:
+            opening = ""
+        guidance = [opening]
+        if has_task_rules:
+            guidance.append("Rules for a task are available.")
+        if rules_scan_incomplete:
+            guidance.append("Rules may be missing.")
+        guidance.append("Call alice_lessons with your task before you start.")
+        lesson_line = " ".join(part for part in guidance if part)
         if brief_char_len(_brief_rendered((*lines, lesson_line))) <= budget:
             lines.append(lesson_line)
         else:
             lesson_line = None
     head_lines = len(lines)
+
+    def omission_line(count: int) -> str:
+        amount = f"at least {count}" if rules_scan_incomplete else str(count)
+        return f"Always rules left out: {amount}. Call alice_lessons to see the rules."
+
+    missing_rules = len(always_rules) + always_rules_left_out
+    for entry in always_rules:
+        rule = str(entry["rule"])
+        writer = cast(Mapping[str, str], entry["writer"])["id"]
+        mark = "" if writer == "owner" else f" (writer {quote_session_brief_text(writer)})"
+        if mark_global and entry.get("is_global"):
+            mark += _GLOBAL_MARK
+        line = _brief_line_for("rule", f"{rule} Reason: {entry['reason']}", mark, required_prefix=rule)
+        if line is None:
+            break
+        remaining = missing_rules - 1
+        tail = (omission_line(remaining),) if remaining else ()
+        if brief_char_len(_brief_rendered((*lines, line, *tail))) > budget:
+            break
+        lines.append(line)
+        missing_rules = remaining
+    if missing_rules:
+        omission = omission_line(missing_rules)
+        if brief_char_len(_brief_rendered((*lines, omission))) <= budget:
+            lines.append(omission)
 
     def admit(label: str, text: str, mark: str = "") -> None:
         flattened = _flatten_excerpt(text)
@@ -1212,7 +1272,8 @@ def _render_brief(
     for row in facts:
         text = _memory_text(row)
         if text:
-            fact_items.append((_LABEL_FACT, text, mark_for(row)))
+            label = "lesson" if commit_block_kind(row) == "lesson" else _LABEL_FACT
+            fact_items.append((label, text, mark_for(row)))
     loop_items: list[tuple[str, str, str]] = []
     for row in open_loops:
         text = _loop_text(row)

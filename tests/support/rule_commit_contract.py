@@ -436,7 +436,13 @@ def check_lesson_surfaces(vault):
 
     before = view()
     made = stored(vault)
-    assert view() == before
+    lessons, queue, lines = view()
+    rules = lessons.pop("rules")
+    assert [entry["id"] for entry in rules] == [made["memory"]["id"]]
+    assert lessons.pop("rules_left_out") == {"always": 0, "for_task": 0}
+    assert (lessons, queue) == before[:2]
+    if lines:
+        assert "Rules for a task are available." in lines[0]
     code, recall = vault.call("alice_recall", {"query": RULE["rule"]}, "admin")
     assert vault.ok(code) and str(made["memory"]["id"]) in json.dumps(recall)
 

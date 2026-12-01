@@ -299,3 +299,46 @@ def test_postgres_rule_staleness_sweep_keeps_the_existing_transition(label_harne
         replay, result = vault.call("sweep", {"options": {"reference_time": PAST}}, caller)
         assert replay == 201, result
         assert row(vault, expired) == after
+
+
+@pytest.mark.parametrize("state", ["active", "superseded", "expired", "rejected", "archived", "private_only", "candidate", "needs_review"])
+@pytest.mark.parametrize(("reader", "scope", "level"), [
+    ("owner", [], "internal"), ("named", [], "internal"), ("trusted-keyless", [], "internal"),
+    ("admin", [], "internal"), ("trusted", [], "internal"), ("other", ["alpha"], "internal"),
+    ("scoped", ["alpha"], "internal"), ("scoped", [], "internal"),
+    ("bound-admin", ["alpha"], "internal"), ("bound-admin", [], "internal"), ("readonly", [], "private"),
+])
+def test_postgres_rule_lookup_shares_lesson_visibility(label_harness, monkeypatch, state, reader, scope, level):
+    """Guard edit: report an incorrect returned rule ID."""
+
+    from tests.support.rules_read_contract import check_rule_lesson_twins
+
+    keyed = reader not in {"owner", "named", "trusted-keyless"}
+    vault = PostgresRuleVault(label_harness, monkeypatch, "mcp", keyed=keyed)
+    if reader == "trusted-keyless":
+        vault.claims = lambda caller: {"agent_id": caller, "permission_profile": "trusted_local_agent"}
+    check_rule_lesson_twins(vault, state, reader, scope=scope, sensitivity=level)
+
+
+def test_postgres_rule_lookup_caps_and_matches_groups(label_harness, monkeypatch):
+    """Guard edit: set the rule task group limit to seven."""
+
+    from tests.support.rules_read_contract import check_rule_groups
+
+    check_rule_groups(PostgresRuleVault(label_harness, monkeypatch, "mcp", keyed=True))
+
+
+def test_postgres_rule_lookup_requires_proof_and_follows_replacement(label_harness, monkeypatch):
+    """Guard edit: return no publication records for rules."""
+
+    from tests.support.rules_read_contract import check_rule_proof_and_replacement
+
+    check_rule_proof_and_replacement(PostgresRuleVault(label_harness, monkeypatch, "mcp", keyed=True))
+
+
+def test_postgres_rule_lookup_counts_readable_rules_only(label_harness, monkeypatch):
+    """Guard edit: add one to the number of rules left out."""
+
+    from tests.support.rules_read_contract import check_many_hidden_rules
+
+    check_many_hidden_rules(PostgresRuleVault(label_harness, monkeypatch, "mcp", keyed=True))

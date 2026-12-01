@@ -69,6 +69,8 @@ Unreleased (on main, not in v0.25.0): The owner's `alice-memory review` list inc
 
 Unreleased (on main, not in v0.25.0): The session brief counts all waiting memories in the reader's default queue view, without a page limit.
 
+Unreleased (on main, not in v0.25.0): The brief shows the rules that always apply as far as its size allows and says how many it does not show, and `alice_lessons` returns them.
+
 Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review approve <id> [--reason TEXT]` to accept a memory or `alice-memory review reject <id> --reason TEXT` to close it.
 
 Unreleased (on main, not in v0.25.0): Use `review list --all` to include pending confirmations and their deadlines, `--json` for records, and `--data-dir`, `--db` or `--user-id` to select the vault.

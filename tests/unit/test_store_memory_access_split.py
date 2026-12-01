@@ -46,7 +46,7 @@ SOURCE_RECEIPTS = {
     # Re-minted so the two roll-up lookups overlap scope united with floor.
     # Every other statement still uses the scope expression. Previous receipt 46946cc0...
     "apps/api/src/alicebot_api/vnext_stores/postgres/memory_access.py": (
-        "130b56205d77b67aea37163a97d85bd42bf799d4c05f020d9733a3a995a1ee76"
+        "ae52ebf20944665e64f2d47fdd52ae3a0fe7ed75172472a94eb51562c1bc1334"
     ),
     # Re-minted for per-project memory S2 (2026-10-02): the project fence builders read the reserved global
     # marker and take the domains to leave out, and the single-scan partition SQL and the materialized-CTE hint
@@ -98,7 +98,7 @@ SOURCE_RECEIPTS = {
     # Previous receipt 1580dca3...
     # The brief's queue count reads the same label columns as SQLite label reads.
     "apps/api/src/alicebot_api/vnext_stores/sqlite/memory_access.py": (
-        "6402aec7d6600bbcb044e61ab86448e72e96879fe6f8c2a15bdcd0d37cf9581a"
+        "8b3cc899a78c570c87f249b90706c3b0f98cb9269ebd2fa0c2f57b9adf424a5c"
     ),
 }
 
@@ -260,7 +260,7 @@ EXPECTED_CLASS_ORDERS = {
 #: ``exclude_global_domains`` leaves out global rows in those domains before ``LIMIT`` when the request tuple holds
 #: the reserved global marker. The Postgres runtime resolves no project view, so its readers have no such argument,
 #: and every other parameter must still match.
-SQLITE_ONLY_PARAMETERS = frozenset({"exclude_global_domains", "row_local_rank", "label_projection"})
+SQLITE_ONLY_PARAMETERS = frozenset({"exclude_global_domains", "row_local_rank", "label_projection", "exclude_rule_blocks"})
 
 
 def _without_sqlite_only_parameters(signature: inspect.Signature) -> inspect.Signature:
