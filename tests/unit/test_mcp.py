@@ -1727,6 +1727,7 @@ class FakeVNextMCPStore:
         lessons_only: bool = False,
         lesson_projection: bool = False,
         lesson_lazy_metadata: bool = False,
+        include_rule_blocks: bool = False,
     ) -> list[dict[str, object]]:
         if limit is not None and limit < 1:
             raise ValueError("limit must be positive")
@@ -1762,8 +1763,14 @@ class FakeVNextMCPStore:
             )
             and mcp_tools_module._memory_matches_query(memory, normalized_query)
             and (include_expired or memory_window_is_open(memory))
-            and (not lessons_only or isinstance(memory.get("value"), dict) and "lesson" in memory["value"])
         ]
+        if lessons_only or include_rule_blocks:
+            block_names = ("lesson", "rule") if include_rule_blocks else ("lesson",)
+            rows = [
+                row for row in rows
+                if isinstance(value := row.get("value"), dict)
+                and any(isinstance(value.get(name), dict) for name in block_names)
+            ]
         if order_by_created_at:
             rows.sort(key=mcp_tools_module._created_at_sort_key, reverse=True)
         else:
@@ -2507,6 +2514,8 @@ class FakeVNextMCPStore:
 
 
 def test_fake_vnext_mcp_store_list_signatures_match_production_and_reject_unknown_keywords() -> None:
+    """Guard edit: omit the optional rule selection argument from the fake store."""
+
     fake_list_methods = {
         name: method
         for name, method in inspect.getmembers(FakeVNextMCPStore, predicate=inspect.isfunction)

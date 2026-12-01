@@ -23,7 +23,7 @@ _REVISION_FIELDS = frozenset(
 )
 
 
-def stream_lesson_memories(store: Any, *, domains, sensitivity, projects, lazy_metadata):
+def stream_lesson_memories(store: Any, *, domains, sensitivity, projects, lazy_metadata, include_rule_blocks=False):
     """Stream the same candidates as the lesson list, without collecting them."""
     from alicebot_api.vnext_project_scope import normalize_project_scope
     from alicebot_api.vnext_stores.sqlite.memory_access import _memory_list_clauses
@@ -43,18 +43,33 @@ def stream_lesson_memories(store: Any, *, domains, sensitivity, projects, lazy_m
     columns = LESSON_MEMORY_COLUMNS
     if lazy_metadata:
         columns = columns.replace("metadata_json", "metadata_json AS lesson_metadata_raw")
+    block_filter = "json_type(value, '$.lesson') = 'object'"
+    revision_filter = "json_type(r.new_value, '$.lesson') IS NOT NULL"
+    order = "updated_at DESC, id DESC"
+    if include_rule_blocks:
+        # A lesson keeps its position even if a legacy row has both blocks.
+        lesson = block_filter
+        block_filter = f"({lesson} OR json_type(value, '$.rule') = 'object')"
+        rule = f"CASE WHEN {lesson} THEN NULL ELSE 1 END"
+        revision_filter = (
+            f"CASE WHEN json_type(memories.value, '$.lesson') = 'object' THEN {revision_filter} "
+            "ELSE json_type(r.new_value, '$.rule') IS NOT NULL END"
+        )
+        # Keep the original lesson order after the oldest rule rows. The brief
+        # can stop at its lesson limit once the stream reaches lessons.
+        order = f"{rule} DESC, CASE WHEN {rule} THEN created_at END, CASE WHEN {rule} THEN id END, {order}"
     cursor = store._execute(
         f"SELECT {columns} FROM memories {head} {tail} "  # nosec B608
-        "AND json_type(value, '$.lesson') = 'object' "
+        f"AND {block_filter} "
         "AND EXISTS (SELECT 1 FROM memory_revisions AS r "
         "WHERE r.memory_id = memories.id AND r.user_id = memories.user_id "
-        "AND json_type(r.new_value, '$.lesson') IS NOT NULL AND ("
+        f"AND ({revision_filter}) AND ("
         "(r.action = 'agentic_memory_commit' AND r.revision_type = 'created') OR "
         "(r.action = 'agentic_memory_confirm_confirm' AND r.revision_type = 'promoted') OR "
         "(r.action IN ('memory_correct_approve', 'memory_review_accept', 'memory_review_promote') "
         "AND r.revision_type = 'promoted'))) "
-        f"{project} ORDER BY updated_at DESC, id DESC",
-        tuple([*head_params, *tail_params, *project_params]),
+        f"{project} ORDER BY {order}",
+        (*head_params, *tail_params, *project_params),
     )
     try:
         for row in cursor:
@@ -88,10 +103,12 @@ def select_lesson_outcome_rows(store: Any, *, writer: str, projects: Sequence[st
 
 
 def stream_lesson_revisions(
-    self: Any, memory_ids: Sequence[str], *, include_reason: bool = False,
+    self: Any, memory_ids: Sequence[str], *, include_reason: bool = False, include_rule_blocks: bool = False,
 ) -> Iterator[dict[str, object]]:
     fields = _REVISION_FIELDS | {"reason"} if include_reason else _REVISION_FIELDS
     columns = ", ".join("r." + column for column in REVISION_COLUMNS if column in fields)
+    if include_rule_blocks:
+        columns += ", json_extract(r.new_value, '$.rule') AS publication_rule"
     # Column names come from the shared constants; IDs are bound parameters.
     cursor = self._execute(
         f"SELECT {columns}, json_extract(r.new_value, '$.lesson') AS publication_lesson "  # nosec B608

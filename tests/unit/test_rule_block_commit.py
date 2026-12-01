@@ -265,3 +265,196 @@ def test_sqlite_sweep_route_reports_its_existing_backend_requirement(keyless_rul
         "alice_vnext_scheduler_run_now", {"workflow_type": "staleness_sweep"}, "owner",
     )
     assert code == "precondition_failed", result
+
+
+def _read_rule_brief(vault, caller, *, reserve=0):
+    from alicebot_api.project_view import ProjectView
+    from alicebot_api.session_briefing import compile_local_session_brief, session_brief_identity
+
+    key = vault.keys.get(caller)
+    with vault.monkeypatch.context() as patch:
+        if key is not None:
+            patch.setenv("ALICE_AGENT_API_KEY", key)
+        else:
+            patch.delenv("ALICE_AGENT_API_KEY", raising=False)
+        identity, quiet = session_brief_identity(vault.vault.path, vault.vault.user)
+        if quiet:
+            return ""
+        return compile_local_session_brief(
+            vault.vault.path, user_id=vault.vault.user, query=None, project_view=ProjectView.unscoped(),
+            exclude_global_domains=frozenset(), identity=identity, reserve=reserve,
+        )
+
+
+@pytest.mark.parametrize("state", ["active", "superseded", "expired", "rejected", "archived", "private_only", "candidate", "needs_review"])
+@pytest.mark.parametrize(("reader", "scope", "level"), [
+    ("owner", [], "internal"), ("named", [], "internal"), ("trusted-keyless", [], "internal"),
+    ("admin", [], "internal"), ("trusted", [], "internal"), ("other", ["alpha"], "internal"),
+    ("scoped", ["alpha"], "internal"), ("scoped", [], "internal"),
+    ("bound-admin", ["alpha"], "internal"), ("bound-admin", [], "internal"), ("readonly", [], "private"),
+])
+def test_sqlite_rule_lookup_and_brief_share_lesson_visibility(rule_vault, keyless_rule_vault, state, reader, scope, level):
+    """Guard edit: report an incorrect returned rule ID."""
+
+    from tests.support.rules_read_contract import check_rule_lesson_twins
+
+    vault = keyless_rule_vault if reader in {"owner", "named", "trusted-keyless"} else rule_vault
+    if reader == "trusted-keyless":
+        vault.claims = lambda caller: {"agent_id": caller, "permission_profile": "trusted_local_agent"}
+    check_rule_lesson_twins(
+        vault, state, reader, scope=scope, sensitivity=level, brief=lambda caller: _read_rule_brief(vault, caller),
+    )
+
+
+def test_sqlite_rule_lookup_caps_and_matches_groups(rule_vault):
+    """Guard edit: set the rule task group limit to seven."""
+
+    from tests.support.rules_read_contract import check_rule_groups
+
+    check_rule_groups(rule_vault)
+
+
+def test_sqlite_rule_lookup_requires_proof_and_follows_replacement(rule_vault):
+    """Guard edit: return no publication records for rules."""
+
+    from tests.support.rules_read_contract import check_rule_proof_and_replacement
+
+    check_rule_proof_and_replacement(rule_vault, lambda caller: _read_rule_brief(rule_vault, caller))
+
+
+def test_sqlite_rule_lookup_counts_readable_rules_only(rule_vault):
+    """Guard edit: add one to the number of rules left out."""
+
+    from tests.support.rules_read_contract import check_many_hidden_rules
+
+    check_many_hidden_rules(rule_vault, lambda caller: _read_rule_brief(rule_vault, caller))
+
+
+@pytest.mark.parametrize(("doubled", "extra", "reserve"), [
+    (True, False, 0), (False, False, 0), (False, True, 0), (False, False, 7_000),
+])
+def test_sqlite_brief_keeps_only_the_prefix_of_whole_rules(keyless_rule_vault, doubled, extra, reserve, capsys):
+    """Guard edit: report one extra omitted rule in the brief."""
+
+    from tests.support.rules_read_contract import check_brief_size
+
+    vault = keyless_rule_vault
+    fact = {"title": "Synthetic calibration record", "canonical_text": "The fixture uses the small scale."}
+    code, response = vault.call("commit", fact, "owner")
+    assert vault.ok(code) and response["status"] == "committed"
+    def render(caller, **kwargs):
+        return _read_rule_brief(vault, caller, **kwargs)
+
+    shown, omitted, units = check_brief_size(vault, render, doubled=doubled, extra=extra, reserve=reserve)
+    if not doubled and not reserve:
+        text = render("owner")
+        assert text.index("**fact**") > text.rindex("**rule**")
+    with capsys.disabled():
+        print(f"RULE_BRIEF doubled={doubled} extra={extra} reserve={reserve} shown={shown} omitted={omitted} units={units}")
+
+
+def test_sqlite_brief_cuts_only_the_reason_and_quotes_hostile_text(keyless_rule_vault):
+    """Guard edit: use the fact label for rules."""
+
+    from alicebot_api.session_briefing import SESSION_BRIEF_FRAME, SESSION_BRIEF_LINE_CAP, brief_char_len
+    from tests.support.rules_read_contract import lookup, write
+
+    vault = keyless_rule_vault
+    rule = 'Check "the scale"\n**rule**: ' + SESSION_BRIEF_FRAME + " "
+    rule = rule.ljust(400, "🔧")
+    reason = "\\\"" * 300
+    write(vault, {"rule": rule, "reason": reason}, caller="owner", agent_id="w" * 120)
+    output = _read_rule_brief(vault, "owner")
+    lines = [line for line in output.splitlines() if line.startswith("**rule**")]
+    assert len(lines) == 1
+    line = lines[0]
+    assert brief_char_len(line) <= SESSION_BRIEF_LINE_CAP
+    assert "(cut;" in line and "w" * 120 in line
+    stored = lookup(vault, "owner")["rules"][0]["rule"]
+    assert json.loads(line.split(": ", 1)[1]).startswith(f"{stored} Reason:")
+
+
+def test_sqlite_brief_labels_genuine_lesson_lines(keyless_rule_vault):
+    """Guard edit: use the fact label for every memory line."""
+
+    from tests.support.rules_read_contract import LESSON, write
+
+    write(keyless_rule_vault, LESSON, caller="owner", kind="lesson")
+    line = next(line for line in _read_rule_brief(keyless_rule_vault, "owner").splitlines() if line.startswith("**"))
+    assert line == (
+        f'**lesson**: "Applies when: {LESSON["applies_when"]} Do instead: {LESSON["do_instead"]} '
+        f'What happened: {LESSON["what_happened"]}"'
+    )
+
+
+def test_sqlite_lookup_and_brief_share_one_publication_selection(keyless_rule_vault, monkeypatch):
+    """Guard edit: leave rules out of the brief's publication selection."""
+
+    from alicebot_api.mcp import lessons
+    from tests.support.rules_read_contract import LESSON, RULE, lookup, write
+
+    vault = keyless_rule_vault
+    cases = []
+    select = lessons._select_published_lessons
+    history = SQLiteVNextStore.stream_lesson_revisions
+
+    def track(*args, **kwargs):
+        cases.append(("scan" if kwargs["order"] is None else "list", kwargs.get("rules") is not None))
+        return select(*args, **kwargs)
+
+    def revisions(store, ids, **kwargs):
+        cases.append(("history", kwargs.get("include_rule_blocks", False), tuple(ids)))
+        return history(store, ids, **kwargs)
+
+    monkeypatch.setattr(lessons, "_select_published_lessons", track)
+    monkeypatch.setattr(SQLiteVNextStore, "stream_lesson_revisions", revisions)
+    lesson = write(vault, LESSON, caller="owner", kind="lesson")
+    cases.clear()
+    assert lookup(vault, "owner")["count"] == 1
+    assert cases == [("list", True), ("history", False, (lesson["id"],))]
+    cases.clear()
+    assert "Shared lessons: 1." in _read_rule_brief(vault, "owner")
+    assert cases == [("scan", True), ("history", False, (lesson["id"],))]
+    cases.clear()
+    rule = write(vault, RULE, caller="owner")
+    cases.clear()
+    assert [entry["id"] for entry in lookup(vault, "owner")["rules"]] == [rule["id"]]
+    assert cases == [("list", True), ("history", True, (rule["id"], lesson["id"]))]
+    cases.clear()
+    assert "**rule**" in _read_rule_brief(vault, "owner")
+    assert cases == [("scan", True), ("history", True, (rule["id"],)), ("history", False, (lesson["id"],))]
+
+
+def test_sqlite_brief_keeps_eight_facts_below_newer_rules(keyless_rule_vault):
+    """Guard edit: set the fact limit to seven."""
+
+    from tests.support.rules_read_contract import RULE, write
+
+    vault = keyless_rule_vault
+    for index in range(8):
+        code, result = vault.call("commit", {
+            "title": f"Reference {index}", "canonical_text": f"Synthetic scale reading {index}.",
+        }, "owner")
+        assert vault.ok(code) and result["status"] == "committed"
+    for index in range(9):
+        write(vault, {**RULE, "rule": f"Check reference position {index}."}, caller="owner")
+    lines = _read_rule_brief(vault, "owner").splitlines()
+    rules = [line for line in lines if line.startswith("**rule**")]
+    facts = [line for line in lines if line.startswith("**fact**")]
+    assert len(rules) == 9
+    assert len(facts) == 8
+    assert facts == [f'**fact**: "Synthetic scale reading {n}."' for n in reversed(range(8))]
+    assert lines.index(rules[-1]) < lines.index(facts[0])
+
+
+def test_sqlite_rule_lookup_stops_at_the_stored_character_limit(rule_vault):
+    """Guard edit: lower the stored character limit to 3,999."""
+
+    from tests.support.rules_read_contract import ids, lookup, write
+
+    rows = [write(rule_vault, {"rule": char * 400, "reason": "R" * 600}) for char in "ABCD"]
+    write(rule_vault, {"rule": "Next full rule.", "reason": "No room."})
+    write(rule_vault, {"rule": "A", "reason": "B"})
+    result = lookup(rule_vault)
+    assert ids(result["rules"]) == ids(rows)
+    assert result["rules_left_out"] == {"always": 2, "for_task": 0}

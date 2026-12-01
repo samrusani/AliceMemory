@@ -367,7 +367,10 @@ def test_surface(monkeypatch):
     digest = hashlib.sha256(json.dumps(old, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     # The full surface includes the owner review location for facts and lessons in the commit description.
     assert digest == "5288281efc7389465d19d90fbf037a1f562802ce71050b397bacb13cc0f27d56"
-    assert tools["alice_lessons"]["description"].endswith("With an agent key, also see what became of the lessons you wrote.")
+    assert tools["alice_lessons"]["description"] == (
+        "Find published lessons by task or paths. With a key, see outcomes of your lessons. "
+        "Also returns the owner's rules for the task."
+    )
 
 
 def test_a_plain_row_with_a_planted_block_has_no_publisher(vault, monkeypatch):

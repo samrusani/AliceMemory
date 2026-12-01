@@ -29,6 +29,8 @@ superseded after the capture. In v0.18.0 SessionStart and
 a `**source**` line. Recall and the context pack keep the passage and
 label it; this hook does not.
 
+Unreleased (on main, not in v0.25.0): The brief shows the rules that always apply as far as its size allows and says how many it does not show, and `alice_lessons` returns them.
+
 On any error the JSON wrapper prints `{}` and exits 0. After
 `--format markdown` is known, fail-open is a single blank line and
 exit 0. If argparse fails before format is known, `{}` is still

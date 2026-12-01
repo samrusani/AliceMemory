@@ -434,7 +434,9 @@ def test_the_docs_say_the_hook_checks_the_variable_from_v0192_and_keep_the_v0190
 
     from alicebot_api.session_start_hook import _parse_args
 
-    example = _flat((_ROOT / "docs" / "examples" / "alice-memory-session-start.md").read_text(encoding="utf-8"))
+    page = (_ROOT / "docs" / "examples" / "alice-memory-session-start.md").read_text(encoding="utf-8")
+    cursor = page.split("\n## Cursor\n", 1)[1].split("\n## ", 1)[0]
+    example = _flat(cursor)
     assert "in v0.19.0 it does not check this variable" in example
     assert "From v0.19.2, the hook refuses a non-empty value that is not absolute" in example
     assert "Unreleased" not in example

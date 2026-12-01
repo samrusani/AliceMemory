@@ -1134,8 +1134,8 @@ _CORE_TOOL_DEFINITIONS: list[dict[str, object]] = [
     {
         "name": "alice_lessons",
         "description": (
-            "Find published lessons relevant to a task or the files about to be touched. "
-            "With an agent key, also see what became of the lessons you wrote."
+            "Find published lessons by task or paths. With a key, see outcomes of your lessons. "
+            "Also returns the owner's rules for the task."
         ),
         "inputSchema": {
             "type": "object",

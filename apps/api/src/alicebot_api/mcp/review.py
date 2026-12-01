@@ -217,7 +217,7 @@ def _review_queue_rows(
 
 
 def count_pending_review(store, identity: AgentIdentity | None) -> int:
-    """Count the reader's default queue view without recording an access or producing excerpts."""
+    """Count waiting facts and lessons for the brief without recording an access."""
 
     from alicebot_api.vnext_label_guard import label_read_scope
 
@@ -231,7 +231,8 @@ def count_pending_review(store, identity: AgentIdentity | None) -> int:
         rows = _review_queue_rows(
             store, identity=identity, decision=decision, status="candidate", label_projection=True,
         )
-    return len(rows)
+    # Rule commits cannot wait. A stored rule in a waiting state is not a brief item.
+    return sum(commit_block_kind(row) != "rule" for row in rows)
 
 
 def _vnext_memory_review(
