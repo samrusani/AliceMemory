@@ -1754,10 +1754,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 268,
+          "line": 269,
           "before": "            if memory is None or outside_caller_limits(store, identity, \"memory\", memory):",
           "after": "            if memory is None:",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -1770,10 +1770,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 700,
+          "line": 701,
           "before": "        if target is None or outside_caller_limits(store, identity, \"memory\", target):",
           "after": "        if target is None:",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -1786,10 +1786,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 780,
+          "line": 781,
           "before": "        if memory is None or outside_caller_limits(store, identity, \"memory\", memory):\n            raise MCPReferenceNotFoundError(f\"memory {memory_id} was not found\")\n        # Re-authorize the row after acquiring its mutation lock.",
           "after": "        if memory is None:\n            raise MCPReferenceNotFoundError(f\"memory {memory_id} was not found\")\n        # Re-authorize the row after acquiring its mutation lock.",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -18829,10 +18829,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 442,
+          "line": 443,
           "before": "    \"text\",\n    \"decision_text\",\n",
           "after": "    \"text\",\n",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -24215,10 +24215,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 704,
+          "line": 705,
           "before": "        if resolved_action in {\"edit\", \"supersede\"}:\n            # The shared service check, not a copy: a memory that carries a\n            # lesson is never edited or superseded in place, so the block and\n            # the derived text can never disagree. The refusal carries the\n            # fixed words, which the caller reads.\n            try:\n                refuse_lesson_mutation(target, with_text=True)\n            except VNextMemoryCommitValidationError as exc:\n                raise MCPInvalidRequestError(str(exc)) from None",
           "after": "        if False:\n            pass",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -30394,10 +30394,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 350,
+          "line": 351,
           "before": "    elif normalized_status == \"all\":\n        vnext_status = None",
           "after": "    elif normalized_status == \"all\":\n        vnext_status = \"active\"",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -30410,10 +30410,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 350,
+          "line": 351,
           "before": "    elif normalized_status == \"all\":\n        vnext_status = None",
           "after": "    elif normalized_status == \"all\":\n        vnext_status = \"active\"",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -35788,10 +35788,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 350,
+          "line": 351,
           "before": "    elif normalized_status == \"all\":\n        vnext_status = None",
           "after": "    elif normalized_status == \"all\":\n        vnext_status = \"candidate\"",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -35804,10 +35804,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 350,
+          "line": 351,
           "before": "    elif normalized_status == \"all\":\n        vnext_status = None",
           "after": "    elif normalized_status == \"all\":\n        vnext_status = \"candidate\"",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -36729,7 +36729,7 @@
           "before": "if row.get(\"status\") not in {\"candidate\", \"needs_review\"}:",
           "after": "if row.get(\"status\") not in {\"candidate\", \"needs_review\", \"active\"}:",
           "line": 144,
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -36824,7 +36824,7 @@
           "before": "SIMILAR_REVIEW_LIMIT = 10",
           "after": "SIMILAR_REVIEW_LIMIT = 11",
           "line": 138,
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -37019,8 +37019,8 @@
           "file": "apps/api/src/alicebot_api/mcp/review.py",
           "before": "                _similar_for_lesson(context, identity, lesson, str(row[\"id\"]))",
           "after": "                []",
-          "line": 432,
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "line": 433,
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -37038,8 +37038,8 @@
           "file": "apps/api/src/alicebot_api/mcp/review.py",
           "before": "            detail[\"similar\"] = _similar_for_lesson(context, identity, waiting_lesson, memory_id)",
           "after": "            detail[\"similar\"] = []",
-          "line": 327,
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "line": 328,
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -40559,10 +40559,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 406,
+          "line": 407,
           "before": "sensitivity = str(effective.get(\"sensitivity\") or sensitivity)",
           "after": "sensitivity = str(row.get(\"sensitivity\") or \"unknown\")",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [
@@ -40575,10 +40575,10 @@
       "edits": [
         {
           "file": "apps/api/src/alicebot_api/mcp/review.py",
-          "line": 234,
-          "before": "    return len(rows)\n\n\ndef _vnext_memory_review(",
-          "after": "    return min(len(rows), DEFAULT_CONTINUITY_REVIEW_LIMIT)\n\n\ndef _vnext_memory_review(",
-          "sha256": "ccb99d75ab1694734c429dd3f7461a0576e912cced558667d6a5ce60ff3853da"
+          "line": 235,
+          "before": "    return sum(commit_block_kind(row) != \"rule\" for row in rows)\n\n\ndef _vnext_memory_review(",
+          "after": "    return min(sum(commit_block_kind(row) != \"rule\" for row in rows), DEFAULT_CONTINUITY_REVIEW_LIMIT)\n\n\ndef _vnext_memory_review(",
+          "sha256": "b78462c49294a451a6de8de957c8d83077333f6ddd4461e05585f85de6180e49"
         }
       ],
       "pytest": [

@@ -82,7 +82,7 @@ def check_rule_lesson_twins(vault, state, reader, *, scope, sensitivity, brief=N
         text = brief(reader)
         shown = [line for line in text.splitlines() if line.startswith("**rule**")]
         assert bool(shown) == expect
-        if reader == "other" or reader in {"scoped", "bound-admin"} and not scope or reader == "readonly" and sensitivity == "private":
+        if not expect:
             assert text == before_brief
         if expect:
             assert found["rules_left_out"] == OUT
@@ -142,6 +142,15 @@ def check_many_hidden_rules(vault, brief=None):
     second = write(vault, {**RULE, "rule": "Compare the synthetic reference."}, project_scope=["alpha"], sensitivity="public")
     before = lookup(vault, "reader")
     before_brief = brief("reader") if brief is not None else None
+    extras = [
+        write(vault, {**RULE, "rule": f"Check extra reference {number}."}, project_scope=["alpha"], sensitivity="public")
+        for number in range(11)
+    ]
+    with_omission = lookup(vault, "reader")
+    assert with_omission["rules_left_out"] == {"always": 1, "for_task": 0}
+    brief_with_omission = brief("reader") if brief is not None else None
+    if brief_with_omission is not None:
+        assert "Always rules left out: 1." in brief_with_omission
     older_ids = []
     for number in range(300):
         memory = write(vault, {
@@ -155,6 +164,11 @@ def check_many_hidden_rules(vault, brief=None):
             store.conn.executemany("UPDATE memories SET created_at = ? WHERE id = ?", [(PAST, mid) for mid in older_ids])
         else:
             store.conn.execute("UPDATE memories SET created_at = %s WHERE id = ANY(%s::uuid[])", (PAST, older_ids))
+    assert lookup(vault, "reader") == with_omission
+    if brief is not None:
+        assert brief("reader") == brief_with_omission
+    for memory in extras:
+        _change_state(vault, memory, "expired")
     answer = lookup(vault, "reader")
     assert answer == before
     assert ids(answer["rules"]) == [first["id"], second["id"]]
