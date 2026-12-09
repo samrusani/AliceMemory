@@ -67,7 +67,8 @@ RELEASE_TAG = "v0.22.0"
 PRIOR_TAG = "v0.21.1"
 HEADING = "## v0.22.0 \u2014 2026-10-26"
 # The notes are about 14,500 characters, and 17,500 leaves room for a correction and no more.
-NOTES_CEILING = 17_500
+# The 2026-12-09 marketplace follow-up adds 571 characters.
+NOTES_CEILING = 18_071
 
 # The digests of the two files published for v0.22.0, the commit of the latest tag (v0.26.0), which the marketplace
 # file pins now, and the commit of the tag before v0.22.0.
@@ -339,7 +340,7 @@ def test_the_checksums_file_records_the_two_published_digests_in_the_format_of_t
 
 
 def test_the_notes_stay_under_the_size_ceiling_and_keep_their_sections_in_order() -> None:
-    """Mutations, each one alone: paste 3,500 characters into the notes; delete or reorder a section."""
+    """Mutations, each one alone: restore the 17,500 ceiling, paste 3,500 characters into the notes, or reorder a section."""
 
     text = _text(NOTES_PATH)
     assert len(text) < NOTES_CEILING

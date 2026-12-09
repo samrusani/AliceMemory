@@ -42489,6 +42489,22 @@
         "tests/unit/test_claude_code_plugin.py::test_the_real_host_test_wires_the_plugin_row_check_for_both_sessions"
       ],
       "expected_failure": "tests/unit/test_claude_code_plugin.py::test_the_real_host_test_wires_the_plugin_row_check_for_both_sessions"
+    },
+    {
+      "name": "v0260-update-note-size-220",
+      "edits": [
+        {
+          "file": "tests/unit/test_v0220_release_notes.py",
+          "line": 71,
+          "before": "NOTES_CEILING = 18_071",
+          "after": "NOTES_CEILING = 17_500",
+          "sha256": "d768e730cda39319bf73d650e89eae16dca6821dd744b79ea0cd44552c4f4393"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0220_release_notes.py::test_the_notes_stay_under_the_size_ceiling_and_keep_their_sections_in_order"
+      ],
+      "expected_failure": "tests/unit/test_v0220_release_notes.py::test_the_notes_stay_under_the_size_ceiling_and_keep_their_sections_in_order"
     }
   ]
 }
