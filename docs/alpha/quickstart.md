@@ -65,17 +65,19 @@ This is the same SQLite path, for one user: four MCP tools by default (`alice_me
 
 ## Review waiting memories (SQLite)
 
-Unreleased (on main, not in v0.25.0): The owner's `alice-memory review` list includes every sensitivity level, with titles, text, and lesson fields withheld outside the queue tool's default levels until the owner runs `alice-memory review show <id>`.
+Memories that need the owner's approval or rejection wait in a queue that `alice-memory review` shows.
 
-Unreleased (on main, not in v0.25.0): The session brief counts all waiting memories in the reader's default queue view, without a page limit.
+From v0.26.0, the owner's `alice-memory review` list includes every sensitivity level, with titles, text, and lesson fields withheld for `confidential`, `sacred` and `regulated` memories until the owner runs `alice-memory review show <id>`.
 
-Unreleased (on main, not in v0.25.0): The brief shows the rules that always apply as far as its size allows and says how many it does not show, and `alice_lessons` returns them.
+From v0.26.0, the session brief counts all waiting memories in the reader's default queue view, without a page limit.
 
-Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review approve <id> [--reason TEXT]` to accept a memory or `alice-memory review reject <id> --reason TEXT` to close it.
+From v0.26.0, the brief shows the rules that always apply as far as its size allows and says how many it does not show, and `alice_lessons` returns them.
 
-Unreleased (on main, not in v0.25.0): Use `review list --all` to include pending confirmations and their deadlines, `--json` for records, and `--data-dir`, `--db` or `--user-id` to select the vault.
+From v0.26.0, the owner can run `alice-memory review approve <id> [--reason TEXT]` to accept a memory or `alice-memory review reject <id> --reason TEXT` to close it.
 
-Unreleased (on main, not in v0.25.0): This command acts as the local owner even when the vault has active agent keys, and an agent runs it only on the owner's explicit instruction.
+Use `review list --all` to include pending confirmations and their deadlines, `--json` for records, and `--data-dir`, `--db` or `--user-id` to select the vault.
+
+From v0.26.0, this command acts as the local owner even when the vault has active agent keys, and an agent runs it only on the owner's explicit instruction.
 
 ## Sleep proposals (SQLite)
 

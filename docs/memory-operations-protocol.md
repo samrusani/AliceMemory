@@ -60,8 +60,8 @@ What routes where (from `evaluate_memory_commit_policy`):
 - The direct source labels `direct_user_instruction` (the default),
   `trusted_agent` and `local_conversation` can commit when the other checks
   allow the write. Other labels go to review.
-- Unreleased (on main, not in v0.25.0): On an install without active keys, MCP and HTTP let `agent_observation` pass the source-label check after trimming space and ignoring capitals.
-- Unreleased (on main, not in v0.25.0): With active keys, `agent_observation` still goes to review as a non-direct label when the earlier checks allow it.
+- From v0.26.0, on an install without active keys, MCP and HTTP let `agent_observation` pass the source-label check after trimming space and ignoring capitals.
+- From v0.26.0, with active keys, `agent_observation` still goes to review as a non-direct label when the earlier checks allow it.
 
 ## Audit guarantees
 
@@ -105,7 +105,7 @@ record — on HTTP via `Authorization: Bearer alice_sk_...`, on MCP via
 id or a higher permission profile is refused and logged. See
 [agent-integration.md](alpha/agent-integration.md).
 
-Unreleased (on main, not in v0.25.0): On an install without active keys, a named MCP or HTTP caller that omits its permission profile has trusted local standing, with `openclaw` keeping its project-scoped standing.
+From v0.26.0, on an install without active keys, a named MCP or HTTP caller that omits its permission profile has trusted local standing, with `openclaw` keeping its project-scoped standing.
 
 ---
 
@@ -150,9 +150,9 @@ replays as committed. On SQLite a rejected review write replays as
 `review_required`; on PostgreSQL the HTTP review rejection replays as
 `rejected`.
 
-Unreleased (on main, not in v0.25.0): MCP and HTTP explicit commits accept a `rule` object for a standing owner instruction, store it with the derived text as a procedure in the project domain by default, and reject any rule that would wait for review or confirmation.
-Unreleased (on main, not in v0.25.0): A rule commit with `replaces` supersedes a readable active rule atomically through the existing supersession fields, and replaying an accepted rule commit leaves the memories, revisions, provenance, events and policy decisions untouched while authentication updates the key's last-used time.
-Unreleased (on main, not in v0.25.0): A rule follows the existing retirement and redaction actions for lessons, including the staleness sweep after expiry.
+From v0.26.0, MCP and HTTP explicit commits accept a `rule` object for a standing owner instruction, store it with the derived text as a procedure in the project domain by default, and reject any rule that would wait for review or confirmation.
+From v0.26.0, a rule commit with `replaces` supersedes a readable active rule atomically through the existing supersession fields, and replaying an accepted rule commit leaves the memories, revisions, provenance, events and policy decisions untouched while authentication updates the key's last-used time.
+From v0.26.0, a rule follows the existing retirement and redaction actions for lessons, including the staleness sweep after expiry.
 
 ## recall
 
@@ -347,7 +347,7 @@ These rules apply to forget, expire and undo, and to unexpire for lessons.
 A refused visible target leaves the usual blocked policy events; an unreadable
 target answers as a missing target.
 
-Unreleased (on main, not in v0.25.0): On an install without active keys, trusted local and project-scoped callers may undo, forget, expire or unexpire a lesson wherever they can do the same to an ordinary memory.
+From v0.26.0, on an install without active keys, trusted local and project-scoped callers may undo, forget, expire or unexpire a lesson wherever they can do the same to an ordinary memory.
 
 ## undo
 

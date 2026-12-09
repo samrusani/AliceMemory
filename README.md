@@ -56,3 +56,5 @@ Security posture: automated security scanning and internal adversarial review. A
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+`v0.26.0` is the current release candidate. It is not published.

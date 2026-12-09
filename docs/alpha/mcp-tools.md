@@ -316,7 +316,7 @@ is a CLI verb, not an always-on agent tool.
 - `alice_memory_review` — inspect the review queue, or one item in detail.
   In v0.25.0, a waiting or rejected lesson is listed
   and counted only for its writer and for a decider who may read the row.
-  Unreleased (on main, not in v0.25.0): On an install without active keys, trusted local and project-scoped callers can also see other writers' waiting, rejected and private-only lessons in the queue and open their details and decision reasons within their read limits.
+  From v0.26.0, on an install without active keys, trusted local and project-scoped callers can also see other writers' waiting, rejected and private-only lessons in the queue and open their details and decision reasons within their read limits.
   From v0.25.0, waiting lessons in the list show their
   fields. The first ten waiting lessons and a waiting lesson opened by id show
   up to three closest readable published lessons in `similar`. A successful
@@ -396,7 +396,7 @@ is a CLI verb, not an always-on agent tool.
   sources, revisions, corroboration, contradiction signals.
   In v0.25.0, a waiting or rejected lesson and its
   decision reason are visible only to its writer or a decider who may read it.
-  Unreleased (on main, not in v0.25.0): On an install without active keys, trusted local and project-scoped callers can also explain other writers' waiting, rejected and private-only lessons and see their decision reasons within their read limits.
+  From v0.26.0, on an install without active keys, trusted local and project-scoped callers can also explain other writers' waiting, rejected and private-only lessons and see their decision reasons within their read limits.
   A published lesson keeps its decision reason under the usual read limits.
 - `alice_what_changed` (from v0.21.0): the recorded decision history for one
   topic that this caller may read. Each chain has its own current step,
@@ -412,7 +412,7 @@ response; they are the source of truth.
 
 ## alice_lessons
 
-Unreleased (on main, not in v0.25.0): The lookup returns rules that always apply and rules that match the task or paths in `rules`, with readable omissions in `rules_left_out` and the lesson count and limit applying to `lessons`.
+From v0.26.0, the lookup returns rules that always apply and rules that match the task or paths in `rules`, with readable omissions in `rules_left_out` and the lesson count and limit applying to `lessons`.
 
 See [Shared lessons](shared-lessons.md) for team instructions and examples.
 
@@ -747,14 +747,14 @@ with `action: approve` (or `reject`). After an approve, the other keys of
 the project read the lesson through `alice_recall`, and its writer is still
 the key that wrote it.
 
-Unreleased (on main, not in v0.25.0): On an install without active keys, a lesson from a trusted local or project-scoped caller publishes when the write commits.
+From v0.26.0, on an install without active keys, a lesson from a trusted local or project-scoped caller publishes when the write commits.
 
-Unreleased (on main, not in v0.25.0): Use `source_type: agent_observation` for what the agent saw or worked out in its own work.
-Unreleased (on main, not in v0.25.0): On an install without active keys, the commit tool treats that label like the default for review purposes, and with active keys the observation still waits for approval.
+Use `source_type: agent_observation` for what the agent saw or worked out in its own work.
+From v0.26.0, on an install without active keys, the commit tool treats that label like the default for review purposes, and with active keys the observation still waits for approval.
 
-Unreleased (on main, not in v0.25.0): Send `rule` to `alice_memory_commit` for a standing instruction the owner gave, with the required `rule` and `reason` fields and optional `applies_when`, `paths` and `replaces` fields described in [Shared lessons](shared-lessons.md#rules).
-Unreleased (on main, not in v0.25.0): Leave out `canonical_text`, `lesson`, `confidence` and `source_type` when committing a rule, which is stored as a procedure with its title and text derived from the block and defaults to the project domain.
-Unreleased (on main, not in v0.25.0): An otherwise admitted call without publishing standing is rejected with `rule_requires_owner_or_admin`, and a rule from a caller with standing that would wait is rejected with `rule_cannot_wait` and the reasons it would have waited.
+From v0.26.0, send `rule` to `alice_memory_commit` for a standing instruction the owner gave, with the required `rule` and `reason` fields and optional `applies_when`, `paths` and `replaces` fields described in [Shared lessons](shared-lessons.md#rules).
+From v0.26.0, leave out `canonical_text`, `lesson`, `confidence` and `source_type` when committing a rule, which is stored as a procedure with its title and text derived from the block and defaults to the project domain.
+From v0.26.0, an otherwise admitted call without publishing standing is rejected with `rule_requires_owner_or_admin`, and a rule from a caller with standing that would wait is rejected with `rule_cannot_wait` and the reasons it would have waited.
 
 Doors that rewrite a stored memory in place refuse a memory that carries a
 lesson, for every identity: `alice_memory_correct` with
@@ -860,9 +860,9 @@ Alice decides the outcome, never the caller:
   stays `tool_request_failed`. A pending write stays out of recall until it
   is answered, and nothing expires it in the background.
 - `review_required`: An external, generated, or low-confidence memory waits for a person's decision.
-  Unreleased (on main, not in v0.25.0): On SQLite a `review_required` receipt points the owner to `alice-memory review` for facts and lessons, and on Postgres it points to the review console for facts and `alice_memory_correct` for lessons.
-  Unreleased (on main, not in v0.25.0): A local session brief with waiting memories gives the reader's review queue count and names `alice-memory review`.
-  Unreleased (on main, not in v0.25.0): An agent runs the command only on the owner's explicit instruction.
+  From v0.26.0, on SQLite a `review_required` receipt points the owner to `alice-memory review` for facts and lessons, and on Postgres it points to the review console for facts and `alice_memory_correct` for lessons.
+  From v0.26.0, a local session brief with waiting memories gives the reader's review queue count and names `alice-memory review`.
+  From v0.26.0, an agent runs the command only on the owner's explicit instruction.
 - `rejected`: out-of-scope, unsafe, or policy-bypass attempts are blocked.
 
 ### The commit result
@@ -1408,7 +1408,7 @@ v0.20.0 a restricted caller that named no domain read all of them, health
 included, and the same caller got the tool error `tool_request_failed` when it
 named `health`.
 
-Unreleased (on main, not in v0.25.0): On an install without active keys, a named MCP or HTTP caller that omits its permission profile defaults to `trusted_local_agent`, except `openclaw`, which keeps its `project_scoped_agent` default.
+From v0.26.0, on an install without active keys, a named MCP or HTTP caller that omits its permission profile defaults to `trusted_local_agent`, except `openclaw`, which keeps its `project_scoped_agent` default.
 
 From v0.20.2, with per-project scoping on, the project's
 own notes in a held-back domain are left out for a restricted caller too (the

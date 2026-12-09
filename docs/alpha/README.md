@@ -11,7 +11,7 @@ Alice is agent-first, not dashboard-first:
 3. Let agents request scoped context packs, submit reviewable outputs, and commit only explicit user-directed memories through Alice policy.
 4. On the Postgres stack, use `/vnext` to review, govern, audit, undo, correct, forget, configure, and troubleshoot. On SQLite, undo and forget run through `alice_memory_manage` (`ALICE_MCP_FULL_TOOLS=1`).
 
-   Unreleased (on main, not in v0.25.0): The SQLite owner can decide waiting memories with `alice-memory review`, which an agent runs only on the owner's explicit instruction.
+   From v0.26.0, the SQLite owner can decide waiting memories with `alice-memory review`, which an agent runs only on the owner's explicit instruction.
 
 Start here:
 
