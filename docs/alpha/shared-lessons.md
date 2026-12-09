@@ -11,10 +11,10 @@ can publish a waiting lesson through `alice_memory_correct` or the memory review
 HTTP route. Published lessons are returned only when the caller may read them.
 A write can also require confirmation or be rejected by the existing checks.
 
-Unreleased (on main, not in v0.25.0): On an install without active keys, a trusted local or project-scoped caller publishes a lesson as soon as its write commits.
-Unreleased (on main, not in v0.25.0): On those installs, a caller with publishing standing can publish a lesson labelled `agent_observation` as soon as the other commit checks allow the write.
-Unreleased (on main, not in v0.25.0): An ordinary named MCP or HTTP caller that leaves out its permission profile uses the trusted local profile on an install without active keys, and `openclaw` keeps its project-scoped default.
-Unreleased (on main, not in v0.25.0): An active key brings back the publishing approval requirement for trusted local and project-scoped callers, and a proposal-only caller's lesson always waits.
+From v0.26.0, on an install without active keys, a trusted local or project-scoped caller publishes a lesson as soon as its write commits.
+From v0.26.0, on those installs, a caller with publishing standing can publish a lesson labelled `agent_observation` as soon as the other commit checks allow the write.
+From v0.26.0, an ordinary named MCP or HTTP caller that leaves out its permission profile uses the trusted local profile on an install without active keys, and `openclaw` keeps its project-scoped default.
+From v0.26.0, an active key brings back the publishing approval requirement for trusted local and project-scoped callers, and a proposal-only caller's lesson always waits.
 
 Through v0.25.0, a waiting or rejected lesson and its
 decision reason are visible only to its writer and to the owner or an admin
@@ -22,7 +22,7 @@ whose limits allow the row. Other readers see a missing lesson. A commit that
 would replay such a hidden lesson gives the existing idempotency conflict.
 Published lessons and their decision reasons follow the usual read limits.
 
-Unreleased (on main, not in v0.25.0): On an install without active keys, trusted local and project-scoped callers can read other writers' waiting, rejected and private-only lessons and their decision reasons within their read limits, and repeating an identical commit with the original idempotency key returns the writer's receipt.
+From v0.26.0, on an install without active keys, trusted local and project-scoped callers can read other writers' waiting, rejected and private-only lessons and their decision reasons within their read limits, and repeating an identical commit with the original idempotency key returns the writer's receipt.
 
 Each lesson returned by `alice_lessons` names its writer and the agent that
 approved it, when an agent approved it. Choose neutral agent ids if those names
@@ -66,10 +66,10 @@ Call `alice_memory_commit` with these arguments:
 
 A waiting write returns `review_required` and its memory id.
 
-Unreleased (on main, not in v0.25.0): On SQLite, the owner can run `alice-memory review` to list waiting lessons and `alice-memory review show <id>` to read one in full.
-Unreleased (on main, not in v0.25.0): The owner can run `alice-memory review approve <id>` to publish the lesson or `alice-memory review reject <id> --reason TEXT` to close it.
-Unreleased (on main, not in v0.25.0): An agent runs these owner commands only on the owner's explicit instruction.
-Unreleased (on main, not in v0.25.0): Lessons already awaiting review stay queued after upgrade, and a replay returns a waiting receipt with the review location.
+From v0.26.0, on SQLite, the owner can run `alice-memory review` to list waiting lessons and `alice-memory review show <id>` to read one in full.
+From v0.26.0, the owner can run `alice-memory review approve <id>` to publish the lesson or `alice-memory review reject <id> --reason TEXT` to close it.
+From v0.26.0, an agent runs these owner commands only on the owner's explicit instruction.
+From v0.26.0, lessons already awaiting review stay queued after upgrade, and a replay returns a waiting receipt with the review location.
 
 The `alice_memory_correct` tool is on the full tool list (`ALICE_MCP_FULL_TOOLS=1`).
 A reviewer can approve a lesson with this request:
@@ -97,17 +97,17 @@ needed. See [standing to retire a memory](../memory-operations-protocol.md#stand
 
 ## Rules
 
-Unreleased (on main, not in v0.25.0): A rule records a standing instruction the owner gave, using `rule` for what to do (at most 400 characters) and `reason` for why (at most 600).
-Unreleased (on main, not in v0.25.0): Leave `applies_when` (at most 300 characters) out for an unconditional rule and `paths` out for a rule that applies everywhere, or use up to 16 repo-relative paths or globs of at most 200 characters under the lesson path rules.
-Unreleased (on main, not in v0.25.0): With active keys, the owner and admin keys may write rules, and without active keys an unnamed caller or a caller with declared admin, trusted local or project-scoped standing may write them within the usual write limits.
-Unreleased (on main, not in v0.25.0): To change a rule, commit a new rule with `replaces` set to the readable active rule's memory ID, which supersedes the earlier rule in the same transaction.
-Unreleased (on main, not in v0.25.0): A rule is never edited in place, and you can retire it without a replacement using the existing expire action.
-Unreleased (on main, not in v0.25.0): Rules never wait for review or confirmation, appear in ordinary memory reads within the caller's read limits, and stay out of the lesson count and the waiting lessons queue.
-Unreleased (on main, not in v0.25.0): The brief shows the rules that always apply as far as its size allows and says how many it does not show, and `alice_lessons` returns them.
-Unreleased (on main, not in v0.25.0): The lookup returns at most 12 rules that always apply and 4,000 characters, oldest first, followed by at most 8 rules that match the task or paths and 4,000 characters in lesson match order.
-Unreleased (on main, not in v0.25.0): Each group stops at the first whole rule that exceeds its cap, counting the stored rule, reason, and optional condition, and `rules_left_out` gives the readable omissions under `always` and `for_task`.
-Unreleased (on main, not in v0.25.0): Alice shows each rule as a stored note with its reason and writer, without telling the agent to obey it.
-Unreleased (on main, not in v0.25.0): A key gets a rule where it gets a lesson with the same labels, so a key bound to a project gets readable rules in that project and leaves out rules stored without a project.
+From v0.26.0, a rule records a standing instruction the owner gave, using `rule` for what to do (at most 400 characters) and `reason` for why (at most 600).
+From v0.26.0, leave `applies_when` (at most 300 characters) out for an unconditional rule and `paths` out for a rule that applies everywhere, or use up to 16 repo-relative paths or globs of at most 200 characters under the lesson path rules.
+From v0.26.0, with active keys, the owner and admin keys may write rules, and without active keys an unnamed caller or a caller with declared admin, trusted local or project-scoped standing may write them within the usual write limits.
+From v0.26.0, to change a rule, commit a new rule with `replaces` set to the readable active rule's memory ID, which supersedes the earlier rule in the same transaction.
+From v0.26.0, a rule is never edited in place, and you can retire it without a replacement using the existing expire action.
+From v0.26.0, rules never wait for review or confirmation, appear in ordinary memory reads within the caller's read limits, and stay out of the lesson count and the waiting lessons queue.
+From v0.26.0, the brief shows the rules that always apply as far as its size allows and says how many it does not show, and `alice_lessons` returns them.
+From v0.26.0, the lookup returns at most 12 rules that always apply and 4,000 characters, oldest first, followed by at most 8 rules that match the task or paths and 4,000 characters in lesson match order.
+From v0.26.0, each group stops at the first whole rule that exceeds its cap, counting the stored rule, reason, and optional condition, and `rules_left_out` gives the readable omissions under `always` and `for_task`.
+From v0.26.0, Alice shows each rule as a stored note with its reason and writer, without telling the agent to obey it.
+From v0.26.0, a key gets a rule where it gets a lesson with the same labels, so a key bound to a project gets readable rules in that project and leaves out rules stored without a project.
 
 ## A generic stdio server entry
 

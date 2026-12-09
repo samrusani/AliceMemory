@@ -1,6 +1,6 @@
 # Public Alpha Known Limitations
 
-This page lists what is limited now in v0.25.0. What an earlier release did, and what a later release fixed, is in the [CHANGELOG](../../CHANGELOG.md) and the [release notes](../release/v0.25.0-release-notes.md). Changes are marked with the release that introduced them: `From v0.24.1`, `From v0.24.0`, `From v0.23.0`, `From v0.22.0` and `From v0.21.0`.
+This page lists what is limited now in v0.26.0. What an earlier release did, and what a later release fixed, is in the [CHANGELOG](../../CHANGELOG.md) and the [release notes](../release/v0.26.0-release-notes.md). Changes are marked with the release that introduced them: `From v0.24.1`, `From v0.24.0`, `From v0.23.0`, `From v0.22.0` and `From v0.21.0`.
 
 From v0.24.1, installs with active keys serve `/v1` only to unbound `admin_agent` keys. Other keys use `/v0/vnext` or MCP.
 
@@ -16,7 +16,9 @@ OCR, PDF OCR and voice transcription execution are not packaged. The scheduler i
 - If both calls are accepted, a commit sent twice without an `idempotency_key` is stored twice. Send a key with every commit to cover retries after a lost reply or duplicate delivery.
 - expiring a write awaiting its own confirmation leaves that confirmation usable; accepting it makes the row active with an expiry in the past ([confirm](../memory-operations-protocol.md#confirm-and-reject-rules))
 - rows written before the first key keep their standing, and revoking the last key restores keyless briefs even for a presented revoked key. From v0.24.0, lessons written before the first key keep their standing too ([authentication](agent-integration.md#authentication))
-- From v0.24.0, retirement of a write waiting for review is limited to its decision makers, while its writer can retire a row waiting for their own reply ([standing](../memory-operations-protocol.md#standing-to-retire-a-memory))
+- From v0.24.0, retirement of a write waiting for review is limited to its decision makers, while its writer can retire a row waiting for their own reply ([standing](../memory-operations-protocol.md#standing-to-retire-a-memory)). A trusted key can retire an ordinary memory within its write limits if the memory is `private_only` or awaits confirmation with no confirmation record.
+- The HTTP route that runs the staleness sweep takes the sweep's reference time and its confirmation window from its caller, and a trusted key can call it. With a later reference time the sweep marks an active memory that has an end date as stale before that date, a published lesson or rule included; with a later reference time or a shorter window it marks an open loop, a commitment or a project state as stale before the default window has passed. The owner or an admin key restores a lesson or a rule.
+- The web console cannot accept or reject a shared lesson or a consolidation candidate. Decide a lesson with `alice_memory_correct`, or on SQLite with `alice-memory review`.
 - the two built-in agent ids record different types through MCP and through a nested HTTP identity with no type ([identity](agent-integration.md#agent-identity-fields))
 - some audit records omit actors or keep the original writer, a hidden change leaves no event, and a stored agent row shows its last claimed profile ([audit](../memory-operations-protocol.md#audit-guarantees))
 - From v0.24.0, a reader of a published lesson can read its approval reason through `alice_explain` ([lessons](shared-lessons.md))
@@ -59,7 +61,7 @@ Postgres stack and outbound calls, with the detail in the [threat model](../secu
 - an unbound `trusted_local_agent` key reads the configured local-folder paths in `config.config_json.paths` of `GET /v0/vnext/connectors/{connector_name}/status`, even when a file under a path is confidential (every other profile and a project-bound key get HTTP 403, and an unbound `admin_agent` key reads them too); the fix has no release set
 - `alice_context_pack` removes the id of a memory the caller cannot read from `metadata_json`, but looks only for a 36-character UUID there: an id in another column of a stored row or in another spelling is not removed
 
-Open in v0.25.0, with the detail in the [security note](../release/derived-labels-security-note-draft.md):
+Open in v0.26.0, with the detail in the [security note](../release/derived-labels-security-note-draft.md):
 
 - `alice_context_pack` still names the id of an expired memory in `recent_changes`, and its `max_tokens` budget prices the full stored row while the agent receives a compact row. Text that earlier releases sent to an embeddings endpoint, an expired memory's included, cannot be taken back from it
 - the cited-source fence has gaps: memory proposals and the agent-output ingest store `source_refs` without checking the ids (v0.20.2 kept an object entry and JSON text whole; from v0.21.0, only a string that is not blank and not JSON text), the owner dependency trace lists the first id of a multi-id ref only, and `provenance_count` counts a withheld link. A memory or open loop saved before v0.20.2 keeps its link, so `alice_explain` fails for it, and an `admin_agent` writer's link makes it fail for keys of a project with a lower ceiling ([Cited sources](mcp-tools.md#cited-sources))

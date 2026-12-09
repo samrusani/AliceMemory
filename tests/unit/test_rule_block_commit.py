@@ -458,3 +458,72 @@ def test_sqlite_rule_lookup_stops_at_the_stored_character_limit(rule_vault):
     result = lookup(rule_vault)
     assert ids(result["rules"]) == ids(rows)
     assert result["rules_left_out"] == {"always": 2, "for_task": 0}
+
+
+def test_sqlite_brief_reports_incomplete_rule_selection(keyless_rule_vault):
+    """Guard edit: leave the rule scan marked complete when it hits its row limit."""
+
+    from tests.support.rules_read_contract import write
+
+    for index in range(257):
+        write(keyless_rule_vault, {
+            "rule": f"Check reference position {index}.",
+            "reason": "Each position has a separate fixture.",
+        }, caller="owner")
+
+    brief = _read_rule_brief(keyless_rule_vault, "owner")
+    assert "Rules may be missing." in brief
+    assert "Always rules left out: at least 244." in brief
+
+
+def test_sqlite_brief_does_not_skip_an_oversized_rule_for_a_shorter_rule(keyless_rule_vault):
+    """Guard edit: continue after a rule exceeds the remaining brief budget."""
+
+    from tests.support.rules_read_contract import write
+
+    write(keyless_rule_vault, {
+        "rule": "Check the full reference description.",
+        "reason": "The reference includes several separate measurements. " * 7,
+    }, caller="owner")
+    write(keyless_rule_vault, {"rule": "Check the scale.", "reason": "It can drift."}, caller="owner")
+
+    brief = _read_rule_brief(keyless_rule_vault, "owner", reserve=9_200)
+    assert "**rule**" not in brief
+    assert "Always rules left out: 2." in brief
+
+
+def test_sqlite_brief_reserves_room_for_the_rule_omission_line(keyless_rule_vault):
+    """Guard edit: check the rule line against the budget without the omission line."""
+
+    from alicebot_api.session_briefing import SESSION_BRIEF_CHAR_CAP, brief_char_len
+    from tests.support.rules_read_contract import write
+
+    write(keyless_rule_vault, {
+        "rule": "Check the long reference entry.",
+        "reason": "There are several separate measurements in the reference. " * 3,
+    }, caller="owner")
+    write(keyless_rule_vault, {"rule": "Check the scale.", "reason": "It can drift."}, caller="owner")
+
+    full_brief = _read_rule_brief(keyless_rule_vault, "owner")
+    prefix = full_brief[:full_brief.rindex("\n**rule**")]
+    reserve = SESSION_BRIEF_CHAR_CAP - 1 - brief_char_len(prefix)
+    brief = _read_rule_brief(keyless_rule_vault, "owner", reserve=reserve)
+    assert "**rule**" not in brief
+    assert "Always rules left out: 2." in brief
+
+
+def test_sqlite_brief_names_the_lookup_when_only_task_rules_exist(keyless_rule_vault):
+    """Guard edit: drop task rules from the condition that admits the guidance line."""
+
+    from tests.support.rules_read_contract import write
+
+    write(keyless_rule_vault, {
+        "rule": "Check the scale.",
+        "reason": "It can drift.",
+        "applies_when": "Reviewing a calibration.",
+    }, caller="owner")
+
+    brief = _read_rule_brief(keyless_rule_vault, "owner")
+    assert "Rules for a task are available. Call alice_lessons with your task before you start." in brief
+    assert "**rule**" not in brief
+    assert "**lesson**" not in brief

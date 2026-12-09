@@ -323,10 +323,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 243,
+          "line": 245,
           "before": "omit content diagnostics for a caller with limits",
           "after": "show content diagnostics to a caller",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -983,7 +983,7 @@
           "line": 1333,
           "before": "A call answered HTTP 404 changes nothing",
           "after": "A call answered HTTP 404 may change a thing",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -996,10 +996,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 177,
+          "line": 179,
           "before": "stays refused to every key but an unbound `admin_agent`",
           "after": "stays refused",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -1147,7 +1147,7 @@
           "line": 1333,
           "before": "the only row it adds is the policy event that the operator gate records for its own refusal",
           "after": "it adds no row",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -1163,7 +1163,7 @@
           "line": 1333,
           "before": "counts only the derived rows the caller may read now",
           "after": "counts the derived rows",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -1176,10 +1176,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 177,
+          "line": 179,
           "before": "counts only the derived rows the caller may read now",
           "after": "counts the derived rows",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -1516,10 +1516,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 66,
+          "line": 68,
           "before": "the count of a list that lost an id is recomputed or dropped",
           "after": "the count of a list that lost an id is kept",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -1532,10 +1532,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 71,
+          "line": 73,
           "before": "judged at most 128 rows of each list",
           "after": "listed",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -1548,10 +1548,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 178,
+          "line": 180,
           "before": "where it raised a server error",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -2037,7 +2037,7 @@
           "line": 1343,
           "before": "The call now writes what a call on a missing id writes, which is nothing: no policy event and no agent record, because a key reads them back in its own policy telemetry. ",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -2050,10 +2050,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 180,
+          "line": 182,
           "before": "and the call writes what a call on a missing id writes, which is nothing: no policy event and no agent record, because a key reads them back in its own policy telemetry.",
           "after": "and the call is recorded.",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -2213,7 +2213,7 @@
           "line": 1104,
           "before": "A refused `redact` of an archived or redacted row writes nothing, as a",
           "after": "A refused `redact` of an archived or redacted row is audited, as a",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -2229,7 +2229,7 @@
           "line": 523,
           "before": "redacted row records nothing, as a redact of an id the vault never held records",
           "after": "redacted row is recorded, as a redact of an id the vault never held records",
-          "sha256": "482f5e3fbc313b488ab49c52da9731cddc7881b1723b7f7e9a8cda9d7996a14f"
+          "sha256": "ac713d39ff0fa25050f768e8b7e9a7b05a20560fff7cc9b197183bf7e687c9d0"
         }
       ],
       "pytest": [
@@ -2242,10 +2242,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 226,
+          "line": 228,
           "before": "A refused redact of an archived or redacted row now writes nothing, as a redact of an id the vault never held writes nothing: no policy event and no agent record.",
           "after": "A refused redact of an archived or redacted row is still recorded.",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -3988,10 +3988,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 67,
+          "line": 69,
           "before": "; from v0.21.0, a key with limits is not shown those",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -4007,7 +4007,7 @@
           "line": 1341,
           "before": "`GET /v0/vnext/memories/{id}/audit` returns the same lists for a readable derived memory, in the memory, its revisions and the `changes` of its events, the ids of archived members included. ",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -4020,10 +4020,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 179,
+          "line": 181,
           "before": "The memory audit route (`GET /v0/vnext/memories/{id}/audit`) returns the same lists for a readable derived memory, in the memory, its revisions and the `changes` of its events, so the ids of archived members stand there too (a derived memory that recorded a redacted memory as a member is read by the owner and an unbound admin key only), ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -4036,10 +4036,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 171,
+          "line": 173,
           "before": "The context tree and the dogfooding view read the same rule. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -4685,7 +4685,7 @@
           "line": 532,
           "before": "it holds no text, and the append-only log lets a redaction rewrite an event aimed",
           "after": "it holds text, and the append-only log lets a redaction rewrite an event aimed",
-          "sha256": "482f5e3fbc313b488ab49c52da9731cddc7881b1723b7f7e9a8cda9d7996a14f"
+          "sha256": "ac713d39ff0fa25050f768e8b7e9a7b05a20560fff7cc9b197183bf7e687c9d0"
         }
       ],
       "pytest": [
@@ -4698,10 +4698,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 163,
+          "line": 165,
           "before": "An artifact event that holds anything more still stops the redaction, so no text is left behind. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -4730,10 +4730,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 66,
+          "line": 68,
           "before": "the owner and an unbound admin key keep every id",
           "after": "every key keeps every id",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -4765,7 +4765,7 @@
           "line": 1341,
           "before": " The words of a memory that was redacted after the report was made stay in the report as well, but a report that recorded a redacted memory is read by the owner and an unbound admin key only (see [Redacted memories](#redacted-memories)).",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -4778,10 +4778,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 179,
+          "line": 181,
           "before": " The words of a memory that was redacted after the report was made stay in the report as well, but a report that recorded a redacted memory is read by the owner and an unbound admin key only, as the entry on redacted memories says.",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -5177,10 +5177,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 165,
+          "line": 167,
           "before": "Redacting a memory now restricts reports and derived rows built from it to the owner and an unbound admin key until they are regenerated without it",
           "after": "Redacting a memory leaves reports as they were",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -5196,7 +5196,7 @@
           "line": 1555,
           "before": "redacting a memory now restricts reports and derived rows built from it to the owner and an unbound admin key until they are regenerated without it",
           "after": "redacting a memory leaves reports as they were",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -5209,10 +5209,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 69,
+          "line": 71,
           "before": "the reports and derived rows built from a redacted memory are readable by the owner and an unbound admin key only until they are regenerated without it",
           "after": "redacting a memory leaves reports as they were",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -5225,10 +5225,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 165,
+          "line": 167,
           "before": "This is temporary access containment, not removal",
           "after": "This is removal",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -5241,10 +5241,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 69,
+          "line": 71,
           "before": "removing it is planned, with no release set",
           "after": "removing it is done",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -5260,7 +5260,7 @@
           "line": 1559,
           "before": "Archiving keeps reports' historical content and does not restrict them.",
           "after": "Archiving restricts them.",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -5289,10 +5289,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 165,
+          "line": 167,
           "before": "say to regenerate or delete the reports built from a redacted memory",
           "after": "say nothing",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -5392,7 +5392,7 @@
           "line": 1561,
           "before": "The recommended fix of the check is to regenerate or delete those reports, and not `alicebot vnext labels repair`",
           "after": "The recommended fix of the check is labels repair",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -5633,10 +5633,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 165,
+          "line": 167,
           "before": "is refused to a key that may not read the belief, with the answer of a missing belief, and a refused review changes nothing.",
           "after": "is open to every key.",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -5652,7 +5652,7 @@
           "line": 1569,
           "before": "only when that key may read every labelled row the edge joins and none of them is redacted",
           "after": "for every key",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -5668,7 +5668,7 @@
           "line": 1569,
           "before": "From v0.20.2, a graph edge has no label",
           "after": "From v0.20.2, the graph edges are the exception: they have no label",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -5684,7 +5684,7 @@
           "line": 1571,
           "before": "The only tools a key can call are the core tools",
           "after": "A key can call any tool",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -5700,7 +5700,7 @@
           "line": 345,
           "before": "It does not rewrite\n  the reports and cards made from the memory before: they keep the words they\n  copied",
           "after": "It rewrites\n  the reports and cards made from the memory before: they lose the words they\n  copied",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -5716,7 +5716,7 @@
           "line": 505,
           "before": "Redact does not rewrite the reports and derived rows\nmade from the memory before.",
           "after": "Redact rewrites the reports and derived rows\nmade from the memory before.",
-          "sha256": "482f5e3fbc313b488ab49c52da9731cddc7881b1723b7f7e9a8cda9d7996a14f"
+          "sha256": "ac713d39ff0fa25050f768e8b7e9a7b05a20560fff7cc9b197183bf7e687c9d0"
         }
       ],
       "pytest": [
@@ -5974,7 +5974,7 @@
           "line": 1569,
           "before": "A project end that names the project by a name or by an id that finds no project row hides nothing",
           "after": "A project end hides every edge",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -5987,10 +5987,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 165,
+          "line": 167,
           "before": "A project end that names the project by a name or by an id that finds no project row hides nothing",
           "after": "A project end hides every edge",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -6051,10 +6051,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 69,
+          "line": 71,
           "before": "are readable by the owner and an unbound admin key only",
           "after": "are readable by every key that reads the report",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -6067,10 +6067,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 68,
+          "line": 70,
           "before": ", and a key that can read the report reads it",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -6086,7 +6086,7 @@
           "line": 1341,
           "before": "but a report that recorded a redacted memory is read by the owner and an unbound admin key only (see [Redacted memories](#redacted-memories))",
           "after": "but a report that recorded a redacted memory is read like any other report (see [Redacted memories](#redacted-memories))",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -6102,7 +6102,7 @@
           "line": 1341,
           "before": "and a key that can read the report reads those words (from v0.21.0, a key with limits no longer reads the roll-up entry or the member digest of a row it may not read);",
           "after": "(from v0.21.0, a key with limits no longer reads the roll-up entry or the member digest of a row it may not read);",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -6115,10 +6115,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 179,
+          "line": 181,
           "before": "but a report that recorded a redacted memory is read by the owner and an unbound admin key only, as the entry on redacted memories says",
           "after": "but a report that recorded a redacted memory is read like any other report, as the entry on redacted memories says",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -6147,10 +6147,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 198,
+          "line": 200,
           "before": "The graph neighborhood and the edge review route apply the same ceiling to the rows an edge joins, as the entry on redacted memories and the security note say.",
           "after": "Graph edge explanations remain outside that ceiling, as disclosed in the security note.",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -6166,7 +6166,7 @@
           "line": 1333,
           "before": "and the rule that fences it is under [Graph edges and beliefs](#redacted-memories-and-the-graph).",
           "after": "and its limit is listed in the release security note.",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -6214,7 +6214,7 @@
           "line": 1569,
           "before": "The review route checks the memory, source, belief and entity ends only, so it also refuses an edge whose end is an artifact, an open loop or a project to a key with limits, as it refuses an edge whose end no longer exists, even when that key may read the row and the neighborhood lists the edge. ",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -6227,10 +6227,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 165,
+          "line": 167,
           "before": "The review route checks the memory, source, belief and entity ends only, so it also refuses an edge whose end is an artifact, an open loop or a project to a key with limits, as it refuses an edge whose end no longer exists, even when that key may read the row and the neighborhood lists the edge. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -6243,10 +6243,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 62,
-          "before": "Open in v0.25.0, with the detail in the [security note]",
-          "after": "Open in v0.25.0, but graph edge explanations remain outside that ceiling, with the detail in the [security note]",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "line": 64,
+          "before": "Open in v0.26.0, with the detail in the [security note]",
+          "after": "Open in v0.26.0, but graph edge explanations remain outside that ceiling, with the detail in the [security note]",
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -6259,10 +6259,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 179,
+          "line": 181,
           "before": "Two answers show a little more and are named in the security note: the search tools, which take the id as query text and show nothing of the row; and a memory commit",
           "after": "Three answers show a little more and are named in the security note: the search tools, which take the id as query text and show nothing of the row; the graph neighborhood route, which returns the edges of any id with their explanations; and a memory commit",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -7608,10 +7608,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 162,
+          "line": 164,
           "before": "The CTE now names the picked id `next_id`. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -7643,7 +7643,7 @@
           "line": 1369,
           "before": "(the sweep holds it as an expected failure).",
           "after": "(the sweep holds it as an expected failure); and `POST /v0/vnext/queue/process-next` answers HTTP 500 to every caller because its claim statement is ambiguous in PostgreSQL.",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -7848,10 +7848,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 162,
+          "line": 164,
           "before": " A task that completes writes `task.updated` and `queue.task_completed`, and both name the artifact the task made. The event guard judges that artifact like the artifact of any other event, so the workspace feed of a key with a ceiling holds neither event, and not the id of the artifact, when the task was above its ceiling, and its event count leaves both out. The claim and the failure of a task name no artifact and hold the id of the task, which the entry on the operator routes lists for the creation events of a queued task.",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -7867,7 +7867,7 @@
           "line": 1349,
           "before": " A task that completes writes `task.updated` and `queue.task_completed`, and both name the artifact the task made, so the workspace feed of a key with a ceiling holds neither event, and not the id of the artifact, when the task was above its ceiling.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -7896,10 +7896,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 167,
+          "line": 169,
           "before": ", and, for a task that a worker has claimed, `task.claimed`, and `task.updated` and `queue.task_failed` when it failed",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -7915,7 +7915,7 @@
           "line": 1369,
           "before": " and, for a task that a worker has claimed, of its claim event (`task.claimed`) and of its failure events (`task.updated` and `queue.task_failed`)",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -8203,10 +8203,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 168,
+          "line": 170,
           "before": "The filter on the target stays: an event about a row the trace does not list is still left out. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -8219,10 +8219,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 169,
+          "line": 171,
           "before": "so no caller left an event that names an object it may not read",
           "after": "so a caller may have left an event",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -8459,10 +8459,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 168,
+          "line": 170,
           "before": "A key with limits is read the newest 2,000 events that the trace asks for, as the event feeds are",
           "after": "A key with limits is read every event that the trace asks for",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -8491,10 +8491,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 169,
+          "line": 171,
           "before": "which by default leaves out the confidential levels, is not a limit: the owner",
           "after": "which by default leaves out the confidential levels, is a limit: the owner",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -8587,10 +8587,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 168,
+          "line": 170,
           "before": "only the events aimed at the source or at a row the trace lists count against that reach",
           "after": "every event of the source counts against that reach",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -8846,7 +8846,7 @@
           "line": 1359,
           "before": "A loop that was made earlier and is found again by its digest is judged on its effective labels like a new loop: ",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -8859,10 +8859,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 182,
+          "line": 184,
           "before": "out of the `created_count` of the `open_loop.extraction_completed` event, as a missing row is, and nothing about it is returned",
           "after": "as a missing row is, and nothing about it is returned",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -9411,7 +9411,7 @@
           "line": 1318,
           "before": "a quote saved of a memory follows that memory as a quote saved of a source follows its source",
           "after": "a quote saved of a memory is shown to every caller",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -9424,10 +9424,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 164,
+          "line": 166,
           "before": "The quote a commit saved of a memory is withheld from a caller who may not read that memory",
           "after": "The quote a commit saved of a memory is shown to every caller",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -9443,7 +9443,7 @@
           "line": 1318,
           "before": "`memory_ids`, `memory_ref`, `memory_refs`, `memory_references`, `source_memory_ids`",
           "after": "`memory_ids`, `memory_ref`, `memory_refs`, `memory_references`, `source_memory_ids`, `memory_notes`",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -9456,10 +9456,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 70,
+          "line": 72,
           "before": "keeps the title and description its caller typed, so words of the memory stay readable to every key that reads the loop",
           "after": "keeps the title and description its caller typed, so words of the memory are withheld from every key that reads the loop",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -9475,7 +9475,7 @@
           "line": 1565,
           "before": "but not through recall, the context pack or the default context tree, because the default sensitivity filter of those three reads an unverified row as regulated.",
           "after": "and through recall, the context pack and the default context tree, because the default sensitivity filter of those three reads an unverified row as regulated.",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10052,7 +10052,7 @@
           "line": 1318,
           "before": "is looked up as well, because it may name a memory:",
           "after": "is not looked up, because it names no memory:",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10084,7 +10084,7 @@
           "line": 1318,
           "before": "the `quote` and the `conversation_excerpt` become `null`, and so does any other text in the entry (a sentence that has the id in it, or a string in a `memory_id`, `source_id`, `id` or `ref` field that holds more than an id), while the entry keeps its ids, its numbers and its booleans under the fields the product writes",
           "after": "the `quote` and the `conversation_excerpt` become `null` while the entry keeps every other field",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10100,7 +10100,7 @@
           "line": 1565,
           "before": "A request that names every sensitivity lists them: the `sensitivity_allowed` argument of `alice_recall` and of the context pack, and the `sensitivity_allowed` query of the context tree.",
           "after": "A request that names every sensitivity (the `sensitivity_allowed` option of the context pack, the `sensitivity_allowed` query of the context tree) lists them. Recall takes no sensitivity argument, so it never lists them.",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10132,7 +10132,7 @@
           "line": 1318,
           "before": "and the three feeds of events (the recent events and the agent activity of the workspace, and the events of a source trace) hold that payload to the same rule as the events of one memory in its audit",
           "after": "and nothing else holds that payload",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10145,10 +10145,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 164,
+          "line": 166,
           "before": "and the recent events and the agent activity of the workspace and the events of a source trace hold the payload of a confirmed commit to the same rule.",
           "after": "and nothing else holds a confirmed commit to it.",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -10406,7 +10406,7 @@
           "line": 1318,
           "before": "recent events, agent activity and the source traces it embeds), the project dashboard",
           "after": "recent events and the source traces it embeds), the project dashboard",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10435,10 +10435,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 164,
+          "line": 166,
           "before": "the recent events and the agent activity of the workspace and the events of a source trace hold the payload",
           "after": "the recent events of the workspace and the events of a source trace hold the payload",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -10454,7 +10454,7 @@
           "line": 1318,
           "before": "and a `#` and what follows it after a reference is dropped, so `memory:<id>#chunk-1` reads `memory:<id>`",
           "after": "and a `#` fragment after a reference is kept",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10483,10 +10483,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 164,
+          "line": 166,
           "before": "(a `#` fragment after a reference is dropped, so `memory:<id>#chunk-1` reads `memory:<id>`, and a field that holds an id and more than an id reads `null`)",
           "after": "(a `#` fragment after a reference is kept)",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -10502,7 +10502,7 @@
           "line": 1318,
           "before": "Not judged: the text of an entry beside a refused ref that names a stored source or memory the caller may read, which keeps the strings under the fields the product writes, a `quote` or a string beside a `source_id` (the reader cannot tell whose words they are; every other field name goes from it with its value); words a writer typed in a field that is not a ref",
           "after": "Not judged: the name of a field, which is kept as written (a word used as a key cannot be told from a label); text in an entry that names no refused memory, beside an entry that does (an entry that names nothing loses its `quote` and `conversation_excerpt`, and no other string); words a writer typed in a field that is not a ref",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10534,7 +10534,7 @@
           "line": 1318,
           "before": " A ref that lists tens of thousands of ids is read in several passes and its ids are looked up in slices of 500, so each page that returns the commit takes longer in proportion to the size of the ref, bounded by the body limit: about eight times as long at 100,000 ids on SQLite, against a few milliseconds more for a page of ordinary commits.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10822,7 +10822,7 @@
           "line": 1318,
           "before": "The names of the fields are withheld with their values. A name holds words whatever its value is, so the entry keeps a field only when its name is one the product writes (the memory reference keys,",
           "after": "The names of the fields are kept as written (the memory reference keys,",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10838,7 +10838,7 @@
           "line": 1318,
           "before": "a `text`, `excerpt`, `snippet`, `note` or `page` field goes whole, and so does an id that sits under a name such as `origin`, `ref_id` or `evidence`",
           "after": "a `text` field goes",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10854,7 +10854,7 @@
           "line": 1318,
           "before": " From v0.21.0 the commit route, the memory proposal and the agent-output ingest (the sync of the `agent_output` connector included) refuse an entry of `source_refs` that is an object, a number, a boolean, `null`, a nested array, a blank string or a string that is the text of a JSON object or array (v0.20.2 accepted and stored one as sent), so the reader is the fence for the rows stored by earlier releases.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10870,7 +10870,7 @@
           "line": 1318,
           "before": "`source_ref`, `source_refs`, `source_references`, `selected_source_ids` and `sources`, `id`, `ref`,",
           "after": "`source_ref`, `source_refs`, `selected_source_ids` and `sources`, `id`, `ref`,",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -10963,10 +10963,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 164,
+          "line": 166,
           "before": "and the names of the fields are withheld with their values: the entry keeps a field only when its name is one the product writes",
           "after": "and the entry keeps every field",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -11879,7 +11879,7 @@
           "line": 1318,
           "before": "An entry names a row when a reference position says so (`source_id`, `memory_id`, a `source:` or `memory:` ref) and the row is stored and readable by the caller, and only then does it keep its text; an id under `chunk_id`, in a sentence or in a quote, and an id that names no stored row, name nothing, so adding one to an entry keeps no quote.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -11895,7 +11895,7 @@
           "line": 1318,
           "before": "A quote or an excerpt that is an object or a list is read like the rest of the ref, and an id typed in the text of a quote or of the commit's excerpt (`memory:<id> words`) takes the quote when it names a stored memory the caller may not read. ",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -11911,7 +11911,7 @@
           "line": 1320,
           "before": "the same rule holds the other rows that keep a structure their writer chose. A source made by the agent-output ingest keeps the `source_refs` it was sent in its `metadata_json` and again in `metadata_json.raw_payload`.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -11927,7 +11927,7 @@
           "line": 1320,
           "before": "now show a key with limits both copies of the refs with the ids and a `null` quote, and drop an entry that names a source the key may not read; the stored row is not changed.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -11943,7 +11943,7 @@
           "line": 1320,
           "before": "`alicebot vnext memories audit` with an agent key now authorizes the memory and its replacement chain as the audit route does and holds the result to the reader; in v0.20.0 it returned the audit as stored to a key that reached it.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -12039,7 +12039,7 @@
           "line": 1313,
           "before": "returns the source subject to the route's current read fence (the memory audit, recent commits and source routes hold a\nsaved quote, and the refs a source kept, to the caller now, see the paragraphs below);",
           "after": "returns what was stored subject to the route's current read fence (the memory audit and recent commits routes hold a\nsaved quote to the caller now, see the paragraph below);",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -12052,10 +12052,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 164,
+          "line": 166,
           "before": "An entry beside such a ref that names nothing the caller may read is held to the same rule (a bare string and a `text` field go with the `quote`), one that names a stored source or memory the caller may read keeps its text and loses the names the product does not write with their values, and so are the refs a source made by the agent-output ingest keeps (the source routes, the source trace, the artifact trace, the context pack, the workspace and the connector status), the metadata of a quality rating and the allowed sources and scope of a queued task; the report of a consolidation run and the artifact a queue worker makes are derived from the memories their refs and tasks name, and `alicebot vnext memories audit` with an agent key applies the reader. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -12263,7 +12263,7 @@
           "line": 1318,
           "before": ", and the entry beside a refused ref is held to the same rule on names whether or not it names a readable row: one that names nothing readable loses its text as well, and one that names a stored source or memory the caller may read keeps its text and loses every name the product does not write, with its value",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -13511,10 +13511,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 156,
+          "line": 158,
           "before": "In v0.20.0 the name was an ordinary one, a key bound to it read only",
           "after": "In v0.20.0 the name was an ordinary one, so this is a regression of main and no release had it. A key bound to it read only",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -13735,10 +13735,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 157,
+          "line": 159,
           "before": "In v0.19.2 and in v0.20.0 an unbound `trusted_local_agent` key, whose ceiling is `public`, `internal`, `private` and `unknown`, was shown the path of a confidential file",
           "after": "In v0.20.0 an unbound `trusted_local_agent` key, whose ceiling is `public`, `internal`, `private` and `unknown`, was shown the path of a confidential file",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -13754,7 +13754,7 @@
           "line": 1362,
           "before": "a failed item or a failed sync without the id the importer gave the item (for a file, its path) and without the cursor",
           "after": "a failed sync without the cursor",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -13962,7 +13962,7 @@
           "line": 444,
           "before": "standard text), which does not name the reason. The reason and the commands\nthat find and revoke the key are written to the server log at warning level;\nthe line names no key, which `alicebot agent keys list` shows with its\n`project_scope`.",
           "after": "standard text).",
-          "sha256": "327f8fbcb9e001771287997b3d0d3e4c20dad94b7a25ab00ff0c06e60cd3db2e"
+          "sha256": "2892c2fa70ac73b5afed35aabf3f62012d7c468df8166e1ca7c1ca3dbada7e52"
         }
       ],
       "pytest": [
@@ -13975,10 +13975,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 156,
+          "line": 158,
           "before": "Each surface answers with its standard refusal and none of them names the reason: the HTTP body is the standard forbidden message and the tool error is the standard text of its code. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -13991,10 +13991,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 157,
+          "line": 159,
           "before": "One case stays: a key that imports a public item at a path it already knows (it was told the path or guessed it) is then shown a failed import of that same path, so it can confirm that a failed import of a path it can name exists; it learns the path it sent and nothing about the file. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -14010,7 +14010,7 @@
           "line": 1369,
           "before": "a key that imports a public item at a path it already knows (it was told the path or guessed it) is then shown a failed import of that same path, so it can confirm that a failed import of a path it can name exists, and it learns the path it sent and nothing about the file; and the workspace",
           "after": "and the workspace",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -14026,7 +14026,7 @@
           "line": 1364,
           "before": " `failed_external_ids` follows it too, each id in its place in the list: a folder sync names files the caller never sent, and an item the caller did send that failed is `null` as well unless an import of it made a source the key may read.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -14362,7 +14362,7 @@
           "line": 1351,
           "before": "A report the caller may not read now is left out, whether the run made it or found it again under the same digest. ",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -14410,7 +14410,7 @@
           "line": 1351,
           "before": "The four generation routes answer HTTP 404 with `{\"detail\": \"vNext artifact was not found\"}`, and the tools `alice_generate_daily_brief`, `alice_generate_weekly_synthesis`, `alice_generate_connections`, `alice_generate_contradictions` and `alice_vnext_find_connections`, and the `daily_brief`, `weekly_synthesis`, `connection_report` and `contradiction_report` branches of `alice_vnext_generate_artifact`, answer the error `not_found`. ",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -14423,10 +14423,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 186,
+          "line": 188,
           "before": "A report that a relabel during the run raised after the run had read its inputs is judged the same way: it is stored with the current floor, and a caller who may not read it is answered as for a missing artifact. ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -15657,10 +15657,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 159,
+          "line": 161,
           "before": "A direct call of the commit service stored an entry nested about 950 levels deep (in v0.19.2 and in v0.20.0)",
           "after": "The HTTP route and the MCP commit tool stored an entry nested about 950 levels deep (in v0.19.2 and in v0.20.0)",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -15673,10 +15673,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 159,
+          "line": 161,
           "before": "A request or tool call that may have written is never run twice, because it may have committed before it failed: ",
           "after": "",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -15689,10 +15689,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 159,
+          "line": 161,
           "before": "so a write that reads it, `forget` and `expire` among them, writes the placeholder back into the row and into the audit event it appends.",
           "after": "so a write that reads it keeps the row whole.",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -15705,10 +15705,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 159,
+          "line": 161,
           "before": "so a retried call leaves the events an ordinary call leaves",
           "after": "so a retried call leaves its events twice",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -15724,7 +15724,7 @@
           "line": 1456,
           "before": "`alice_open_loops` with its `list` action), is run once more with every stored",
           "after": "`alice_open_loops`), is run once more with every stored",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -15740,7 +15740,7 @@
           "line": 1459,
           "before": "written is never run twice",
           "after": "written may be run twice",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -19335,10 +19335,10 @@
       "edits": [
         {
           "file": "CURRENT_STATE.md",
-          "line": 348,
+          "line": 353,
           "before": "removal of redacted text from reports is planned, with no release set, and\n  the vector stage of recall does not refill after hiding rows.\n",
           "after": "removal of redacted text from reports is planned, with no release set.\n",
-          "sha256": "e7cee6196d856563710b70424c74f8e31eab5fe58aae876a755104c8e391469f"
+          "sha256": "74e3e662bcd8b6b9ba2f3b7594bc992bcd56c902d81b659419fbfc943ae4099c"
         }
       ],
       "pytest": [
@@ -19351,10 +19351,10 @@
       "edits": [
         {
           "file": "CURRENT_STATE.md",
-          "line": 272,
+          "line": 277,
           "before": "- The vector stage of recall and of the context pack, the time stage of the\n  context pack,",
           "after": "- The refill of the vector stage of recall and of the context pack, the time stage of the\n  context pack,",
-          "sha256": "e7cee6196d856563710b70424c74f8e31eab5fe58aae876a755104c8e391469f"
+          "sha256": "74e3e662bcd8b6b9ba2f3b7594bc992bcd56c902d81b659419fbfc943ae4099c"
         }
       ],
       "pytest": [
@@ -20244,10 +20244,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 68,
+          "line": 70,
           "before": "; hiding these words is planned, with no release set",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -24955,7 +24955,7 @@
           "line": 101,
           "before": "From v0.21.0, `alice_what_changed` is a core tool.",
           "after": "From v0.21.0, `alice_what_changed` is a tool.",
-          "sha256": "d57371914e626cc20d1ace190ae05b0acf7edf00bba4bafd21d9d5cc3da3bc7e"
+          "sha256": "0dba591549df468c63240208f3ed07bf38d68894df2cd95cc3886de731b55d08"
         }
       ],
       "pytest": [
@@ -27045,7 +27045,7 @@
           "line": 62,
           "before": "\"do_instead\":\"Review the release checks after editing the notes.\"",
           "after": "\"instead\":\"Review the release checks after editing the notes.\"",
-          "sha256": "ff8d18a6911cadf3589bfbdde28ec54f7742fee9f89356583243db5d8ad9f7be"
+          "sha256": "eee6f5b97c46b3513376701dc3b177fde68e944b649e4b524da33a06c09a19d8"
         }
       ],
       "pytest": [
@@ -27373,7 +27373,7 @@
           "line": 101,
           "before": "`alice_capture`, `alice_context_pack`, `alice_open_loops`",
           "after": "`alice_capture`, `alice_open_loops`",
-          "sha256": "d57371914e626cc20d1ace190ae05b0acf7edf00bba4bafd21d9d5cc3da3bc7e"
+          "sha256": "0dba591549df468c63240208f3ed07bf38d68894df2cd95cc3886de731b55d08"
         }
       ],
       "pytest": [
@@ -27405,7 +27405,7 @@
           "line": 29,
           "before": "- `alice_lessons`: find published lessons relevant to the task or files ahead.\n",
           "after": "",
-          "sha256": "2e3de8afa35756adea5d02e2313a93ddfb69c26aff2651947f936f2151c2715c"
+          "sha256": "83c6cedfff0065d4495faac09d8b5d726cf82811b377a606656cd5773e1cc89f"
         }
       ],
       "pytest": [
@@ -27789,7 +27789,7 @@
           "line": 39,
           "before": "## Status\n\n",
           "after": "## Status\n\nThe README and documentation describe main, where `alice_lessons` are not in v0.23.1.\n\n",
-          "sha256": "2e3de8afa35756adea5d02e2313a93ddfb69c26aff2651947f936f2151c2715c"
+          "sha256": "83c6cedfff0065d4495faac09d8b5d726cf82811b377a606656cd5773e1cc89f"
         }
       ],
       "pytest": [
@@ -28077,7 +28077,7 @@
           "line": 1058,
           "before": "Leave out `agent_id`, `agent_identity`, `permission_profile` and `project_scope`, or narrow them",
           "after": "Leave out `agent_id`, `permission_profile` and `project_scope`, or narrow them",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -28093,7 +28093,7 @@
           "line": 1058,
           "before": "| `identity_claim_refused` | An identity field claims an agent, profile or project scope the caller's key does not grant, or contains a blank project scope item. | Leave out `agent_id`, `agent_identity`, `permission_profile` and `project_scope`, or narrow them to what the key grants, then retry. |\n",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -28106,10 +28106,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 36,
+          "line": 38,
           "before": "`identity_claim_refused`, `not_permitted`, `not_found` and `precondition_failed`",
           "after": "`not_permitted`, `not_found` and `precondition_failed`",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30349,7 +30349,7 @@
           "line": 15,
           "before": "- idempotency keys are shared across the vault, and a caller who knows one can test a guess of a hidden write ([remember](../memory-operations-protocol.md#remember)); use idempotency keys that cannot be guessed",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30365,7 +30365,7 @@
           "line": 17,
           "before": "- expiring a write awaiting its own confirmation leaves that confirmation usable; accepting it makes the row active with an expiry in the past ([confirm](../memory-operations-protocol.md#confirm-and-reject-rules))",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30573,7 +30573,7 @@
           "line": 391,
           "before": "The HTTP audit is an operator route: the owner on an install without active keys and an unbound trusted or admin key may call it; every other key is refused, and a call without a key is refused while an active key exists ([operator access](alpha/mcp-tools.md#saved-quotes)).",
           "after": "",
-          "sha256": "482f5e3fbc313b488ab49c52da9731cddc7881b1723b7f7e9a8cda9d7996a14f"
+          "sha256": "ac713d39ff0fa25050f768e8b7e9a7b05a20560fff7cc9b197183bf7e687c9d0"
         }
       ],
       "pytest": [
@@ -30589,7 +30589,7 @@
           "line": 1362,
           "before": "The connector status route is an operator route: the owner on an install without active keys and an unbound trusted or admin key may call it; every other key is refused, and a call without a key is refused while an active key exists ([operator access](#saved-quotes)).",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -30733,7 +30733,7 @@
           "line": 1358,
           "before": "The context-tree route is an operator route: the owner on an install without active keys and an unbound trusted or admin key may call it; every other key is refused, and a call without a key is refused while an active key exists ([operator access](#saved-quotes)).",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -30829,7 +30829,7 @@
           "line": 18,
           "before": "- rows written before the first key keep their standing, and revoking the last key restores keyless briefs even for a presented revoked key. From v0.24.0, lessons written before the first key keep their standing too ([authentication](agent-integration.md#authentication))",
           "after": "- rows written before the first key keep their standing, and revoking the last key restores keyless briefs even for a presented revoked key. lessons written before the first key keep their standing too ([authentication](agent-integration.md#authentication))",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30845,7 +30845,7 @@
           "line": 19,
           "before": "- From v0.24.0, retirement of a write waiting for review is limited to its decision makers, while its writer can retire a row waiting for their own reply ([standing](../memory-operations-protocol.md#standing-to-retire-a-memory))",
           "after": "- retirement of a write waiting for review is limited to its decision makers, while its writer can retire a row waiting for their own reply ([standing](../memory-operations-protocol.md#standing-to-retire-a-memory))",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30858,10 +30858,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 20,
+          "line": 22,
           "before": "- the two built-in agent ids record different types through MCP and through a nested HTTP identity with no type ([identity](agent-integration.md#agent-identity-fields))",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30874,10 +30874,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 21,
+          "line": 23,
           "before": "- some audit records omit actors or keep the original writer, a hidden change leaves no event, and a stored agent row shows its last claimed profile ([audit](../memory-operations-protocol.md#audit-guarantees))",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30890,10 +30890,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 22,
+          "line": 24,
           "before": "- From v0.24.0, a reader of a published lesson can read its approval reason through `alice_explain` ([lessons](shared-lessons.md))",
           "after": "- a reader of a published lesson can read its approval reason through `alice_explain` ([lessons](shared-lessons.md))",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30906,10 +30906,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 23,
+          "line": 25,
           "before": "- From v0.24.0, a lesson's reader sees the writer and publishing agent ids ([lessons](shared-lessons.md)); choose neutral agent ids",
           "after": "- a lesson's reader sees the writer and publishing agent ids ([lessons](shared-lessons.md)); choose neutral agent ids",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30922,10 +30922,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 24,
+          "line": 26,
           "before": "- From v0.24.0, `alice_lessons` reads a projection of every lesson the caller may read, so its cost grows with that number ([lessons](shared-lessons.md))",
           "after": "- `alice_lessons` reads a projection of every lesson the caller may read, so its cost grows with that number ([lessons](shared-lessons.md))",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30938,10 +30938,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 25,
+          "line": 27,
           "before": "- with project scoping on and a project detected in the default view, a key's brief and session hook return no brief ([projects](projects.md#the-project-brief))",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30954,10 +30954,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 26,
+          "line": 28,
           "before": "- `alice_explain` fails on a readable row linked to a source the caller cannot read ([cited sources](mcp-tools.md#cited-sources))",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30970,10 +30970,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 27,
+          "line": 29,
           "before": "- outside capture commands, a CLI policy refusal is reported as `filesystem_operation_failed` ([CLI](../integrations/cli.md#determinism-contract))",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -30986,10 +30986,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 28,
+          "line": 30,
           "before": "- the dedicated Telegram and local-folder sync routes are shadowed and their request bodies get HTTP 422 ([connectors](mcp-tools.md#saved-quotes))",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -31002,10 +31002,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 76,
+          "line": 78,
           "before": "Do not describe this alpha as hosted SaaS, production-ready, or automatic memory autopilot.",
           "after": "Do not describe this alpha as hosted SaaS, production-ready, or automatic memory autopilot.\nThis page is longer.",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -31101,7 +31101,7 @@
           "line": 70,
           "before": "The unit tests run as eleven shard jobs",
           "after": "The unit tests run as six shard jobs",
-          "sha256": "64b225891d1dc6a4564f0daf7362e48751fa87d4fe5efeba98cbd7281646add0"
+          "sha256": "3ed8206020acef30b7cddb0cf64d116faf38302504812fb385a443f64632eeab"
         }
       ],
       "pytest": [
@@ -32060,10 +32060,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 71,
+          "line": 73,
           "before": "An agent source capture above its sensitivity ceiling is refused without storing the source",
           "after": "An agent source capture above its sensitivity ceiling is accepted",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32157,9 +32157,9 @@
         {
           "file": "docs/alpha/known-limitations.md",
           "line": 3,
-          "before": "This page lists what is limited now in v0.25.0.",
+          "before": "This page lists what is limited now in v0.26.0.",
           "after": "This page lists what is limited now in v0.23.0.",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -32175,23 +32175,23 @@
           "line": 19,
           "before": "From v0.24.0, retirement of a write waiting for review",
           "after": "On main, retirement of a write waiting for review",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
-        "tests/unit/test_known_limitations_page_shape.py::test_the_page_describes_v0250_and_keeps_the_existing_from_markers"
+        "tests/unit/test_known_limitations_page_shape.py::test_the_page_describes_the_release_and_keeps_the_existing_from_markers"
       ],
-      "expected_failure": "test_the_page_describes_v0250_and_keeps_the_existing_from_markers"
+      "expected_failure": "test_the_page_describes_the_release_and_keeps_the_existing_from_markers"
     },
     {
       "name": "v0240-changelog-position-01",
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32204,10 +32204,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32220,10 +32220,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32236,10 +32236,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32252,10 +32252,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32268,10 +32268,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32284,10 +32284,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32300,10 +32300,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32316,10 +32316,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32332,10 +32332,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "## v0.24.0 — 2026-11-17",
           "after": "## v0.24.0 — 2026-11-16",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -32431,7 +32431,7 @@
           "line": 41,
           "before": "`v0.24.1` is the immediately prior published release.",
           "after": "`v0.23.1` is the immediately prior published release.",
-          "sha256": "2e3de8afa35756adea5d02e2313a93ddfb69c26aff2651947f936f2151c2715c"
+          "sha256": "83c6cedfff0065d4495faac09d8b5d726cf82811b377a606656cd5773e1cc89f"
         }
       ],
       "pytest": [
@@ -32588,10 +32588,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 62,
-          "before": "Open in v0.25.0,",
+          "line": 64,
+          "before": "Open in v0.26.0,",
           "after": "Open in v0.23.0,",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -32604,10 +32604,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 62,
-          "before": "Open in v0.25.0,",
+          "line": 64,
+          "before": "Open in v0.26.0,",
           "after": "Open in v0.23.0,",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -32620,10 +32620,10 @@
       "edits": [
         {
           "file": "docs/alpha/known-limitations.md",
-          "line": 68,
+          "line": 70,
           "before": "hiding these words is planned, with no release set",
           "after": "hiding these words is planned for v0.24.0",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -33084,10 +33084,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 55,
+          "line": 57,
           "before": "2026-11-17\n\n- Install refuses",
           "after": "2026-11-17\n\nAn undated entry.\n\n- Install refuses",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -33103,7 +33103,7 @@
           "line": 51,
           "before": "pins the plugin to the v0.25.0 tag commit",
           "after": "pins the plugin to the v0.23.1 tag commit",
-          "sha256": "d57371914e626cc20d1ace190ae05b0acf7edf00bba4bafd21d9d5cc3da3bc7e"
+          "sha256": "0dba591549df468c63240208f3ed07bf38d68894df2cd95cc3886de731b55d08"
         }
       ],
       "pytest": [
@@ -33119,7 +33119,7 @@
           "line": 41,
           "before": "To run v0.25.0, run `git checkout v0.25.0`",
           "after": "To run v0.23.1, run `git checkout v0.23.1`",
-          "sha256": "2e3de8afa35756adea5d02e2313a93ddfb69c26aff2651947f936f2151c2715c"
+          "sha256": "83c6cedfff0065d4495faac09d8b5d726cf82811b377a606656cd5773e1cc89f"
         }
       ],
       "pytest": [
@@ -33471,13 +33471,13 @@
           "line": 7,
           "before": "From v0.24.1, mounted legacy `/v0` routes require a loopback peer in every mode and still serve local callers without a key or label filtering.",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
-        "tests/unit/test_known_limitations_page_shape.py::test_the_page_describes_v0250_and_keeps_the_existing_from_markers"
+        "tests/unit/test_known_limitations_page_shape.py::test_the_page_describes_the_release_and_keeps_the_existing_from_markers"
       ],
-      "expected_failure": "test_the_page_describes_v0250_and_keeps_the_existing_from_markers"
+      "expected_failure": "test_the_page_describes_the_release_and_keeps_the_existing_from_markers"
     },
     {
       "name": "v1-inert-refusal-missing",
@@ -34604,10 +34604,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 43,
+          "line": 45,
           "before": "## v0.24.1 — 2026-11-18",
           "after": "## v0.24.1 — 2026-11-19",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -34639,7 +34639,7 @@
           "line": 41,
           "before": "`v0.25.0` is the latest published release and remains",
           "after": "`v0.25.0` is the current release candidate. It is not published.\n\n`v0.25.0` is the latest published release and remains",
-          "sha256": "2e3de8afa35756adea5d02e2313a93ddfb69c26aff2651947f936f2151c2715c"
+          "sha256": "83c6cedfff0065d4495faac09d8b5d726cf82811b377a606656cd5773e1cc89f"
         }
       ],
       "pytest": [
@@ -34844,10 +34844,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 43,
+          "line": 45,
           "before": "## v0.24.1 — 2026-11-18",
           "after": "## v0.24.1 — 2026-11-19",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -34860,10 +34860,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 43,
+          "line": 45,
           "before": "## v0.24.1 — 2026-11-18",
           "after": "## v0.24.1 — 2026-11-19",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -34876,10 +34876,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 43,
+          "line": 45,
           "before": "## v0.24.1 — 2026-11-18",
           "after": "## v0.24.1 — 2026-11-19",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -35132,10 +35132,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 43,
+          "line": 45,
           "before": "## v0.24.1 — 2026-11-18",
           "after": "## v0.24.1 — 2026-11-19",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -35231,7 +35231,7 @@
           "line": 65,
           "before": "NOTES_CEILING = 13_091",
           "after": "NOTES_CEILING = 12_520",
-          "sha256": "29edfbb1e7598804367f3c5f198fc261e354ce12b54417e00758b8a9eb764899"
+          "sha256": "0e5b923b238f88ca96112786c2c4bb26e432c314d0244ad64b712f6f57d857ee"
         }
       ],
       "pytest": [
@@ -37072,10 +37072,10 @@
       "edits": [
         {
           "file": "tests/unit/test_known_limitations_page_shape.py",
-          "line": 33,
-          "before": "MAX_PAGE_CHARS = 15_327",
-          "after": "MAX_PAGE_CHARS = 15_326",
-          "sha256": "4e33bf5071ddcbb5539ba5b935191e1ab7f399d6656caf0ee8afd3830f1b760b"
+          "line": 34,
+          "before": "MAX_PAGE_CHARS = 16_161",
+          "after": "MAX_PAGE_CHARS = 16_160",
+          "sha256": "36361a0628393adc7acf3ebff739d5ca5d00eac8267a2199b91a416121cfe15e"
         }
       ],
       "pytest": [
@@ -38416,10 +38416,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 19,
+          "line": 21,
           "before": "## v0.25.0 — 2026-11-24",
           "after": "## v0.25.0",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -38449,9 +38449,9 @@
         {
           "file": "docs/alpha/known-limitations.md",
           "line": 3,
-          "before": "(../release/v0.25.0-release-notes.md)",
+          "before": "(../release/v0.26.0-release-notes.md)",
           "after": "(../release/v0.24.1-release-notes.md)",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -38944,10 +38944,10 @@
       "edits": [
         {
           "file": "CHANGELOG.md",
-          "line": 19,
+          "line": 21,
           "before": "## v0.25.0 — 2026-11-24",
           "after": "## v0.25.0 — 2026-11-23",
-          "sha256": "2643b9219b1b0a331da8e66935ae4e653ee4c3fca739dfef97b24c1df0bd7e34"
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
         }
       ],
       "pytest": [
@@ -38963,7 +38963,7 @@
           "line": 61,
           "before": "NOTES_CEILING = 7_415",
           "after": "NOTES_CEILING = 7_000",
-          "sha256": "82f4ea49e68893f3a56011eb45e4d7f4f6ec99c98d8961b74ed1a645b2592216"
+          "sha256": "630e7b4a03f0ac1c2e7ad0efd874e370c68fc0f0df0a9680ca7361e506c5d6a6"
         }
       ],
       "pytest": [
@@ -39043,7 +39043,7 @@
           "line": 54,
           "before": "A second internal review is still being worked through: v0.25.0 carries its first fixes, and some of its findings are not fixed yet. ",
           "after": "",
-          "sha256": "2e3de8afa35756adea5d02e2313a93ddfb69c26aff2651947f936f2151c2715c"
+          "sha256": "83c6cedfff0065d4495faac09d8b5d726cf82811b377a606656cd5773e1cc89f"
         }
       ],
       "pytest": [
@@ -39155,7 +39155,7 @@
           "line": 13,
           "before": "Alice runs on Linux and macOS, and Windows is not supported for now.",
           "after": "Alice runs on Linux and macOS.",
-          "sha256": "2e3de8afa35756adea5d02e2313a93ddfb69c26aff2651947f936f2151c2715c"
+          "sha256": "83c6cedfff0065d4495faac09d8b5d726cf82811b377a606656cd5773e1cc89f"
         }
       ],
       "pytest": [
@@ -39171,7 +39171,7 @@
           "line": 7,
           "before": "Alice runs on Linux and macOS, and Windows is not supported for now.",
           "after": "Alice runs on Linux and macOS.",
-          "sha256": "66c3201e2e542e52698dd2799a38735cd966d464f79dc283f291112c26059f4e"
+          "sha256": "902f2bfc88da83e2b75cc8afe0e89dabc1ef2be8358b68da7d369110faf40f5f"
         }
       ],
       "pytest": [
@@ -39187,7 +39187,7 @@
           "line": 12,
           "before": "Alice runs on Linux and macOS, and Windows is not supported for now.",
           "after": "Alice runs on Linux and macOS.",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -39235,7 +39235,7 @@
           "line": 16,
           "before": "If both calls are accepted, a commit sent twice without an `idempotency_key` is stored twice.",
           "after": "",
-          "sha256": "759cd1b9348516dc42f9e7880f34da1a231a17d38d21a82285b41967ad59908a"
+          "sha256": "37e5332fc74a5941ea5656163dd263bf72af73416fd6b07c33a70ab4bd1bfead"
         }
       ],
       "pytest": [
@@ -39251,7 +39251,7 @@
           "line": 139,
           "before": "If both calls are accepted, a commit sent twice without an `idempotency_key` is stored twice.",
           "after": "",
-          "sha256": "482f5e3fbc313b488ab49c52da9731cddc7881b1723b7f7e9a8cda9d7996a14f"
+          "sha256": "ac713d39ff0fa25050f768e8b7e9a7b05a20560fff7cc9b197183bf7e687c9d0"
         }
       ],
       "pytest": [
@@ -39267,7 +39267,7 @@
           "line": 662,
           "before": "If both calls are accepted, a commit sent twice without an `idempotency_key` is stored twice.",
           "after": "",
-          "sha256": "c8b4c3db645533d7bedc6fcdcdc56a92729f56318c75161550f1b3a9b155b3d5"
+          "sha256": "ebc85536f38dd678567e3a6b635713a9efbd006cd5db60e4e8bda02731bccc86"
         }
       ],
       "pytest": [
@@ -39922,7 +39922,7 @@
           "line": 218,
           "before": "        code, result = v.call(tool, {\"title\": \"Fixture\", \"canonical_text\": \"Fixture content.\", \"rule\": RULE}, \"owner\")",
           "after": "        code, result = v.call(tool, {\"title\": \"Fixture\", \"canonical_text\": \"Fixture content.\"}, \"owner\")",
-          "sha256": "5fc84e32d06b4a3dee7564ea9c02da6ca881de6ea58cfcd32629d2bdfd76359e"
+          "sha256": "aaa82b743bd9dc22e1dd2454c8a28f2892a2d0afff5f5cbb91ffdc959088bcaa"
         }
       ],
       "pytest": [
@@ -39954,7 +39954,7 @@
           "line": 265,
           "before": "        \"alice_vnext_scheduler_run_now\", {\"workflow_type\": \"staleness_sweep\"}, \"owner\",",
           "after": "        \"alice_memory_manage\", {\"action\": \"expire\"}, \"owner\",",
-          "sha256": "5fc84e32d06b4a3dee7564ea9c02da6ca881de6ea58cfcd32629d2bdfd76359e"
+          "sha256": "aaa82b743bd9dc22e1dd2454c8a28f2892a2d0afff5f5cbb91ffdc959088bcaa"
         }
       ],
       "pytest": [
@@ -39986,7 +39986,7 @@
           "line": 257,
           "before": "    code, answer = rule_vault.call(door, args, \"trusted\")",
           "after": "    code, answer = rule_vault.call(door, args, \"admin\")",
-          "sha256": "5fc84e32d06b4a3dee7564ea9c02da6ca881de6ea58cfcd32629d2bdfd76359e"
+          "sha256": "aaa82b743bd9dc22e1dd2454c8a28f2892a2d0afff5f5cbb91ffdc959088bcaa"
         }
       ],
       "pytest": [
@@ -40841,6 +40841,982 @@
         "tests/unit/test_mcp.py::test_fake_vnext_mcp_store_list_signatures_match_production_and_reject_unknown_keywords"
       ],
       "expected_failure": "test_fake_vnext_mcp_store_list_signatures_match_production_and_reject_unknown_keywords"
+    },
+    {
+      "name": "v0260-lead-owner-rule",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 4,
+          "before": "The owner writes rules with a reason.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lead-owner-rule]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lead-owner-rule]"
+    },
+    {
+      "name": "v0260-lead-agent-lookup",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 4,
+          "before": "Agents see the rules that always apply in their session brief and look up rules for their task with `alice_lessons`.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lead-agent-lookup]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lead-agent-lookup]"
+    },
+    {
+      "name": "v0260-lead-observation",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 4,
+          "before": "An install without keys can store an agent's own observation without waiting.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lead-observation]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lead-observation]"
+    },
+    {
+      "name": "v0260-lead-owner-review",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 4,
+          "before": "The SQLite owner decides waiting memories with `alice-memory review`.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lead-owner-review]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lead-owner-review]"
+    },
+    {
+      "name": "v0260-restart-hosts",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 8,
+          "before": "Upgrade the copy your hosts run with `uv tool upgrade alice-memory` or `pip install -U alice-memory`, check `alice-memory --version`, and restart the hosts.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[restart-hosts]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[restart-hosts]"
+    },
+    {
+      "name": "v0260-no-migration",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 9,
+          "before": "No database migration is needed.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[no-migration]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[no-migration]"
+    },
+    {
+      "name": "v0260-explain-profile-change",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 10,
+          "before": "If your named agent could only read because it omitted its permission profile on an install without keys, it now defaults to `trusted_local_agent` and can write within that profile's limits.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[explain-profile-change]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[explain-profile-change]"
+    },
+    {
+      "name": "v0260-keep-read-only",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 10,
+          "before": "To keep it read only, set its permission profile to `read_only_agent`.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[keep-read-only]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[keep-read-only]"
+    },
+    {
+      "name": "v0260-handle-lookup-fields",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 11,
+          "before": "If your integration reads `alice_lessons`, handle `rules` and `rules_left_out` when a rule is returned or left out.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[handle-lookup-fields]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[handle-lookup-fields]"
+    },
+    {
+      "name": "v0260-parse-brief-labels",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 11,
+          "before": "A parser that reads the session brief by its labels sees **rule** and **lesson** lines.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[parse-brief-labels]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[parse-brief-labels]"
+    },
+    {
+      "name": "v0260-reinstall-web",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 12,
+          "before": "If you run the web console from a checkout, run `pnpm install --frozen-lockfile` in `apps/web`.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[reinstall-web]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[reinstall-web]"
+    },
+    {
+      "name": "v0260-marketplace",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 13,
+          "before": "The Claude Code marketplace pin moves to v0.26.0 in the post-publication change.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[marketplace]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[marketplace]"
+    },
+    {
+      "name": "v0260-rule-block",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 17,
+          "before": "An explicit commit accepts a rule with the owner's instruction and its reason, plus optional applicability and paths.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[rule-block]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[rule-block]"
+    },
+    {
+      "name": "v0260-replace-atomically",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 17,
+          "before": "A rule can replace an active rule atomically.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[replace-atomically]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[replace-atomically]"
+    },
+    {
+      "name": "v0260-fresh-vault",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 17,
+          "before": "The direct SQLite MCP commands initialize a fresh vault before its first named write.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[fresh-vault]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[fresh-vault]"
+    },
+    {
+      "name": "v0260-prior-commit-and-fresh-vault",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 17,
+          "before": "v0.25.0 had no rule block and refused a fresh named write without a profile.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-commit-and-fresh-vault]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-commit-and-fresh-vault]"
+    },
+    {
+      "name": "v0260-rules-lookup",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 19,
+          "before": "`alice_lessons` returns readable published rules that always apply or match the task or paths.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[rules-lookup]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[rules-lookup]"
+    },
+    {
+      "name": "v0260-brief-omissions",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 19,
+          "before": "The brief shows as many whole always rules as fit and counts the ones it leaves out.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[brief-omissions]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[brief-omissions]"
+    },
+    {
+      "name": "v0260-prior-rule-and-brief",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 19,
+          "before": "v0.25.0 had no rule results and printed lessons on **fact** lines.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-rule-and-brief]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-rule-and-brief]"
+    },
+    {
+      "name": "v0260-named-default",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 23,
+          "before": "A named MCP or HTTP agent on an install without active keys defaults to `trusted_local_agent` when it omits a profile.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[named-default]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[named-default]"
+    },
+    {
+      "name": "v0260-openclaw-default",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 23,
+          "before": "The `openclaw` id keeps its `project_scoped_agent` default.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[openclaw-default]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[openclaw-default]"
+    },
+    {
+      "name": "v0260-immediate-lesson",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 23,
+          "before": "A lesson from a trusted local or project-scoped caller publishes when the write commits.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[immediate-lesson]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[immediate-lesson]"
+    },
+    {
+      "name": "v0260-prior-defaults",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 23,
+          "before": "v0.25.0 treated ordinary named callers without a profile as read only and held otherwise committable lessons from those two profiles for review.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-defaults]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-defaults]"
+    },
+    {
+      "name": "v0260-observation-commit",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 25,
+          "before": "An install without active keys can commit a fact or lesson marked `agent_observation` when its other checks allow the write.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[observation-commit]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[observation-commit]"
+    },
+    {
+      "name": "v0260-prior-observation",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 25,
+          "before": "v0.25.0 held the observation for review when it reached the non-direct source check.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-observation]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-observation]"
+    },
+    {
+      "name": "v0260-review-actions",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 29,
+          "before": "On SQLite, the owner can list, inspect, approve and reject waiting memories with `alice-memory review`.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[review-actions]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[review-actions]"
+    },
+    {
+      "name": "v0260-review-guidance",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 29,
+          "before": "A waiting receipt and the local session brief name the command.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[review-guidance]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[review-guidance]"
+    },
+    {
+      "name": "v0260-prior-review",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 29,
+          "before": "v0.25.0 had no owner review command and its waiting receipt gave no review location.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-review]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-review]"
+    },
+    {
+      "name": "v0260-documentation",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 33,
+          "before": "The README, security pages and guides correct the wording about review, supported platforms, context-pack reranker inputs and repeated commits without a key.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[documentation]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[documentation]"
+    },
+    {
+      "name": "v0260-existing-behaviour",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 33,
+          "before": "The wording describes behaviour already present in v0.25.0.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[existing-behaviour]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[existing-behaviour]"
+    },
+    {
+      "name": "v0260-dev-override",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 33,
+          "before": "The web console's development tree pins `cross-spawn` to 7.1.2 through a pnpm override.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[dev-override]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[dev-override]"
+    },
+    {
+      "name": "v0260-prior-dev-tree",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 33,
+          "before": "The v0.25.0 development tree resolved 7.0.6.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-dev-tree]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[prior-dev-tree]"
+    },
+    {
+      "name": "v0260-conditional-rule-fields",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 37,
+          "before": "`alice_lessons` returns `rules` and `rules_left_out` when it returns or leaves out a rule.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[conditional-rule-fields]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[conditional-rule-fields]"
+    },
+    {
+      "name": "v0260-lesson-count",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 37,
+          "before": "The lesson count still counts lessons.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lesson-count]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[lesson-count]"
+    },
+    {
+      "name": "v0260-brief-labels",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 38,
+          "before": "The session brief labels rules with **rule** and lessons with **lesson**.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[brief-labels]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[brief-labels]"
+    },
+    {
+      "name": "v0260-task-rule-guidance",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 38,
+          "before": "When only rules for a task are available, the brief names the lookup.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[task-rule-guidance]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[task-rule-guidance]"
+    },
+    {
+      "name": "v0260-retain-read-only-profile",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 39,
+          "before": "With no active keys, a named MCP or HTTP caller can declare `read_only_agent` to keep context lookup only.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[retain-read-only-profile]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[retain-read-only-profile]"
+    },
+    {
+      "name": "v0260-security-keyless-default",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 45,
+          "before": "On an install without active keys, a named agent that omits its profile gets trusted local standing, subject to the `openclaw` default.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[security-keyless-default]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[security-keyless-default]"
+    },
+    {
+      "name": "v0260-security-prior-default",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 45,
+          "before": "v0.25.0 gave an ordinary named agent read-only standing in that case.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[security-prior-default]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[security-prior-default]"
+    },
+    {
+      "name": "v0260-security-keyed-standing",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 45,
+          "before": "Installs with active keys still take the caller's standing from the key.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[security-keyed-standing]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[security-keyed-standing]"
+    },
+    {
+      "name": "v0260-security-limit-link",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 45,
+          "before": "See the [three stated limits](../alpha/known-limitations.md).",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[security-limit-link]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[security-limit-link]"
+    },
+    {
+      "name": "v0260-known-limits",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 49,
+          "before": "See [retirement standing, the staleness sweep and web console review](../alpha/known-limitations.md).",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[known-limits]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[known-limits]"
+    },
+    {
+      "name": "v0260-pip-install",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 54,
+          "before": "pip install alice-memory==0.26.0 && alice-memory install",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[pip-install]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[pip-install]"
+    },
+    {
+      "name": "v0260-uv-install",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 57,
+          "before": "With uv, run `uvx alice-memory==0.26.0 install`.",
+          "after": "",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[uv-install]"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_each_release_sentence_is_held[uv-install]"
+    },
+    {
+      "name": "v0260-notes-section-order",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 41,
+          "before": "## Security\n",
+          "after": "## Security review\n",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_notes_follow_the_release_section_order"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_notes_follow_the_release_section_order"
+    },
+    {
+      "name": "v0260-exact-security-disclosure",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 43,
+          "before": "this release fixes none of them.",
+          "after": "this release fixes some of them.",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_security_section_opens_with_the_review_disclosure"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_security_section_opens_with_the_review_disclosure"
+    },
+    {
+      "name": "v0260-changelog-date",
+      "edits": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 5,
+          "before": "## v0.26.0 — 2026-12-09",
+          "after": "## v0.26.0",
+          "sha256": "3ff7785936a8b77d8c0ba80001378e3899b482a2098af933646cbb9d9af0f624"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_changelog_moves_seven_entries_and_preserves_history"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_changelog_moves_seven_entries_and_preserves_history"
+    },
+    {
+      "name": "v0260-marker-scan",
+      "edits": [
+        {
+          "file": "tests/unit/test_v0260_release_notes.py",
+          "line": 319,
+          "before": "    marker = MARKER.encode()",
+          "after": "    marker = b\"From \" + b\"v0.26.0,\"",
+          "sha256": "563f4e3df329e0eedb6e8feda1b7c72e365673f148bb4eb526a81abf74f3565e"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_released_marker_is_absent_from_documents_code_and_manifest"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_released_marker_is_absent_from_documents_code_and_manifest"
+    },
+    {
+      "name": "v0260-package-version",
+      "edits": [
+        {
+          "file": "pyproject.toml",
+          "line": 7,
+          "before": "version = \"0.26.0\"",
+          "after": "version = \"0.25.0\"",
+          "sha256": "d764a9288d8c5d108dabc6b6862419af30d093c61777e40976228521e01ba4e6"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+    },
+    {
+      "name": "v0260-web-version",
+      "edits": [
+        {
+          "file": "apps/web/package.json",
+          "line": 4,
+          "before": "\"version\": \"0.26.0\"",
+          "after": "\"version\": \"0.25.0\"",
+          "sha256": "318418e153261ea4140891f4b71c4239cf7437cfc40fab75f0cf463b00f091f9"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+    },
+    {
+      "name": "v0260-plugin-version",
+      "edits": [
+        {
+          "file": "plugins/alice-memory/.claude-plugin/plugin.json",
+          "line": 3,
+          "before": "\"version\": \"0.26.0\"",
+          "after": "\"version\": \"0.25.0\"",
+          "sha256": "1d0f6fac6ad2837cb8883485628501340718052a6bc09d9ed988e14cda0f403a"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+    },
+    {
+      "name": "v0260-plugin-server-pin",
+      "edits": [
+        {
+          "file": "plugins/alice-memory/.mcp.json",
+          "line": 7,
+          "before": "alice-memory==0.26.0",
+          "after": "alice-memory==0.25.0",
+          "sha256": "c8e3426215f6aae4dc2f1cfe51e96e1109d6cf7d59a521006fb5d369262783bb"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+    },
+    {
+      "name": "v0260-plugin-hook-pin",
+      "edits": [
+        {
+          "file": "plugins/alice-memory/hooks/hooks.json",
+          "line": 11,
+          "before": "alice-memory==0.26.0",
+          "after": "alice-memory==0.25.0",
+          "sha256": "a64a71a538ce0e33f53ca025e9e82fab176b9933c7b06d63aeccc9d7fca82caa"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+    },
+    {
+      "name": "v0260-bundle-version-check",
+      "edits": [
+        {
+          "file": "scripts/release_check.py",
+          "line": 2527,
+          "before": "if manifest_version != version:",
+          "after": "if manifest_version == version:",
+          "sha256": "20795bf987f8ed8da658a54ff9e7d10573ca2d9288891af5ba1dacce064644fa"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+    },
+    {
+      "name": "v0260-pending-notes-state",
+      "edits": [
+        {
+          "file": "docs/release/v0.26.0-release-notes.md",
+          "line": 2,
+          "before": "\"publication_status\":\"pending\"",
+          "after": "\"publication_status\":\"published\"",
+          "sha256": "eaa04af8c3eab1bc270f7b5e808d43199e97569f883bae009084354b64a322ec"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_candidate_version_sites_agree_and_the_notes_are_pending"
+    },
+    {
+      "name": "v0260-marketplace-baseline",
+      "edits": [
+        {
+          "file": ".claude-plugin/marketplace.json",
+          "line": 14,
+          "before": "\"ref\": \"v0.25.0\"",
+          "after": "\"ref\": \"v0.26.0\"",
+          "sha256": "8bddff5c26a285819e20fc82baa9f157c239f3161a41ae64a1fd88a59fe4132f"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_v0260_release_notes.py::test_the_install_baseline_still_points_to_the_published_release"
+      ],
+      "expected_failure": "tests/unit/test_v0260_release_notes.py::test_the_install_baseline_still_points_to_the_published_release"
+    },
+    {
+      "name": "v0260-three-sentence-bullet",
+      "edits": [
+        {
+          "file": "tests/unit/test_known_limitations_page_shape.py",
+          "line": 151,
+          "before": "allowed = 3 if bullet.startswith(\"- The HTTP route that runs the staleness sweep\") else MAX_BULLET_SENTENCES",
+          "after": "allowed = MAX_BULLET_SENTENCES",
+          "sha256": "36361a0628393adc7acf3ebff739d5ca5d00eac8267a2199b91a416121cfe15e"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_known_limitations_page_shape.py::test_the_page_is_short_and_no_bullet_is_a_record"
+      ],
+      "expected_failure": "tests/unit/test_known_limitations_page_shape.py::test_the_page_is_short_and_no_bullet_is_a_record"
+    },
+    {
+      "name": "v0260-rule-scan-limit",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/mcp/lessons.py",
+          "line": 303,
+          "before": "                        rules.incomplete = True\n",
+          "after": "",
+          "sha256": "1f6e98a06caa430248b997ffdb88cb98f2d3e66e3c47085c7d2205753743ece9"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_rule_block_commit.py::test_sqlite_brief_reports_incomplete_rule_selection"
+      ],
+      "expected_failure": "tests/unit/test_rule_block_commit.py::test_sqlite_brief_reports_incomplete_rule_selection"
+    },
+    {
+      "name": "v0260-rule-prefix-stops",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/session_briefing.py",
+          "line": 1256,
+          "before": "        if brief_char_len(_brief_rendered((*lines, line, *tail))) > budget:\n            break",
+          "after": "        if brief_char_len(_brief_rendered((*lines, line, *tail))) > budget:\n            continue",
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_rule_block_commit.py::test_sqlite_brief_does_not_skip_an_oversized_rule_for_a_shorter_rule"
+      ],
+      "expected_failure": "tests/unit/test_rule_block_commit.py::test_sqlite_brief_does_not_skip_an_oversized_rule_for_a_shorter_rule"
+    },
+    {
+      "name": "v0260-rule-omission-reserve",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/session_briefing.py",
+          "line": 1255,
+          "before": "tail = (omission_line(remaining),) if remaining else ()",
+          "after": "tail = ()",
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_rule_block_commit.py::test_sqlite_brief_reserves_room_for_the_rule_omission_line"
+      ],
+      "expected_failure": "tests/unit/test_rule_block_commit.py::test_sqlite_brief_reserves_room_for_the_rule_omission_line"
+    },
+    {
+      "name": "v0260-brief-task-only-guidance",
+      "edits": [
+        {
+          "file": "apps/api/src/alicebot_api/session_briefing.py",
+          "line": 1216,
+          "before": "if lesson_count or lesson_scan_incomplete or has_task_rules or rules_scan_incomplete:",
+          "after": "if lesson_count or lesson_scan_incomplete or rules_scan_incomplete:",
+          "sha256": "9441708a546347aad22990a9ab66dc1c12e904e91ae8b64b6b0e51c7379feeb3"
+        }
+      ],
+      "pytest": [
+        "tests/unit/test_rule_block_commit.py::test_sqlite_brief_names_the_lookup_when_only_task_rules_exist"
+      ],
+      "expected_failure": "tests/unit/test_rule_block_commit.py::test_sqlite_brief_names_the_lookup_when_only_task_rules_exist"
     }
   ]
 }
