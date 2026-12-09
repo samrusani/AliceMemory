@@ -864,9 +864,6 @@ def test_marketplace_check_compares_the_installed_version() -> None:
     assert "python3 -c" in script
     assert 'version="${ref#v}"' in script
     assert "python3 - " not in script
-    source = PLUGIN_LIST_SCRIPT.read_text(encoding="utf-8")
-    assert 'str(row.get("version")) == expected_version' in source
-
     assert _run_plugin_list_check("1.2.3", [_plugin_row()]).returncode == 0
     assert _run_plugin_list_check("1.2.3", {"plugins": [_plugin_row()]}).returncode == 0
     assert _run_plugin_list_check("1.2.3", {"items": [_plugin_row()]}).returncode == 0
@@ -878,7 +875,12 @@ def test_marketplace_check_compares_the_installed_version() -> None:
     assert _run_plugin_list_check("1.2.3", [_plugin_row(enabled=None)]).returncode != 0
     assert _run_plugin_list_check("1.2.3", [_plugin_row(plugin_id="other@alicememory")]).returncode != 0
     assert _run_plugin_list_check("1.2.3", [_plugin_row(), _plugin_row()]).returncode != 0
-    assert _run_plugin_list_check("1.2.3", [_plugin_row(), {"id": "x@y", "enabled": True, "version": "1"}]).returncode != 0
+    # Counting every host row rejects the one matching marketplace entry.
+    unrelated = [_plugin_row(plugin_id="x@y"), None, 7, {}, {"id": 5}, {"id": "x@alicememory.other"}]
+    assert _run_plugin_list_check("1.2.3", [*unrelated, _plugin_row()]).returncode == 0
+    # Filtering for the exact plugin before counting misses another entry from this marketplace.
+    assert _run_plugin_list_check("1.2.3", [_plugin_row(), _plugin_row(plugin_id="other@alicememory")]).returncode != 0
+    assert _run_plugin_list_check("1.2.3", unrelated).returncode != 0
     assert _run_plugin_list_check("1.2.3", []).returncode != 0
     assert _run_plugin_list_check("1.2.3", {"plugins": "not a list"}).returncode != 0
     assert _run_plugin_list_check("1.2.3", "not a list").returncode != 0

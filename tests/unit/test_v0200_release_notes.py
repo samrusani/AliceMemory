@@ -26,6 +26,7 @@ from tests.unit.test_published_release_notes_stay_immutable import (
     marketplace_follow_up,
     marketplace_follow_up_v0241,
     marketplace_follow_up_v0250,
+    marketplace_follow_up_v0260,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -82,8 +83,8 @@ def test_the_marketplace_pins_the_latest_published_release_and_the_notes_carry_t
     """
 
     marketplace = json.loads(_text(".claude-plugin/marketplace.json"))["plugins"][0]["source"]
-    assert marketplace["ref"] == "v0.25.0"
-    assert marketplace["sha"] == "414f9f2b14126dbbcad6990d0b05669deec7172d"
+    assert marketplace["ref"] == "v0.26.0"
+    assert marketplace["sha"] == "e768cfdd0a4dd0565d146d4c99640e879ad05a7a"
     notes = _flat(NOTES_PATH)
     assert "pip install alice-memory==0.20.0 && alice-memory install" in notes
     assert "pip install -U alice-memory==0.20.0" in notes
@@ -1188,4 +1189,6 @@ def test_both_notes_say_main_now_pins_v0231_after_the_v0230_follow_ups() -> None
         assert _text(path).count("Update (2026-11-18)") == count, path
         latest = marketplace_follow_up_v0250(marketplace_follow_up_v0241(expected))
         assert [blocks[index + 3] for index in positions] == [latest] * count, path
+        assert [blocks[index + 4] for index in positions] == [marketplace_follow_up_v0260(latest)] * count, path
         assert _text(path).count("Update (2026-11-25)") == count, path
+        assert _text(path).count("Update (2026-12-09)") == count, path

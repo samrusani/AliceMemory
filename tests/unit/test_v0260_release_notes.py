@@ -1,7 +1,8 @@
-"""Hold the v0.26.0 release claims and verify the candidate records."""
+"""Hold the v0.26.0 release claims and verify the published records."""
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import re
@@ -9,7 +10,8 @@ import subprocess
 
 import pytest
 
-from scripts import release_check
+from tests.unit.test_v0240_release_notes import _tag_python
+from tests.unit.test_v0250_release_notes import _export
 
 ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY = Path(os.environ.get("BENCH_TEST_SOURCE", ROOT))
@@ -17,7 +19,11 @@ NOTES = "docs/release/v0.26.0-release-notes.md"
 HEADING = "## v0.26.0 \u2014 2026-12-09"
 BASE = "150326f99b265169e5c14f5961f6cf891ab8ad0d"
 PRIOR = "v0.25.0"
-RELEASE_VERSION = "0.26.0"
+RELEASE = "v0.26.0"
+TAG_COMMIT = "e768cfdd0a4dd0565d146d4c99640e879ad05a7a"
+PRIOR_COMMIT = "414f9f2b14126dbbcad6990d0b05669deec7172d"
+CHECKSUMS = "docs/release/v0.26.0-checksums.txt"
+MARKETPLACE = ".claude-plugin/marketplace.json"
 MARKER = "Unreleased (on " + "main, not in v0.25.0):"
 
 
@@ -306,36 +312,159 @@ def test_the_changelog_moves_seven_entries_and_preserves_history() -> None:
     before = _git("show", f"{BASE}:CHANGELOG.md")
     entries, history = before.split("\n## Unreleased\n", 1)[1].split("\n## ", 1)
     assert entries.count(MARKER) == 7
-    after = _text("CHANGELOG.md")
+    after = _git("show", f"{RELEASE}:CHANGELOG.md")
     assert after.startswith(f"# Changelog\n\n## Unreleased\n\n{HEADING}\n")
     moved, after_history = after.split(HEADING + "\n", 1)[1].split("\n## ", 1)
     assert moved == entries.replace(MARKER + " ", "")
     assert after_history == history
+    working = _text("CHANGELOG.md").split(HEADING + "\n", 1)[1].split("\n## ", 1)[0]
+    assert working == moved
 
 
 def test_the_released_marker_is_absent_from_documents_code_and_manifest() -> None:
-    """Guard edit: look for the released wording in place of the old marker."""
-
-    marker = MARKER.encode()
-    paths = _git("ls-files", "-z").split("\0")
-    found = [name for name in paths if name and (ROOT / name).is_file() and marker in (ROOT / name).read_bytes()]
-    assert found == []
-
-
-def test_the_candidate_version_sites_agree_and_the_notes_are_pending() -> None:
-    """Guard edit: put the previous version back at any candidate version site."""
-
-    metadata, issues = release_check.validate_metadata(ROOT)
-    assert metadata.version == RELEASE_VERSION
-    assert issues == []
-    assert release_check.validate_release_document_state(ROOT, version=RELEASE_VERSION, require_finalized=True) == []
+    """Guard edit: search the tag for released wording instead of the previous marker."""
+    marker = MARKER
+    found = subprocess.run(
+        ["git", "grep", "-l", "-F", "-e", marker, RELEASE], cwd=REPOSITORY, text=True, capture_output=True,
+    )
+    assert found.returncode == 1, (found.stdout, found.stderr)
 
 
-def test_the_install_baseline_still_points_to_the_published_release() -> None:
-    """Guard edit: pin the marketplace to the candidate."""
+def test_the_tag_has_finalized_metadata_and_pending_notes(tmp_path: Path) -> None:
+    """Guard edit: validate the previous export as if it were the v0.26.0 release."""
+    tree = _export(RELEASE, tmp_path / "release")
+    probe = """
+from pathlib import Path
+import json
+import sys
+from scripts import release_check
+root = Path(sys.argv[1])
+metadata, issues = release_check.validate_metadata(root)
+issues.extend(release_check.validate_release_document_state(root, version=metadata.version, require_finalized=True))
+print(json.dumps([metadata.version, issues]))
+"""
+    assert json.loads(_tag_python(tree, tmp_path, probe, str(tree))) == ["0.26.0", []]
 
-    marketplace = ".claude-plugin/marketplace.json"
-    assert _text(marketplace) == _git("show", f"{BASE}:{marketplace}")
+
+@pytest.mark.parametrize(("site", "value"), (
+    ("pyproject.toml", 'version = "0.26.0"'),
+    ("apps/web/package.json", '"version": "0.26.0"'),
+    ("plugins/alice-memory/.claude-plugin/plugin.json", '"version": "0.26.0"'),
+    ("plugins/alice-memory/.mcp.json", '"alice-memory==0.26.0"'),
+    ("plugins/alice-memory/hooks/hooks.json", '"alice-memory==0.26.0"'),
+    ("packaging/mcpb/manifest.json", '"version": "0.26.0"'),
+), ids=("package", "web", "plugin", "server", "hook", "bundle"))
+def test_the_tag_records_each_version_site(site: str, value: str) -> None:
+    """Guard edit: expect the previous version at this site."""
+    assert value in _git("show", f"{RELEASE}:{site}")
+
+
+def test_the_tag_keeps_the_install_baseline() -> None:
+    """Guard edit: expect the tag to have its own published checksum receipt."""
     checksums = f"docs/release/{PRIOR}-checksums.txt"
-    assert _text(checksums) == _git("show", f"{BASE}:{checksums}")
-    assert not (ROOT / "docs/release/v0.26.0-checksums.txt").exists()
+    for path in (MARKETPLACE, checksums):
+        assert _git("show", f"{RELEASE}:{path}") == _git("show", f"{BASE}:{path}")
+    assert _git("ls-tree", "--name-only", RELEASE, CHECKSUMS) == ""
+
+
+def test_no_migration_is_needed_between_the_two_releases() -> None:
+    """Guard edit: compare the migration tree to a tag with an earlier schema."""
+    migrations = "apps/api/alembic/versions"
+    assert _git("rev-parse", f"{PRIOR}:{migrations}") == _git("rev-parse", f"{RELEASE}:{migrations}")
+
+
+def test_the_marketplace_pins_the_published_release() -> None:
+    """Guard edits: restore the earlier main ref or SHA, or expect a different tag commit or pin."""
+    source = json.loads(_text(MARKETPLACE))["plugins"][0]["source"]
+    assert (source["ref"], source["sha"]) == (RELEASE, TAG_COMMIT)
+    assert _git("rev-parse", f"{RELEASE}^{{commit}}").strip() == TAG_COMMIT
+    tagged = json.loads(_git("show", f"{RELEASE}:{MARKETPLACE}"))["plugins"][0]["source"]
+    assert (tagged["ref"], tagged["sha"]) == (PRIOR, PRIOR_COMMIT)
+    assert _git("rev-parse", f"{PRIOR}^{{commit}}").strip() == PRIOR_COMMIT
+
+
+def test_the_notes_record_publication_and_checksums() -> None:
+    """Mutation: set publication_status back to pending in the published notes."""
+    lines = _text(NOTES).splitlines()
+    assert lines[0] == "# Alice v0.26.0 Release Notes"
+    assert lines[1] == (
+        '<!-- alice-release-state: {"schema_version":"alice_release_document_state_v1","version":"0.26.0",'
+        '"publication_status":"published","checksums_status":"recorded"} -->'
+    )
+    assert sum("alice-release-state" in line for line in lines) == 1
+    assert (ROOT / CHECKSUMS).is_file()
+
+
+def test_the_checksums_file_records_both_published_artifacts() -> None:
+    """Guard edits: change a digest, distribution name or line of the prior receipt format."""
+    prior = _git("show", f"{RELEASE}:docs/release/{PRIOR}-checksums.txt").splitlines(keepends=True)
+    current = _text(CHECKSUMS).splitlines(keepends=True)
+    assert len(current) == len(prior) == 19
+    assert [line.replace("0.25.0", "0.26.0") for line in prior[:-2]] == current[:-2]
+    assert current[-2:] == [
+        "9650c6cd14b577c9368b0e043445151f15a9d391ec888b2f5214defed68bdb59  alice_memory-0.26.0-py3-none-any.whl\n",
+        "eac1789b403986c661edceebbd2b6cfadebaeb71cc03a08b06d8e52186402c79  alice_memory-0.26.0.tar.gz\n",
+    ]
+
+
+def test_the_upgrade_step_records_the_new_marketplace_pin() -> None:
+    """Mutation: remove the marketplace follow-up beside step 6."""
+    step = "6. The Claude Code marketplace pin moves to v0.26.0 in the post-publication change."
+    update = (
+        "   > **Update (2026-12-09):** v0.26.0 is published, and the marketplace file on `main` now pins the v0.26.0 tag "
+        "commit, so the marketplace install runs v0.26.0. The copy inside the v0.26.0 tag still pins v0.25.0. "
+        "Add the marketplace from the repository."
+    )
+    notes = _text(NOTES)
+    assert f"{step}\n\n{update}\n\n## The owner's rules" in notes
+    assert notes.count("**Update (2026-12-09):** v0.26.0 is published") == 1
+
+
+def _flat(path: str) -> str:
+    return " ".join(_text(path).split())
+
+
+def test_the_control_documents_name_v0260_as_latest_and_v0250_as_prior() -> None:
+    """Mutation: restore the v0.26.0 candidate line in the README."""
+    for name in ("ARCHITECTURE.md", "CURRENT_STATE.md", "PRODUCT_BRIEF.md", "README.md",
+                 "RELEASING.md", "ROADMAP.md", "docs/vnext/README.md"):
+        text = _flat(name)
+        assert "`v0.26.0` is the current release candidate. It is not published." not in text, name
+        assert "`v0.26.0` is the latest published release" in text, name
+        assert "`v0.25.0` is the latest published release" not in text, name
+    for name in ("ARCHITECTURE.md", "CURRENT_STATE.md", "PRODUCT_BRIEF.md", "README.md", "ROADMAP.md"):
+        assert "`v0.25.0` is the immediately prior published release" in _flat(name), name
+    for name in ("ARCHITECTURE.md", "CURRENT_STATE.md", "PRODUCT_BRIEF.md", "ROADMAP.md"):
+        assert CHECKSUMS in _text(name), name
+    assert "artifact digests are in `docs/release/v0.25.0-checksums.txt`." in _flat("ARCHITECTURE.md")
+    assert f"- [v0.26.0 release notes]({NOTES})" in _text("README.md")
+    assert "[latest published release notes](../release/v0.26.0-release-notes.md)" in _flat("docs/vnext/README.md")
+    assert "[v0.26.0 release notes](release/v0.26.0-release-notes.md)" in _text("docs/overview.md")
+    assert f"`{NOTES}`, with artifact digests in `{CHECKSUMS}`." in _flat("ROADMAP.md")
+    state = _text("CURRENT_STATE.md")
+    assert f"- `{NOTES}`\n- `{CHECKSUMS}`\n" in state
+    assert "`v0.25.0` is the immediately prior published release; its records are" in state
+    latest = "## What `v0.26.0` Shipped"
+    previous = "## What `v0.25.0` Shipped"
+    assert state.index(latest) < state.index(previous)
+    assert f"[release notes]({NOTES})" in state.split(latest, 1)[1].split(previous, 1)[0]
+    assert f"{previous}\n\n`v0.25.0` is the immediately prior published release." in state
+    for earlier in ("v0.24.1", "v0.24.0", "v0.23.1", "v0.23.0", "v0.22.0", "v0.21.1", "v0.21.0"):
+        assert f"## What `{earlier}` Shipped\n\n`{earlier}` is an earlier published release." in state
+    history = " ".join(state.split())
+    assert "pins the plugin to the `v0.26.0` tag commit, so the plugin installs from that marketplace." in history
+    assert "`v0.26.0` tag has it still pinned to the `v0.25.0` tag commit." in history
+    assert "`v0.25.0` tag has it still pinned to the `v0.24.1` tag commit," in history
+
+
+def test_the_install_and_checkout_lines_name_v0260_as_the_latest_release() -> None:
+    """Mutation: set the headless install guide's --tag back to v0.25.0."""
+    guide = _flat("docs/alpha/headless-ubuntu-install.md")
+    assert "use the latest published release tag (`v0.26.0`) for an immutable deployment." in guide
+    assert "with the latest published release tag (`v0.26.0`): `--tag v0.26.0`." in guide
+    assert "v0.25.0" not in guide
+    for name in ("README.md", "docs/alpha/quickstart.md", "docs/overview.md"):
+        page = _flat(name)
+        assert "To run v0.26.0, run `git checkout v0.26.0` before `make setup`." in page, name
+        assert "git checkout v0.25.0" not in page, name
+    assert "on top of the latest published `v0.26.0` baseline." in _flat("docs/integrations/reference-paths.md")

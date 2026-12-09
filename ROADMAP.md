@@ -2,9 +2,9 @@
 
 ## Baseline (Not Roadmap Work)
 
-- `v0.25.0` is the latest published release. Its immutable release record is
-  `docs/release/v0.25.0-release-notes.md`, with artifact digests in
-  `docs/release/v0.25.0-checksums.txt`. `v0.24.1` is the immediately prior
+- `v0.26.0` is the latest published release. Its immutable release record is
+  `docs/release/v0.26.0-release-notes.md`, with artifact digests in
+  `docs/release/v0.26.0-checksums.txt`. `v0.25.0` is the immediately prior
   published release. (The `v0.9.3`, `v0.10.0`, `v0.13.0`, `v0.15.0`,
   `v0.19.1` and `v0.20.1` tags were never published.)
 - `v0.11.0` shipped the Phase 1 periphery cut; `v0.11.1` shipped the Phase 2
@@ -29,12 +29,13 @@
 
 ## Next
 
+Alice is in maintenance since v0.26.0: security fixes only. No feature release is planned. The items below record what was open when feature work stopped.
+
 Phases 1 to 5 shipped by `v0.14.0`. `v0.16.0` put the default loop on the
 wheel, and `v0.17.0` hardened install and the write paths. From `v0.18.0`,
 OpenCode is an opt-in `alice-memory install` host, and from `v0.19.0` Codex is
 one too. The Claude Code plugin directory ships in `v0.19.0`. Host coverage is
-done, and the skill pack revisions are in design. Next is search quality: the
-next release is planned as a search-quality release, ahead of new features.
+done, and the skill pack revisions are in design.
 From v0.20.2, a daily brief that discovers an open loop
 writes `open_loops.project_id` only when that single project is a UUID. A
 free-form name stays in `metadata_json.project_scope`. In v0.20.0 the name was
@@ -101,7 +102,5 @@ restore, recorded security disposition) shipped in Phases 4 and 5.
 - Growing the core MCP surface past thirteen tools. The default handshake has
   four tools.
 
-`v0.25.0` is the latest published release and remains the install, checksum,
+`v0.26.0` is the latest published release and remains the install, checksum,
 and baseline reference.
-
-`v0.26.0` is the current release candidate. It is not published.

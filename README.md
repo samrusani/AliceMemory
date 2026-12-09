@@ -38,7 +38,9 @@ The default MCP surface is four tools:
 
 ## Status
 
-`v0.25.0` is the latest published release and remains the install, checksum, and release-note baseline. `v0.24.1` is the immediately prior published release. Pre-1.0; [Current state](CURRENT_STATE.md) lists the tags that were never published. To run v0.25.0, run `git checkout v0.25.0` before `make setup`.
+`v0.26.0` is the latest published release and remains the install, checksum, and release-note baseline. `v0.25.0` is the immediately prior published release. Pre-1.0; [Current state](CURRENT_STATE.md) lists the tags that were never published. To run v0.26.0, run `git checkout v0.26.0` before `make setup`.
+
+Alice is in maintenance since v0.26.0: security fixes only, and no new features are planned.
 
 ## Benchmark
 
@@ -47,7 +49,7 @@ The published LongMemEval figures carry a known issue: the model answering each 
 ## Docs
 
 - [Product overview](docs/overview.md), [agent integration](docs/alpha/agent-integration.md), [MCP tools](docs/alpha/mcp-tools.md), [changelog](CHANGELOG.md)
-- [v0.25.0 release notes](docs/release/v0.25.0-release-notes.md), [all releases](https://github.com/samrusani/AliceMemory/releases)
+- [v0.26.0 release notes](docs/release/v0.26.0-release-notes.md), [all releases](https://github.com/samrusani/AliceMemory/releases)
 
 ## Security
 
@@ -56,5 +58,3 @@ Security posture: automated security scanning and internal adversarial review. A
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-`v0.26.0` is the current release candidate. It is not published.

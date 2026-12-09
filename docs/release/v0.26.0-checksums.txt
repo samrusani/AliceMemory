@@ -1,0 +1,19 @@
+# Alice v0.26.0: published artifact SHA-256 digests
+#
+# These are the exact digests of the wheel and source distribution published
+# to PyPI for v0.26.0 through GitHub Trusted Publishing. They also appear on the
+# project's PyPI page and on the v0.26.0 GitHub Release assets, and are bound to
+# this repository, the v0.26.0 tag, the publishing workflow, the exact commit,
+# and the protected pypi environment by PyPI's integrity attestations (the
+# /provenance endpoints).
+#
+# Linux verify:  sha256sum -c v0.26.0-checksums.txt
+# macOS verify:  shasum -a 256 -c v0.26.0-checksums.txt
+# Run either command beside the downloaded files.
+#
+# Recorded from the PyPI version-specific JSON API and GitHub Release asset
+# metadata. The rebuilt SHA256SUMS matches the release asset's reported
+# size and SHA-256 digest.
+#
+9650c6cd14b577c9368b0e043445151f15a9d391ec888b2f5214defed68bdb59  alice_memory-0.26.0-py3-none-any.whl
+eac1789b403986c661edceebbd2b6cfadebaeb71cc03a08b06d8e52186402c79  alice_memory-0.26.0.tar.gz

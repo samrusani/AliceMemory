@@ -57,6 +57,7 @@ from tests.unit.test_published_release_notes_stay_immutable import (
     marketplace_follow_up,
     marketplace_follow_up_v0241,
     marketplace_follow_up_v0250,
+    marketplace_follow_up_v0260,
 )
 from tests.unit.test_v0210_release_notes import _tagged_listing
 
@@ -68,10 +69,10 @@ HEADING = "## v0.22.0 \u2014 2026-10-26"
 # The notes are about 14,500 characters, and 17,500 leaves room for a correction and no more.
 NOTES_CEILING = 17_500
 
-# The digests of the two files published for v0.22.0, the commit of the latest tag (v0.25.0), which the marketplace
+# The digests of the two files published for v0.22.0, the commit of the latest tag (v0.26.0), which the marketplace
 # file pins now, and the commit of the tag before v0.22.0.
 CHECKSUMS_PATH = "docs/release/v0.22.0-checksums.txt"
-LATEST_TAG_COMMIT = "414f9f2b14126dbbcad6990d0b05669deec7172d"
+LATEST_TAG_COMMIT = "e768cfdd0a4dd0565d146d4c99640e879ad05a7a"
 PRIOR_TAG_COMMIT = "8d0bac271164ad494687ab599a96499ddfbcce66"
 WHEEL_SHA256 = "803f466454de8973ed64db47de9e3c366943fc8833ed3ae0b40fbd9a48018fdb"
 SDIST_SHA256 = "c2fe674d9d475ad04f6ed56df3ed4d55a1aef96209dbb1f8d86f07bf7634296a"
@@ -358,7 +359,7 @@ def test_the_marketplace_pins_the_latest_release_and_the_notes_carry_the_install
     """
 
     marketplace = json.loads(_text(".claude-plugin/marketplace.json"))["plugins"][0]["source"]
-    assert marketplace["ref"] == "v0.25.0"
+    assert marketplace["ref"] == "v0.26.0"
     assert marketplace["sha"] == LATEST_TAG_COMMIT
     notes = _flat(NOTES_PATH)
     assert "pip install alice-memory==0.22.0 && alice-memory install" in notes
@@ -425,15 +426,18 @@ def test_the_notes_say_beside_their_marketplace_step_that_main_now_pins_v0220_th
     assert blocks[index + 2] == second_follow_up
     assert blocks[index + 3] == marketplace_follow_up(second_follow_up)
     assert blocks[index + 4] == marketplace_follow_up_v0241(marketplace_follow_up(second_follow_up))
-    assert blocks[index + 5] == marketplace_follow_up_v0250(marketplace_follow_up_v0241(marketplace_follow_up(second_follow_up)))
-    assert blocks[index + 6] == "## The agent output route"
+    previous = marketplace_follow_up_v0250(marketplace_follow_up_v0241(marketplace_follow_up(second_follow_up)))
+    assert blocks[index + 5] == previous
+    assert blocks[index + 6] == marketplace_follow_up_v0260(previous)
+    assert blocks[index + 7] == "## The agent output route"
     assert _text(NOTES_PATH).count("Update (2026-10-27)") == 1
     assert _text(NOTES_PATH).count("Update (2026-10-30)") == 1
     assert _text(NOTES_PATH).count("Update (2026-11-01)") == 1
     assert _text(NOTES_PATH).count("Update (2026-11-17)") == 1
     assert _text(NOTES_PATH).count("Update (2026-11-18)") == 1
     assert _text(NOTES_PATH).count("Update (2026-11-25)") == 1
-    assert sum(block.startswith("**Update (") for block in blocks) == 6
+    assert _text(NOTES_PATH).count("Update (2026-12-09)") == 1
+    assert sum(block.startswith("**Update (") for block in blocks) == 7
 
 
 def test_the_changelog_has_the_dated_heading_right_after_the_unreleased_section() -> None:

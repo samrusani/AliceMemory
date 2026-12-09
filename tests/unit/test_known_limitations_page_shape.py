@@ -31,7 +31,8 @@ PAGE = ROOT / "docs/alpha/known-limitations.md"
 # Fit 2026-11-25 to the Windows support and duplicate commit bullets.
 # Fit 2026-11-28 to the SQLite review bullet.
 # Fit 2026-12-09 to the v0.26.0 release header and three stated limits.
-MAX_PAGE_CHARS = 16_161
+# Fit 2026-12-09 to the pending confirmation qualification on retirement.
+MAX_PAGE_CHARS = 16_169
 MAX_BULLET_CHARS = 800
 MAX_BULLET_SENTENCES = 2
 
@@ -239,3 +240,11 @@ def test_the_page_describes_the_release_and_keeps_the_existing_from_markers() ->
     assert flat.count("From v0.23.0,") == 1
     assert flat.count("From v0.24.1,") == 2
     assert flat.count("From v0.24.0,") == 5
+
+
+def test_the_retirement_limit_names_a_pending_confirmation_record() -> None:
+    """Guard edit: remove the word pending from the retirement limit."""
+    assert (
+        "A trusted key can retire an ordinary memory within its write limits if the memory is `private_only` "
+        "or awaits confirmation with no pending confirmation record."
+    ) in _text()

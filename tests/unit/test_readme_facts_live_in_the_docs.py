@@ -74,7 +74,7 @@ def test_the_readme_names_the_default_tools_and_the_package_runtime() -> None:
     overview = _text("docs/overview.md")
     assert "OpenClaw prefixes MCP tool names with the server name, so `alice_recall` reaches the model as `alice__alice_recall`." in overview
     assert "The name `alice-core` on PyPI belongs to an unrelated project." in readme
-    assert "To run v0.25.0, run `git checkout v0.25.0` before `make setup`." in readme
+    assert "To run v0.26.0, run `git checkout v0.26.0` before `make setup`." in readme
 
 
 def test_the_skill_pack_steps_moved_to_the_agent_integration_page() -> None:
@@ -183,3 +183,16 @@ def test_the_install_details_the_readme_dropped_stay_on_their_pages() -> None:
     assert "It does not import a vault or create the database." in quickstart
     assert "`alice-memory install --host hermes` keeps a documented Alice env value" in _flat("docs/integrations/hermes.md")
     assert "Hooks need review" in _flat("docs/integrations/codex.md")
+
+
+def test_the_status_and_roadmap_record_maintenance() -> None:
+    """Guard edits: remove either maintenance paragraph or restore the next-release promise."""
+    status = _text("README.md").split("\n## Status\n", 1)[1].split("\n## ", 1)[0].strip().split("\n\n")
+    assert "latest published release" in status[0]
+    assert status[1] == "Alice is in maintenance since v0.26.0: security fixes only, and no new features are planned."
+    roadmap = _text("ROADMAP.md").split("\n## Next\n", 1)[1].split("\n## ", 1)[0].strip()
+    assert roadmap.split("\n\n", 1)[0] == (
+        "Alice is in maintenance since v0.26.0: security fixes only. No feature release is planned. "
+        "The items below record what was open when feature work stopped."
+    )
+    assert "next release is planned" not in " ".join(roadmap.split())
