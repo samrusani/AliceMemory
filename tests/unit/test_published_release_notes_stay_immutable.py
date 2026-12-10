@@ -37,6 +37,8 @@ release-note tests pin the 2026-11-18 marketplace and advisory updates.
 On 2026-11-25 the v0.25.0 notes and changelog section joined the lists. The
 release-note tests pin the new marketplace, advisory and Next.js updates.
 
+On 2026-12-09 the v0.26.0 notes and changelog section joined both lists after publication.
+
 Three things are pinned here, by reading the tag with ``git show`` and not by
 trusting the working file:
 
@@ -83,7 +85,7 @@ CHANGELOG = "CHANGELOG.md"
 # Changelog sections of published releases, unchanged since their tags except for dated lines.
 PUBLISHED_CHANGELOG_SECTIONS = (
     "v0.17.0", "v0.18.0", "v0.19.0", "v0.19.2", "v0.20.0", "v0.20.2", "v0.21.0",
-    "v0.21.1", "v0.22.0", "v0.23.0", "v0.23.1", "v0.24.0", "v0.24.1", "v0.25.0",
+    "v0.21.1", "v0.22.0", "v0.23.0", "v0.23.1", "v0.24.0", "v0.24.1", "v0.25.0", "v0.26.0",
 )
 
 PUBLISHED_NOTES = (
@@ -101,6 +103,7 @@ PUBLISHED_NOTES = (
     ("v0.24.0", "docs/release/v0.24.0-release-notes.md"),
     ("v0.24.1", "docs/release/v0.24.1-release-notes.md"),
     ("v0.25.0", "docs/release/v0.25.0-release-notes.md"),
+    ("v0.26.0", "docs/release/v0.26.0-release-notes.md"),
 )
 
 # The dated 2026-10-01 update paragraphs, in file order, as read after quote
@@ -302,6 +305,17 @@ def marketplace_follow_up_v0250(previous: str) -> str:
         "**Update (2026-11-25):** v0.25.0 is published, and the marketplace file on `main` now pins the v0.25.0 tag "
         f"commit, so the marketplace install runs v0.25.0. The copy {history}, and the copy inside the v0.25.0 tag "
         "still pins v0.24.1. Add the marketplace from the repository."
+    )
+
+
+def marketplace_follow_up_v0260(previous: str) -> str:
+    """Keep the tag history in the v0.25.0 update and add the v0.26.0 tag."""
+    history = previous.partition(". The copy ")[2].removesuffix(". Add the marketplace from the repository.")
+    history = re.sub(r",? and the copy ", ", the copy ", history)
+    return (
+        "**Update (2026-12-09):** v0.26.0 is published, and the marketplace file on `main` now pins the v0.26.0 tag "
+        f"commit, so the marketplace install runs v0.26.0. The copy {history}, and the copy inside the v0.26.0 tag "
+        "still pins v0.25.0. Add the marketplace from the repository."
     )
 
 

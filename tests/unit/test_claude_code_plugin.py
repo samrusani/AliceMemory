@@ -24,6 +24,7 @@ from alicebot_api.onramp import main as onramp_main
 from alicebot_api.session_start_hook import main as hook_main
 from alicebot_api.project_view import ProjectView
 import scripts.release_check as release_check
+from scripts.check_marketplace_plugin_list import list_matches, plugin_rows
 from tests.unit.launcher_helpers import pin_launcher_search
 
 pytestmark = pytest.mark.usefixtures("uvx_on_path")
@@ -1681,7 +1682,7 @@ def test_the_docs_say_what_v0190_ships_and_keep_the_option_rules() -> None:
         "claude plugin marketplace add samrusani/AliceMemory\n"
         "claude plugin install alice-memory@alicememory\n"
         "```\n\n"
-        "The marketplace file on `main` pins the plugin to the v0.25.0 tag commit, "
+        "The marketplace file on `main` pins the plugin to the v0.26.0 tag commit, "
         "so add it from `main`, not from a checkout of a tag. "
     ) in overview
     guide_url = "https://github.com/samrusani/AliceMemory/blob/main/docs/integrations/claude-code-plugin.md"
@@ -1689,7 +1690,7 @@ def test_the_docs_say_what_v0190_ships_and_keep_the_option_rules() -> None:
 
     plugin_readme_text = " ".join((ROOT / "plugins" / "alice-memory" / "README.md").read_text(encoding="utf-8").split())
     assert (
-        "The file pins this plugin to the v0.25.0 tag commit. Add the marketplace from `main`, "
+        "The file pins this plugin to the v0.26.0 tag commit. Add the marketplace from `main`, "
         "not from a checkout of a tag: a tag's file is missing or pins an earlier release, "
         f"and the [Claude Code plugin guide]({guide_url}) lists what each tag pins."
     ) in plugin_readme_text
@@ -1715,7 +1716,8 @@ def test_the_docs_say_what_v0190_ships_and_keep_the_option_rules() -> None:
         "The v0.24.0 tag carries it, still pinned to the v0.23.1 tag commit.",
         "The v0.24.1 tag carries it, still pinned to the v0.24.0 tag commit.",
         "The v0.25.0 tag carries it, still pinned to the v0.24.1 tag commit.",
-        "`main` pins the v0.25.0 tag commit.",
+        "The v0.26.0 tag carries it, still pinned to the v0.25.0 tag commit.",
+        "`main` pins the v0.26.0 tag commit.",
     ):
         assert history in page_flat, history
 
@@ -2267,6 +2269,11 @@ def test_the_real_host_test_wires_the_plugin_row_check_for_both_sessions() -> No
         if isinstance(node, ast.FunctionDef) and node.name == "test_real_claude_plugin_install_and_run"
     ]
     assert len(functions) == 1
+    # Guard edit: bypass the shared marketplace rule in the real-host session.
+    assertions = {ast.unparse(node.test) for node in ast.walk(functions[0]) if isinstance(node, ast.Assert)}
+    assert "list_matches(payload, version)" in assertions
+    assert "installed_row.get('scope') == 'user'" in assertions
+    assert "installed_row['version'] == version" in assertions
     calls = [
         node
         for node in ast.walk(functions[0])
@@ -2423,17 +2430,12 @@ def test_real_claude_plugin_install_and_run(
         listed = _claude(["plugin", "list", "--json"], cwd=project, env=claude_env)
         assert listed.returncode == 0, _claude_detail(listed, api, log_path)
         payload = json.loads(listed.stdout)
-        rows = payload if isinstance(payload, list) else payload.get("plugins", [])
-        matched = [
-            row
-            for row in rows
-            if isinstance(row, dict)
-            and row.get("id") == CLAUDE_PLUGIN_ID
-            and row.get("enabled") is True
-            and row.get("scope") == "user"
-        ]
-        assert len(rows) == 1 and len(matched) == 1, payload
-        assert matched[0]["version"] == version
+        assert list_matches(payload, version), payload
+        installed_row = next(
+            row for row in plugin_rows(payload) if isinstance(row, dict) and row.get("id") == CLAUDE_PLUGIN_ID
+        )
+        assert installed_row.get("scope") == "user", payload
+        assert installed_row["version"] == version
         claude_json = home / ".claude.json"
         if claude_json.is_file():
             loaded = json.loads(claude_json.read_text(encoding="utf-8"))

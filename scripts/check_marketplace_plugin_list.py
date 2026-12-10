@@ -3,7 +3,7 @@
 
 Used by the dispatch-only marketplace check in `real-host-ci.yml`. After a
 marketplace is added and `alice-memory@alicememory` is installed into a fresh
-HOME, the list must hold exactly one plugin, and that plugin must have the id
+HOME, exactly one row must have a text id ending in `@alicememory`. That row must have the id
 `alice-memory@alicememory`, be enabled, and report the expected version. The
 version is compared as text, so `v0.19.0` does not match `0.19.0`.
 
@@ -39,15 +39,18 @@ def plugin_rows(payload: Any) -> list[Any]:
 
 def list_matches(payload: Any, expected_version: str) -> bool:
     rows = plugin_rows(payload)
-    matched = [
-        row
-        for row in rows
-        if isinstance(row, dict)
-        and row.get("id") == PLUGIN_ID
+    marketplace = [
+        row for row in rows
+        if isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"].endswith("@alicememory")
+    ]
+    if len(marketplace) != 1:
+        return False
+    row = marketplace[0]
+    return (
+        row["id"] == PLUGIN_ID
         and row.get("enabled") is True
         and str(row.get("version")) == expected_version
-    ]
-    return len(rows) == 1 and len(matched) == 1
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

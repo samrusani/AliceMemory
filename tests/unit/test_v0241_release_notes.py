@@ -13,7 +13,10 @@ from pathlib import Path
 import pytest
 
 from scripts import release_check
-from tests.unit.test_published_release_notes_stay_immutable import marketplace_follow_up_v0250
+from tests.unit.test_published_release_notes_stay_immutable import (
+    marketplace_follow_up_v0250,
+    marketplace_follow_up_v0260,
+)
 from tests.unit.test_v0240_release_notes import _tag_python
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -192,7 +195,8 @@ def test_the_upgrade_step_records_the_new_marketplace_pin() -> None:
     )
     notes = _text(NOTES)
     follow_up = marketplace_follow_up_v0250(update.removeprefix("   > "))
-    assert f"{step}\n\n{update}\n\n   > {follow_up}\n\n## The four changes" in notes
+    latest = marketplace_follow_up_v0260(follow_up)
+    assert f"{step}\n\n{update}\n\n   > {follow_up}\n\n   > {latest}\n\n## The four changes" in notes
     assert notes.count("**Update (2026-11-18):** v0.24.1 is published") == 1
 
 
